@@ -7,7 +7,7 @@ If a model reference is used, then interpreter writers have to know the referenc
 ## Waste of memory to store instances
 Sometimes people just want to have a local copy of a model so they can locally navigate it and maybe update some attributes of the mode. Currently we do a full deep copy and update all objects when the type changes. We could instead create placeholder objects (with their identifiers and pointers to their type) and add attributes and other stuff only when needed. This would require merging of locally stored stuff and stuff comping from the type, but maybe this is an advantage (it is clear from where the value is coming from). There are problems with lists e.g. if one deletes an atom inside a subtype. Is this possible?
 
-## Create instances/pointers without SHIFT/ALT/CTRL magic combinations
+## Create instances/pointers without shift/alt/ctrlL magic combinations
 If a model can only contain a specific type of submodel (e.g. only references are allowed), then the use should not be required to do the right special key combination during drag and drop, but the ordinary drag and drop should do the right thing. If there are multiple possibilities, then a selection menu could be provided: create a referece, subtype, instance, etc.
 
 
