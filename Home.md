@@ -1,3 +1,4 @@
 This wiki is for supporting the planning, design and development of a Web-based metaprogrammable and collaborative modeling environment (webgme).
 
 * [Project Name](wiki/Project-Name)
+* [Maroti Notes](wiki/Maroti-Notes)
