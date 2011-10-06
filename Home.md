@@ -1,1 +1,3 @@
-Welcome to the webgme wiki!
+This wiki is for supporting the planning, design and development of a Web-based metaprogrammable and collaborative modeling environment (webgme).
+
+* [Project Name](Project-Name)
