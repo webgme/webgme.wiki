@@ -2,3 +2,5 @@ This wiki is for supporting the planning, design and development of a Web-based 
 
 * [Project Name](wiki/Project-Name)
 * [Maroti Notes](wiki/Maroti-Notes)
+* [User Stories](wiki/User-Stories)
+* [Distributed Operation](wiki/Distributed-Operation)
