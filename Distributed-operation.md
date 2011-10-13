@@ -3,6 +3,6 @@
 * Synchronized mode: server is central (user needs browser only), user is working in the 'main' branch
 * Batch mode: server is central (user needs browser only), user is working on a separate branch
 
-We need to support merges on the server (between branches) and from the local repo to a server branch. This is very similar to the git model. When merging, we might want to preserve the transactions of the branches, so the entire merge operation will need a "higher" transaction (nested transaction).
+We need to support merges on the server (between branches) and from the local repo to a server branch. This is very similar to the git model. When merging, we might want to preserve the transactions of the branches, so the entire merge operation will need a "higher" transaction (nested transaction - these could be used to mark the implicit transactions if we require the addons and mga to start a nested transaction if modifications are made).
 
 Undo: no matter what mode is in use, we will provide a filter on the transaction log (show all changes, show only the user's cahnges, etc.) and will try to replay the inverse of the commit (delta) if undo is requested. This is 'virtual undo', and it can fail like any normal operation.
