@@ -9,4 +9,6 @@ Good overview(s) of model diff and merge approaches:
 
 * [Diff and Merge Support for Model Based Development](http://fileadmin.cs.lth.se/cs/Personal/Lars_Bendix/Publications/BE08a/cvsm-final.pdf)
 
+* [Read papers from 2008] (http://www.labri.fr/perso/xblanc/index.php?page_name=research)
+
 Undo: no matter what mode is in use, we will provide a filter on the transaction log (show all changes, show only the user's cahnges, etc.) and will try to replay the inverse of the commit (delta) if undo is requested. This is 'virtual undo', and it can fail like any normal operation.
