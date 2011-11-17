@@ -18,3 +18,6 @@ Are these concepts useful or we want something different? A repository contains 
 
 ## Using GIT style database backend
 The current GME stores only the parent/type/etc pointers and never the corresponding children/instances/etc lists. This makes lookup of children costly, because we need a SQL SELECT command to find all children, which is not going to scale. If we store both the pointers and corresponding lists, then adding a new instance object will require creating a new copy of the type object and consequently we need to create a copy of all instances so they point to the right type object. Maybe the GIT style of storing ONLY lists is the right solution. Here, multiple versions of an object can share the same children/instance. Of course we loose the notion of a parent/type, since that is not well defined (multiple possible answers exists depending on the current version). However, I think this is the way to go: we want very cheap modifications of objects: e.g. adding a new child/instance. As written above, we do not need to create a deep copy for an instance.
+
+## Storing only the children-type references is not enough in a GIT style database if objects can have two parent-type pointers.
+Imagine that we have two
