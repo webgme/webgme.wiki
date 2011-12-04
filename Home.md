@@ -5,11 +5,10 @@ This wiki is for supporting the planning, design and development of a Web-based 
 * [User Stories](wiki/User-Stories)
 * [Distributed Operation](wiki/Distributed-Operation)
 
-## Product planning
+### Product planning
 * Diagramming in JS
-  ** https://www.lucidchart.com  
-  ** http://www.gliffy.com
+  * https://www.lucidchart.com  
+  * http://www.gliffy.com
 
-## Resources
-
+### Resources
 * [Resources for JS Development](wiki/Resources-for-JS-development)
