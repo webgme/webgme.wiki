@@ -10,6 +10,7 @@
 ## Application architectures
 - [Large-scale Javascript application architecture](http://speakerdeck.com/u/addyosmani/p/large-scale-javascript-application-architecture)
 - [For module-based development](http://requirejs.org/)
+- http://rawkes.com/blog/2011/09/23/a-look-inside-rawkets-ongamestart-2011
 
 ## Follow them
 - http://paulirish.com/
