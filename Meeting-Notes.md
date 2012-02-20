@@ -19,3 +19,5 @@ The client (browser) side remains the same, and the server infrastructure (or pa
 
 ## Server Side
 As a start: it should have the original "Core" functionality with notifications and inheritance (to be able to build a leaner "MGA" layer preferably in the browser).
+
+First steps: let's try out java (on a raw TCP socket with no apache support)
