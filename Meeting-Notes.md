@@ -1,4 +1,5 @@
 # Meeting Notes
+_And other random ideas..._
 
 ## Relations/associations
 Both sides ("pointers and collections") should be stored explicitly, to be scalable.
@@ -12,3 +13,6 @@ RelID
 ## Libraries
 One option is to be able to create references acros projects. But then what happens with the "collection side of relations" ?
 The metamodel (or compiled meta) can be just a library in the current project. (Thus, we would always use the proper version of the meta if we go back in history).
+
+## Offline operation
+The client (browser) side remains the same, and the server infrastructure (or part of it) will be installed on the local machine. 
