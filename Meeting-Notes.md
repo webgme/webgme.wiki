@@ -16,3 +16,6 @@ The metamodel (or compiled meta) can be just a library in the current project. (
 
 ## Offline operation
 The client (browser) side remains the same, and the server infrastructure (or part of it) will be installed on the local machine. 
+
+## Server Side
+As a start: it should have the original "Core" functionality with notifications and inheritance (to be able to build a leaner "MGA" layer preferably in the browser).
