@@ -26,3 +26,27 @@ On the client side, only a subset of the object hierarchy will be loaded because
 
 The main goal is to design a datamodel that allows the execution of basic editing operations (1-6) without loading large number of new objects from the database. In particular, the speed and efficiency of the copy/move/subtype operations should not depend on the number of contained objects, nor should it require to load all contained children into memory. Similarly, changing attributes (or any other structural changes) should not require to load all subtypes transitively of the given prototype to propagate changes.
 
+## Database Objects
+
+>     node object:
+>         (id: hash)
+>         children map: relid -> node hash
+>         attributes map: name -> value
+>         collections map: target hash -> collector hash
+
+## Memory Objects
+
+>     node object:
+>         (id: memory)
+>         parent: node object (children back reference)
+>         children map: relid -> node object
+>         attributes map: name -> value
+>
+>     collector object:
+>         (id: memory)
+>         node: node object
+>         pointer: string
+>         collection: string
+>         parent: collector object (children back reference)
+>         parent relid: string
+>         children map: relid -> collector object
