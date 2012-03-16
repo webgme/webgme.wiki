@@ -38,15 +38,16 @@ The main goal is to design a datamodel that allows the execution of basic editin
 
 >     node object:
 >         (id: memory)
->         parent: node object (children back reference)
->         children map: relid -> node object
+>         hash: hash string
+>         parent: node object
+>         children map: relid -> node object or hash string
 >         attributes map: name -> value
+>         pointers map: name -> collector object or hash
 >
 >     collector object:
 >         (id: memory)
 >         node: node object
->         pointer: string
->         collection: string
->         parent: collector object (children back reference)
+>         name: string
+>         parent: collector object
 >         parent relid: string
->         children map: relid -> collector object
+>         children map: relid -> collector object or hash string
