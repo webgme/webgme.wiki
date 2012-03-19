@@ -24,3 +24,9 @@ Imagine that we have four models A, B, C and D then we have two pointers P and Q
 
 ## Meta as a library
 The metamodel can be a library that contains all objects that can be instantiated. This could support metamodel migration, but connections and other stuff can be problematic. On the other hand, using a library and displaying it as a toolbox could also be very useful. 
+
+## Removing objects from territory
+We cannot reliably remove objects from the territory since it might have circular references. It requires garbage collection (mark all objects unreachable and walk the object graph with the pattern). Even if we do this maintenance at every modification, it is still garbage collection, and I did not find any way to use reference counting to remove objects from territories.
+
+## Visiting object hierarchies with pattern
+A pattern cannot escape a subtree only trough the parent reference or other collections or references. We really must understand how to avoid revisiting an unmodified portion of the object graph to speed up the updates (and not potentially rescan the whole object graph)
