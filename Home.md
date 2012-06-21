@@ -10,6 +10,7 @@ This wiki is for supporting the planning, design and development of a Web-based 
 * Diagramming in JS
   * https://www.lucidchart.com  
   * http://www.gliffy.com
+* [UX Design](wiki/ux-design)
 
 ### Resources
 * [Resources for JS Development](wiki/Resources-for-JS-development)
