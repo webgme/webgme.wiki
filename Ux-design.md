@@ -1,3 +1,3 @@
-## Initial wireframe sketch
+### Initial wireframe sketch (06/20/2012)
 
-[[github_project_graph_page.png]]
+[[images/webgme_fw_sketch_1.jpg]]
