@@ -1,13 +1,16 @@
 ## #1: Storing visual properties of pointers
 
-Where do we store visualization related properties of pointers (i.e. visualizing an inheritance relationship between two data object requires widget specific properties to be persisted. Where do we store that information?)
+Where will store visualization related properties of pointers be stored(i.e. visualizing an inheritance relationship between two data object requires widget specific properties to be persisted. Where will that information going to be stored?)
 
-## #2: Global / widget specific visualization properties.
+## #2: Global / widget specific visualization properties
 
-Position
-Background-color
-etc...
-Are these properties going to be global properties of an object or widget specific local properties stored on a per widget basis?
+Visualization specific properties like:
+- Position
+- Rotation
+- Background-color
+- etc...
+
+Are these properties going to be global properties of an object or widget specific local properties stored on a per-widget basis?
 Pros and cons
 Global: i.e. position: 
 - the same object will be displayed at the exact same coordinates in each widget that supports positioning --> it is obvious for the user to recognize the items if a view changes but the items' position are the same
