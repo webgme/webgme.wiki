@@ -5,6 +5,7 @@ This wiki is for supporting the planning, design and development of a Web-based 
 * [User Stories](wiki/User-Stories)
 * [Distributed Operation](wiki/Distributed-Operation)
 * [Datamodel](wiki/Datamodel)
+* [Issues] (wiki/Issues)
 
 ### Product planning
 * Diagramming in JS
