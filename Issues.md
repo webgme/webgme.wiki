@@ -1,10 +1,8 @@
 ## #1: Storing visual properties of pointers
-***
 
 Where do we store visualization related properties of pointers (i.e. visualizing an inheritance relationship between two data object requires widget specific properties to be persisted. Where do we store that information?)
 
 ## #2: Global / widget specific visualization properties.
-***
 
 Position
 Background-color
