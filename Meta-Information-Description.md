@@ -8,5 +8,5 @@ This page tries to summarize the available keywords in the JSON format of a webg
       * max - integer for the maximum allowed number of children
       * minItems - array of integer which should be consonant with the _types_ and tells the minimum of each type of possible child (if a value is -1 then it means there is no restriction for the given type other than the _min_ itself)
       * maxItems - same as _minItems_ for the maximum allowed children
-   * **attributes** - object, member of the meta object, this collects the rules of the ordinary attributes of the object, all possible attribute of  the object should be described here
+   * **attributes** - object, member of the meta object, this collects the rules of the ordinary attributes of the object, all possible attribute of  the object should be described here (every member of this field should be a valid json-schema which describes the attribute - www.json-schema.org)
    * **pointers** - object member of the meta object which collects the rules regarding the allowed and needed pointers and pointer lists of the object
