@@ -15,3 +15,4 @@ This page tries to summarize the available keywords in the JSON format of a webg
       * max - integer about the maximum allowed number of targets
       * minItems - array of integer which should be consonant with the _types_ and tells the minimum amount of each target type (if the value is -1 then there is no limitation for the given allowed target type)
       * maxItems - same as _minItems_ but it describers the maximum allowed amounts
+* **base** this json reference object defines the ancestor of the object
