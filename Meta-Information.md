@@ -76,8 +76,8 @@
 //            },
 //            "pointers": {
 //              "base":{},
-//              "src":{"types":[{"$ref":"#state"}]},
-//              "dst":{"types":[{"$ref":"#state"}]}
+//              "src":{"types":[{"$ref":"#state"}],"min":1,"max":1},
+//              "dst":{"types":[{"$ref":"#state"}],"min":1,"max":1}
 //            }
 //          },
         },
@@ -110,8 +110,8 @@
 //            },
 //            "pointers": {
 //              "base":{},
-//              "src":{"types":[{"$ref":"#state"}]},
-//              "dst":{"types":[{"$ref":"#state"}]}
+//              "src":{"types":[{"$ref":"#state"}],"min":1,"max":1},
+//              "dst":{"types":[{"$ref":"#state"}],"min":1,"max":1}
 //            }
 //          },
         }
@@ -183,8 +183,8 @@
 //        },
 //        "pointers": {
 //          "base":{}
-            "src":{"types":[{"$ref":"#state"}]},
-            "dst":{"types":[{"$ref":"#state"}]}
+            "src":{"types":[{"$ref":"#state"}],"min":1,"max":1},
+            "dst":{"types":[{"$ref":"#state"}],"min":1,"max":1}
 //        }
 //      },
     }
