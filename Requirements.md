@@ -33,8 +33,17 @@
     - get treeIcon from meta model if defined
     - apply treeIcon color on icon if defined
 
-## Settings
+### Tree browser Settings
 
 - Revealing source in tree browser (and vice-versa)
 - Filtering (don't show connections)
 - List meta sheets for instances
+
+
+## Status bar
+
+- get rid off branch selector
+- consolidate connected and in-sync status flags (probably 3 is enough)
+- out sync should block further edits/warn user
+- why should we able to disable keyboard shortcuts? maybe add help button instead
+- display what keyboard shortcuts are
