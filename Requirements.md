@@ -47,3 +47,5 @@
 - out sync should block further edits/warn user
 - why should we able to disable keyboard shortcuts? maybe add help button instead
 - display what keyboard shortcuts are
+- turn debug level off, show it in debug mode only (it needs to go under console settings one console panel is added)
+- show list of other users viewing/editing same project/branch
