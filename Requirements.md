@@ -37,4 +37,4 @@
 
 - Revealing source in tree browser (and vice-versa)
 - Filtering (don't show connections)
-- Display meta sheets for instances
+- List meta sheets for instances
