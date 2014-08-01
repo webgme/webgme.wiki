@@ -32,3 +32,9 @@
 - tree icon
     - get treeIcon from meta model if defined
     - apply treeIcon color on icon if defined
+
+## Settings
+
+- Revealing source in tree browser (and vice-versa)
+- Filtering (don't show connections)
+- Display meta sheets for instances
