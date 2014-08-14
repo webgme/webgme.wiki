@@ -49,3 +49,47 @@
 - display what keyboard shortcuts are
 - turn debug level off, show it in debug mode only (it needs to go under console settings one console panel is added)
 - show list of other users viewing/editing same project/branch
+
+# Property grid #
+
+- read-only attributes
+- type support
+    - string
+    - boolean
+    - number
+    - asset
+    - hierarchical types
+    - drop down list of values
+    - single selection of values
+    - multiple selection of values
+    - color with color picker
+    - date/time
+
+## GME specific property grid ##
+
+- ID + copy permanent object link
+- Guid + copy guid
+
+- reset to default
+
+### Attributes ###
+
+- name
+- asset
+    - upload new file
+    - download asset
+    - copy asset value/url?
+- color
+    - copy value (hex)
+
+### Pointers ###
+
+- show to pointers with link + navigation to object
+- show all from pointers + navigation to objects
+
+### Registry ###
+
+- position
+- decorator
+- icons
+- etc.
