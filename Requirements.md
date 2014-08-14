@@ -70,7 +70,7 @@
 - ID + copy permanent object link
 - Guid + copy guid
 - reset to default
-- if no object is selected then show a text that no active object.
+- if no object is selected then show a text: 'No active object.'
 
 ### Attributes ###
 
