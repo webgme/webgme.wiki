@@ -12,7 +12,7 @@ This wiki is for supporting the planning, design and development of a Web-based 
   * https://www.lucidchart.com  
   * http://www.gliffy.com
 * [UX Design](wiki/ux-design)
-* [Re-architect] (wiki/re-architect)
+* [Front end rearchitect ] (wiki/Front end rearchitect )
 
 ### Resources
 * [Resources for JS Development](wiki/Resources-for-JS-development)
