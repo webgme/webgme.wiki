@@ -40,8 +40,8 @@
 
 ####GME Server
 
-* Server code (out of scope of this effort).
-* Core library  (out of scope of this effort).
+* Server code (out of scope of refactoring).
+* Core library  (out of scope of refactoring).
 * Everything form old WebGME repository that is not refactored into GME-app.
 
 ####GME App
