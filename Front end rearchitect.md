@@ -62,5 +62,5 @@
   * Wrapping non-refactored components (eg. DiagramEditor) for GME App
 
 * 12/2014: 
-  * Beta release of GME Service and GME App
+  * Beta release of GME Services and GME App
  
