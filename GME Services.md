@@ -2,14 +2,14 @@
 Server-side calls outside of the scope of model operations. 
 
 ## Project Services
-- __GET projects/list__ - returns list of all projects with metadata
-- __GET projects/show/:id__ - returns a project's metadata
-- __POST projects/import (projectName, metadata, projectJSON)__
-- __GET projects/export/:id__ - exports a project as JSON/zip (all branches)
-- __POST projects/destroy (id)__ 
-- __ GET branches/show/:id__ - return branch's metadata
-- __ GET branches/export/:id__ - exports a branch
-- __ POST branches/destroy (id)__
+- GET projects/list - returns list of all projects with metadata
+- GET projects/show/:id - returns a project's metadata
+- POST projects/import (projectName, metadata, projectJSON)
+- GET projects/export/:id - exports a project as JSON/zip (all branches)
+- POST projects/destroy (id)
+- GET branches/show/:id - return branch's metadata
+- GET branches/export/:id - exports a branch
+- POST branches/destroy (id)
 
 RESTful would be nice. Primarily b/c it would allow easier integration/use from other platforms, and it could be partially public (w/o auth).
 
