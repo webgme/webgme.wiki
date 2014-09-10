@@ -13,6 +13,7 @@ This wiki is for supporting the planning, design and development of a Web-based 
   * http://www.gliffy.com
 * [UX Design](wiki/ux-design)
 * [Front end rearchitect ] (wiki/Front end rearchitect )
+* [GME Services] (GME Services)
 
 ### Resources
 * [Resources for JS Development](wiki/Resources-for-JS-development)
