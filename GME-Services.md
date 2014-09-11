@@ -22,6 +22,7 @@ RESTful would be nice. Primarily b/c it would allow easier integration/use from 
 - pointer with objectId to inside project for more metadata
 - list if users and roles
 - created date
+- public flag
 - last commit metadata:
    - timestamp
    - message
