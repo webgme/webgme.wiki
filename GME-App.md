@@ -12,12 +12,6 @@ Could not retrieve content.
 
 __Url:__ `/404`
 
-## 404
-
-Could not retrieve content.
-
-__Url:__ `/404`
-
 ## 401
 
 Unauthorized error.
