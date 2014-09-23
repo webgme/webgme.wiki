@@ -84,8 +84,44 @@ __Url:__ `/dashboard/projects/:serverId/:projectId/destroy`
 
 ## Project
 
-Open a project.
+Abstract state. Redirects to default branch if not specified.
+Open a project in view or edit mode depending on access rights.
 
 __Url:__ `/project/:serverId/:projectId`
 
+### Project.Commits
+
+Commit history back from attribute specified. If no attribute, opens default branch.
+
+__Url:__ `/project/:serverId/:projectId/commits/:branchNameOrCommitHash`
+
+### Project.Commits
+
+Commit history back from attribute specified. If no attribute, opens default branch.
+
+__Url:__ `/project/:serverId/:projectId/commits/:branchNameOrCommitHash`
+
+### Project.Branches
+
+List all branches
+
+__Url:__ `/project/:serverId/:projectId/branches
+
+### Project.Commit
+
+Open branch.
+
+Abstract. Redirects to root if no object specified.
+
+Shows diff of commit specified. If no attribute, opens default branch.
+
+__Url:__ `/project/:serverId/:projectId/commit/:branchNameOrCommitHash`
+
+### Project.View
+
+__Url:__ `/project/:serverId/:projectId/view/:branchNameOrCommitHash/:objectPath`
+
+### Project.edit
+
+__Url:__ `/project/:serverId/:projectId/edit/:branchNameOrCommitHash/:objectPath`
 
