@@ -14,6 +14,7 @@ This wiki is for supporting the planning, design and development of a Web-based 
 * [UX Design](wiki/ux-design)
 * [Front end rearchitect ] (wiki/Front end rearchitect )
 * [GME Services] (GME Services)
+* [GME App](GME App)
 
 ### Resources
 * [Resources for JS Development](wiki/Resources-for-JS-development)
