@@ -82,3 +82,10 @@ Destroy project
 
 __Url:__ `/dashboard/projects/:serverId/:projectId/destroy`
 
+## Project
+
+Open a project.
+
+__Url:__ `/project/:serverId/:projectId`
+
+
