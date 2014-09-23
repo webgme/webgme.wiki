@@ -18,6 +18,10 @@ Unauthorized error.
 
 __Url:__ `401`
 
+## Auth
+
+Abstract state.
+
 ### Auth.Login
 
 Login form.
