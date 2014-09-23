@@ -127,7 +127,7 @@ __Url:__ `/project/:serverId/:projectId/commit/:branchNameOrCommitHash`
 
 __Url:__ `/project/:serverId/:projectId/view/:branchNameOrCommitHash/:objectPath`
 
-### Project.edit
+### Project.Edit
 
 __Url:__ `/project/:serverId/:projectId/edit/:branchNameOrCommitHash/:objectPath`
 
