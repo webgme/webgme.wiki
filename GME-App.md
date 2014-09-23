@@ -6,11 +6,23 @@ An (anonymous) user has just landed. We do not know what this user can do here.
 
 __Url:__ `/`
 
-## Auth
+## 404
 
-Abstract state. Redirects to Auth.Login.
+Could not retrieve content.
 
-__Url:__ `auth`
+__Url:__ `/404`
+
+## 404
+
+Could not retrieve content.
+
+__Url:__ `/404`
+
+## 401
+
+Unauthorized error.
+
+__Url:__ `401`
 
 ### Auth.Login
 
