@@ -8,7 +8,7 @@ __Url:__ `/`
 
 ## 404
 
-Could not retrieve content.
+Content not found.
 
 __Url:__ `/404`
 
@@ -107,12 +107,6 @@ Commit history back from attribute specified. If no attribute, opens default bra
 
 __Url:__ `/project/:serverId/:projectId/commits/:branchNameOrCommitHash`
 
-### Project.Branches
-
-List all branches
-
-__Url:__ `/project/:serverId/:projectId/branches
-
 ### Project.Commit
 
 Open branch.
@@ -122,6 +116,12 @@ Abstract. Redirects to root if no object specified.
 Shows diff of commit specified. If no attribute, opens default branch.
 
 __Url:__ `/project/:serverId/:projectId/commit/:branchNameOrCommitHash`
+
+### Project.Branches
+
+List all branches
+
+__Url:__ `/project/:serverId/:projectId/branches
 
 ### Project.View
 
