@@ -10,5 +10,5 @@ During the concatenation of two differences we try to discover the conflicts bet
 * if the same attribute / registry / pointer of a node was modified, then it is a conflict and the user should decide which value should be handled as final
 * if we try to update a node which (or any of its ancestors or containers) was previously removed, we got a conflict and the user should decide whether to keep the conflicted node or not (it is possible that the conflicted node is not the node where the actual change happened but some of its ancestor or container
 * if we try to delete a node which (or any of its children or successor) was updated earlier, we got a conflict
-* if we move a node which was moved earlier to another place, we do not get a conflict ?!?
+* if we move a node which was moved earlier to another place, we get a conflict
 * if the META rules of the node was previously changed so that the current modification would be invalid we did not get a conflict as this is 'only' META rule violation which should be handled separately
