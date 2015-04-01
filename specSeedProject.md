@@ -2,6 +2,8 @@
 - [ ] reviewed
 - [ ] implemented
 
+## Description
+The **seed project** functionality is intended to let the user quickly instantiate projects from snapshots of other projects (either from the database or from the file-system). It is very similar to the **create from file** functionality, but in this case the user will only set the source of the new project instead of giving the whole serialized form. 
 ## Parameters
 - **type**: file / db the file means that the seed can be found on the filesystem, the db menas that the seed is an already existing project
 - **seedName**: the name of the seed (either a project name or a file name)
