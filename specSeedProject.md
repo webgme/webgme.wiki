@@ -17,7 +17,7 @@ The parameters can be given to the rest command `seedProject` as URI parameters.
 
 ## Possible HTTP results
 - **200**: the request has been processed successfully, the created project can be accessed
-- **400**: the request has some parameter missing or the user try to overwrite another project
+- **400**: the request has some parameter missing or the user tries to overwrite another project
 - **401**: the authentication of the user failed, either because he cannot be located or he has no access to the database at all (if the user identification or session identification was missing, then the request could be re-tried after those gaps filled)
 - **403**: the user does not have the necessary user rights to execute the command
 - **404**: the seed cannot be found / the given branch or commit of the seed cannot be found
