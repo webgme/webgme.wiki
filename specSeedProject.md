@@ -22,6 +22,7 @@ The parameters can be given to the rest command 'seedProject' as URI parameters.
 
 ## Example URL
 `http://webgme.org/rest/seedProject?type=db&seedName=SignalFlowSystem&seedBranch=master&projectName=MySFS`
+
 This request will copy the latest state of master branch of the project 'SignalFlowSystem' in the database and create the 'MySFS' project with a master branch from it.
 ## Client API
 The function signature on the client will be the following:
