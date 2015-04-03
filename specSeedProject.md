@@ -8,7 +8,7 @@ The **seed project** functionality is intended to let the user quickly instantia
 - **type**: file / db the file means that the seed can be found on the filesystem, the db menas that the seed is an already existing project
 - **seedName**: seed project's name (either a project name or a file name)
 - the following parameters are meaningful only if the type of the fork is 'db'
- - **seedBranch**: the name of the source branch
+ - **seedBranch**: the name of the source branch [`master` by default]
  - **seedCommit**: the hash of the source commit **[has precedence over the seedBranch parameter]**
 - **projectName**: the name of the `toBeCreated` project
 - **branch**: the `toBeCreated` branch [`master` by default]
