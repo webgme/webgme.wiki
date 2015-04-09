@@ -2,3 +2,12 @@ right now this page only collects notes regarding the upcoming socket.io refacto
 - each room should represent a branch
 - two level rooms are needed (one for the project and a sub-room for the branch)
 - we have to fix the reconnection issues (right now the socket.io:manager is not used at all, but we could gain from it)
+- as there are no option to have multiple layer of rooms, we need to both namespaces and rooms:
+ - this means that we should have a namespace for every project and then a room for every branch, based on the proposed valid API calls we might want to consider branch rooms and user rooms
+ - branch rooms would be good for online collaborative work
+ - user rooms would be good for having a dedicated 'branch' and working on that without any disturbance and after finishing we can try to merge our work to some public branch or 'publishing' it as a new branch so we can continue later
+- as we should use namespaces this means that the user can open many projects at the same time, but he will get one project per channel (multiple socket.io connection will be established). this also means that we will have a global namespace for project manipulation and eventing
+- Valid API calls on different levels:
+ - global: list projects, create project, delete project
+ - namespace: [connecting to the namespace equivalent to current openProject], useBranch (join room / create room), closeBranch (leave room), listBranches (list rooms), createBranch(create room, from other branch or commit, public/private)
+ - rooms: update (branch)
