@@ -2,7 +2,7 @@ right now this page only collects notes regarding the upcoming socket.io refacto
 - each room should represent a branch
 - two level rooms are needed (one for the project and a sub-room for the branch)
 - we have to fix the reconnection issues (right now the socket.io:manager is not used at all, but we could gain from it)
-- as there are no option to have multiple layer of rooms, we need to both namespaces and rooms:
+- as there are no option to have multiple layer of rooms, we need both namespaces and rooms:
  - this means that we should have a namespace for every project and then a room for every branch, based on the proposed valid API calls we might want to consider branch rooms and user rooms
  - branch rooms would be good for online collaborative work
  - user rooms would be good for having a dedicated 'branch' and working on that without any disturbance and after finishing we can try to merge our work to some public branch or 'publishing' it as a new branch so we can continue later
@@ -11,3 +11,5 @@ right now this page only collects notes regarding the upcoming socket.io refacto
  - global: list projects, create project, delete project
  - namespace: [connecting to the namespace equivalent to current openProject], useBranch (join room / create room), closeBranch (leave room), listBranches (list rooms), createBranch(create room, from other branch or commit, public/private)
  - rooms: update (branch)
+- As we will have different namespaces, this means that we can separate the global eventing from the branch eventing (like there will be a /news namespace, so the project navigator can use a client actor, which solely have a connection to the /news namespace and all rooms and all related actions will send a message to the /news - on the server side, so everyone can be noticed about any project / branch updates
+- Unfortunately the underlying state machines will not be more simple, but we can separate them and we can also introduce waiting lists so that we will avoid any race conditions (though we still cannot avoid conflicts, but that is just the nature of online collaboration)
