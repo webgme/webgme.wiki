@@ -14,3 +14,18 @@ Steps:
 -	Run “VsDevCmd.bat” file from C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools
 -	Execute these commands: “npm install node-gyp –g; npm install bcrypt –g”
 -	Then run “npm install webgme” and that should install it correctly 
+
+N.B. If you still get the following error (with multiple Visual Studios installed) for the bcrypt install use `npm --msvs_version=2013 install bcrypt -g`:
+
+```
+C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\V120\Microsoft.Cpp.Platform.t
+argets(64,5): error MSB8020: The build tools for v140 (Platform Toolset = 'v140
+') cannot be found. To build using the v140 build tools, please install v140 bu
+ild tools.  Alternatively, you may upgrade to the current Visual Studio tools b
+y selecting the Project menu or right-click the solution, and then selecting "U
+pgrade Solution...". [C:\Users\pmeijer\AppData\Roaming\npm\node_modules\bcrypt\
+build\bcrypt_lib.vcxproj]
+```
+
+
+
