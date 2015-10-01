@@ -17,7 +17,7 @@ Steps:
  -       `npm install node-gyp –g; npm install bcrypt –g`
 -	Then run “npm install webgme” and that should install it correctly 
 
-N.B. If you still get the following error (with multiple Visual Studios installed) for the bcrypt install use `npm --msvs_version=2013 install bcrypt -g`:
+N.B. If you still get the following error (with multiple Visual Studios installed) for use `npm --msvs_version=2013 install ***`:
 
 ```
 C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\V120\Microsoft.Cpp.Platform.t
