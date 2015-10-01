@@ -11,7 +11,8 @@ Tools:
 Steps:
 -	Install all packages mentioned above
 -	Open "Developer Command Prompt for VS2013" as Administrator and use it as the terminal for all of the below commands
--	Run “VsDevCmd.bat” file from C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools
+-	Run “VsDevCmd.bat” file from
+ -       `cd C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools`
 -	Execute these commands: “npm install node-gyp –g; npm install bcrypt –g”
 -	Then run “npm install webgme” and that should install it correctly 
 
