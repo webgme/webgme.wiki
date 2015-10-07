@@ -195,3 +195,73 @@ client.completeTransaction('end of commitMessage', function (err, result) {
   console.log(result.status);
 });
 ```
+
+#### Getting Meta information and using it
+```javascript
+var nodeObj = client.getNode('someIdToTheAlreadyLoadedNodeInQuestion');
+
+//Get an array of Meta defined attribute names of the node
+var attributeNames = nodeObj.getValidAttributeNames();
+
+//Get an array of Meta defined pointer names
+var pointerNames = nodeObj.getValidPointerNames();
+
+//Get an array of Meta defined set names of the node
+var setNames = nodeObj.getValidSetNames();
+
+//let's set the target of one of the pointers
+var pointerNames = pointerNames[indexOfOurSelectedPointer];
+client.makePointer(nodeObj.getId(), pointerName, 'theIdOfTheLoadedTargetNode', 'commit message');
+
+//now let's add a member to one of the possible sets
+var setName = setNames[indexOfOurSelectedSet];
+client.addMember(nodeObj.getId(), 'theIdOfTheMemberNodeThatAlsoShouldBeAlreadyLoaded', setName, 'commit message');
+```
+
+#### Changing the Meta Rules
+```javascript
+//First we find the Meta node on which we intend to make changes
+var allMetaNodes = client.getAllMetaNodes();
+var myMetaNode = allMetaNodes[indexOfTheNodeInQuestion];
+
+//then we can define a new attribute
+client.setAttributeSchema(myMetaNode.getId(), 'nameOfTheNewAttribute', {
+ type: 'typeOfTheNewAttribute', //integer, float, asset, string,
+ enum: ['array', 'of', 'possible', 'values'] //this field is optional
+});
+
+//if we want the attribute to have a default value, we should set that
+client.setAttributes(myMetaNode.getId(), 'nameOfTheNewAttribute', 'defaultValue', 'commit message');
+
+//let's also define a new children type
+client.updateValidChildrenItem(myMetaNode.getId(), {
+ id:'theIdOfTheLoadedNewChildrenType',
+ min: theMinimumNecessaryAmountOfThisTypeOfChildren, //optional
+ max: theMaximumAllowedChildrenOfThisType
+});
+
+//finally define a new pointer and a set with some possible target types
+client.setPointerMeta(myMetaNode.getId(), 'newPointerName', {
+ max:1 //the maximum allowed number of target for a pointer should always be 1, otherwise it is a set
+ items: [
+  {
+   id: 'idOfALoadedNodeThatWillBeAPossibleTargetType'
+  },
+  {
+   id: 'idOfAnotherLoadedNode'
+  }
+ ]
+});
+
+client.setPointerMeta(myMetaNode.getId(), 'newSetName', {
+ items: [
+  {
+   id: 'idOfALoadedNodeThatWillBeAPossibleMemberType'
+  },
+  {
+   id: 'idOfAnotherLoadedNode'
+  }
+ ]
+});
+
+```
