@@ -5,12 +5,12 @@ automatically evaluate the javascript code defined in the body element
 tagged `on-gme-init`, e.g. `<body on-gme-init="myInit()">`. 
 For an example see [webgme-boilerplate](https://github.com/webgme/webgme-boilerplate/blob/master/src/app/index.html).
 
-### Working with the client.
-Getting an instance:
+### Working with the GME client API
+#### Creating an instance
 
 `var client = new GME.classes.Client(GME.gmeConfig);`
 
-Connecting to the server/storage:
+#### Connecting to the WebGME database (server/storage)
 
 ```javascript
 client.connectToDatabase(function (err) {
@@ -18,10 +18,10 @@ client.connectToDatabase(function (err) {
 });
 ```
 
-Listing projects and branches:
+#### Listing projects and branches
 
 ```javascript
-//Pass true as first argument to get an object indexed by project Ids.
+//Pass true as the first argument to get an object indexed by project Ids.
 client.getProjectsAndBranches(false, function (err, projects) {
      // projects:
      // [{
@@ -39,7 +39,7 @@ client.getProjectsAndBranches(false, function (err, projects) {
 });
 ```
 
-Selecting a project and branch:
+#### Selecting a project and a branch
 
 ```javascript
 client.selectProject('projectId', 'master', function (err) {
@@ -48,7 +48,7 @@ client.selectProject('projectId', 'master', function (err) {
 });
 ```
 
-Loading/watching nodes:
+#### Loading/watching (i.e. listening on changes) nodes
 
 ```javascript
 // Define patterns for nodes to load/watch.
@@ -109,7 +109,7 @@ function eventHandler(events) {
 }
 ```
 
-Meta nodes:
+#### Meta nodes
 
 ```javascript
 // Get an array of all the META nodes as nodeObjs.
@@ -118,7 +118,8 @@ Meta nodes:
 var metaNodes = client.getAllMetaNodes();
 ```
 
-NodeObjs and transactions:
+#### NodeObjs and transactions
+
 ```javascript
 var nodeObj = client.getNode('someIdToANodeThatIsLoaded');
 if (!nodeObj) {
@@ -170,7 +171,7 @@ client.setAttribute(childId, 'name', 'newlyCreated');
 client.delMoreNodes(['id1', 'id2'], 'Commit Message');
 ```
 
-Transactions
+#### Transactions
 
 ```javascript
 var nodeId = 'someIdToANodeThatIsLoaded';
