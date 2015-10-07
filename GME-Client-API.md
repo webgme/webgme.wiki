@@ -43,6 +43,29 @@ client.selectProject('projectId', 'master', function (err) {
 });
 ```
 
+Loading/watching nodes:
+
+```
+// Define patterns for nodes to load/watch.
+var patterns = {};
+
+// The root-node (with path '') always exist.
+// Load the children at the first level (0-99999999999999...)
+patterns[''] = {children: 1}; 
+
+// Add a user associated with the pattern and an event handler.
+// The eventHandler will be invoked when the nodes within the territory (=nodes matching the patterns)
+// changes or on initial load (updateTerritory) - see example below.
+var userId = client.addUI(null, eventHandler);
+
+// Initiate the initial load of nodes matching the patterns.
+client.updateTerritory(userId, patterns);
+
+// When we are no longer interested in the the nodes for the userId, we remove the user.
+// This will prevent further invocations of our eventHandler and it will be cleaned up.
+client.removeUI(userId);
+```
+
 
 
 
