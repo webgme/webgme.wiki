@@ -69,9 +69,15 @@ client.updateTerritory(userId, patterns);
 client.removeUI(userId);
 ```
 
-The eventHandler and nodeObj ([getters](https://github.com/webgme/webgme/blob/master/src/client/js/client/gmeNodeGetter.js), [setters](https://github.com/webgme/webgme/blob/master/src/client/js/client/gmeNodeSetter.js))
+The eventHandler and nodeObj (APIs are at [getters](https://github.com/webgme/webgme/blob/master/src/client/js/client/gmeNodeGetter.js), [setters](https://github.com/webgme/webgme/blob/master/src/client/js/client/gmeNodeSetter.js))
 
 ```javascript
+// The eventHandler is invoked whenever there are changes to the nodes
+// matching any of the patterns.
+// There are three cases when it is triggered.
+// 1) updateTerritory was invoked for the user.
+// 2) Another client made changes to nodes within the territory.
+// 3) We made changes to any of the nodes (via the getters).
 function eventHandler(events) {
   var i,
       nodeObj;
@@ -98,4 +104,54 @@ function eventHandler(events) {
 }
 ```
 
+Meta nodes:
 
+```javascript
+// Get an array of all the META nodes as nodeObjs.
+// Since these may change it is a good idea to invoke this each time the territory of the root changes.
+var metaNodes = client.getAllMetaNodes();
+```
+
+NodeObjs and transactions:
+```javascript
+var nodeObj = client.getNode('someIdToANodeThatIsLoaded');
+if (!nodeObj) {
+  // If the node was not loaded we end up here
+}
+// Getting the name.
+var name = nodeObj.getAttribute('name');
+
+// Getting the id of the base and the bases of a node is always loaded.
+var baseId = nodeObj.getBaseId();
+var baseNode = client.getNode(baseId);
+var baseIdOfBase = baseNode.getBaseId(); //etc...
+
+// Getting the id of the parent and the parents of a node is always loaded.
+var parentId = nodeObj.getParentId();
+var parentNode = client.getNode(parentId);
+var parentIdOfParent = parentNode.getParentId(); //etc...
+
+// Getting the ids of the children - N.B. these are not guaranteed to be loaded,
+// to load the nodes you need to add a pattern from your node.
+var childrenIds = nodeObj.getChildrenIds();
+
+// Setters are methods of the client and not accessible on the nodeObjects themselves.
+// Just like getNode, you need to make sure the node is actually loaded.
+// Each setter will result in a commit to the server and persisted in the data-base
+// and you can pass an optional commit message.
+// You can also start and complete transactions see below.
+var nodeId = 'someIdToANodeThatIsLoaded';
+
+// Setting the name
+client.setAttributes(nodeId, 'name', 'newName', 'Commit Message');
+
+// Creating a new child
+var childCreationParams = {
+  parentId: nodeId,
+  baseId: 'idToALoadedNodeThatWillBeTheBaseOfTheNewNode'
+};
+nodeObj.createChild(childCreationParams, 'Commit Message');
+
+// Delete nodes
+client.delMoreNodes(['id1', 'id2'], 'Commit Message');
+```
