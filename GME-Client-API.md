@@ -144,7 +144,7 @@ var childrenIds = nodeObj.getChildrenIds();
 // nodeObjects themselves.
 // Just like getNode, you need to make sure the node is actually loaded.
 // Each setter will result in a commit to the server and persisted in 
-// the data-base and you can pass an optional commit message.
+// the database and you can pass an optional commit message.
 // You can also start and complete transactions see below.
 var nodeId = 'someIdToANodeThatIsLoaded';
 
@@ -176,7 +176,7 @@ client.setRegistry(nodeId, 'position', {x: 100, y:200}, 'some more changes');
 // When we have made all of our changes we make a single commit.
 client.completeTransaction('end of commitMessage', function (err, result) {
   // Here we have the option to get notified when the commit has reached the server
-  // and been persisted in the data-base.
+  // and been persisted in the database.
 
   // The commit hash of the new state of our model.
   console.log(result.hash);
