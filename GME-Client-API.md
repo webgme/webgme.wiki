@@ -14,13 +14,14 @@ Connecting to the server/storage:
 
 ```javascript
 client.connectToDatabase(function (err) {
-     //Here we have established a connection
+     // Here we have established a connection.
 });
 ```
 
 Listing projects and branches:
 
 ```javascript
+//Pass true as first argument to get an object indexed by project Ids.
 client.getProjectsAndBranches(false, function (err, projects) {
      // projects:
      // [{
@@ -78,10 +79,10 @@ The eventHandler and nodeObj (APIs are at [getters](https://github.com/webgme/we
 ```javascript
 // The eventHandler is invoked whenever there are changes to the nodes
 // matching any of the patterns.
-// There are three cases when it is triggered.
-// 1) updateTerritory was invoked for the user.
+// There are three cases when it is triggered:
+// 1) updateTerritory was invoked by us.
 // 2) Another client made changes to nodes within the territory.
-// 3) We made changes to any of the nodes (via the getters).
+// 3) We made changes to any of the nodes (via the setters).
 function eventHandler(events) {
   var i,
       nodeObj;
@@ -92,14 +93,14 @@ function eventHandler(events) {
       // updateTerritory we invoked.
       nodeObj = client.getNode(events[i].eid);
 
-      // The nodeObj contains methods querying and changing the node, see below.
+      // The nodeObj contains methods for querying the node, see below.
     } else if (events[i].etype === 'update') {
       // There were changes to the node (some might not apply to your application).
       // The node is still loaded and we have access to it.
       nodeObj = client.getNode(events[i].eid);
     } else if (events[i].etype === 'unload') {
       // The node was removed from the model (we can no longer access it).
-      // We still get the path/id from events[i].eid
+      // We still get the path/id via events[i].eid
     } else {
       // "Technical events" not used.
     }
@@ -121,7 +122,7 @@ NodeObjs and transactions:
 ```javascript
 var nodeObj = client.getNode('someIdToANodeThatIsLoaded');
 if (!nodeObj) {
-  // If the node was not loaded we end up here
+  // If the node was not loaded we end up here.
 }
 // Getting the name.
 var name = nodeObj.getAttribute('name');
@@ -156,7 +157,14 @@ var childCreationParams = {
   parentId: nodeId,
   baseId: 'idToALoadedNodeThatWillBeTheBaseOfTheNewNode'
 };
-nodeObj.createChild(childCreationParams, 'Commit Message');
+var childId = nodeObj.createChild(childCreationParams, 'Commit Message');
+
+// The new children are always loaded so we can access it via getNode,
+// and/or make changes to it via the setters.
+var childNode = client.getNode(childId);
+var childName = childNode.getAttribute('name'); // This will inherited from the base..
+
+client.setAttribute(childId, 'name', 'newlyCreated');
 
 // Delete nodes
 client.delMoreNodes(['id1', 'id2'], 'Commit Message');
@@ -169,7 +177,7 @@ var nodeId = 'someIdToANodeThatIsLoaded';
 client.startTransaction('start of commitMessage');
 
 // While transaction is open nothing will be committed to the server.
-client.setAttributes(nodeId, 'name', 'newName', 'some changes within the transaction');
+client.setAttributes(nodeId, 'name', 'newName', 'changes within the transaction');
 
 client.setRegistry(nodeId, 'position', {x: 100, y:200}, 'some more changes');
 
