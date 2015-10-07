@@ -218,7 +218,7 @@ var setName = setNames[indexOfOurSelectedSet];
 client.addMember(nodeObj.getId(), 'theIdOfTheMemberNodeThatAlsoShouldBeAlreadyLoaded', setName, 'commit message');
 ```
 
-#### Changing the Meta Rules
+#### Changing the Meta Rules (API is at [meta](https://github.com/webgme/webgme/blob/master/src/common/core/users/meta.js))
 ```javascript
 //First we find the Meta node on which we intend to make changes
 var allMetaNodes = client.getAllMetaNodes();
