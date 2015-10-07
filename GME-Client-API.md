@@ -1,7 +1,7 @@
 ### Getting access to GME classes
 The build `./dist/webgme.classes.build.js` will create a global variable `GME` when included in an app. When it is ready to be used it will automatically eval the javascript code defined in the element tagged `on-gme-init`, e.g. `<body on-gme-init="myInit()">`. For an example see [webgme-boilerplate](https://github.com/webgme/webgme-boilerplate/blob/master/src/app/index.html).
 
-### Initializing the Client
+### Working with the client.
 Getting an instance:
 
 `var client = new GME.classes.Client(GME.gmeConfig);`
@@ -49,7 +49,7 @@ Loading/watching nodes:
 // Define patterns for nodes to load/watch.
 var patterns = {};
 
-// The root-node (with path '') always exist.
+// The root-node (with path '') always exist in a project so it is the safest starting point.
 // Load the children at the first level (0-99999999999999...)
 patterns[''] = {children: 1}; 
 
@@ -66,6 +66,30 @@ client.updateTerritory(userId, patterns);
 client.removeUI(userId);
 ```
 
+The eventHandler
 
+```
+function eventHandler(events) {
+  var i,
+      nodeObj;
+  for (i = 0; i < events.length; i += 1) {
+    if (events[i].etype === 'load') {
+      // The node is loaded and we have access to it.
+      // It was either just created or this is the initial updateTerritory we invoked.
+      nodeObj = client.getNode(events[i].eid);
 
+      // The nodeObj contains methods querying and changing the node.
+    } else if (events[i].etype === 'update') {
+      // There were changes to the node (some might not apply to your application).
+      // The node is still loaded and we have access to it.
+      nodeObj = client.getNode(events[i].eid);
+    } else if (events[i].etype === 'unload') {
+      // The node was removed from the model (we can no longer access it).
+      // We still get the path/id from events[i].eid
+    } else {
+      // "Technical events" not used.
+    }
+  }
 
+}
+```
