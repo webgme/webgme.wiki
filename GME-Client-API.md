@@ -1,5 +1,9 @@
 ### Getting access to GME classes
-The build `./dist/webgme.classes.build.js` will create a global variable `GME` when included in an app. When it is ready to be used it will automatically eval the javascript code defined in the element tagged `on-gme-init`, e.g. `<body on-gme-init="myInit()">`. For an example see [webgme-boilerplate](https://github.com/webgme/webgme-boilerplate/blob/master/src/app/index.html).
+The build `./dist/webgme.classes.build.js` will create a global variable 
+`GME` when included in an app. When it is ready to be used it will 
+automatically evaluate the javascript code defined in the bodey element 
+tagged `on-gme-init`, e.g. `<body on-gme-init="myInit()">`. 
+For an example see [webgme-boilerplate](https://github.com/webgme/webgme-boilerplate/blob/master/src/app/index.html).
 
 ### Working with the client.
 Getting an instance:
@@ -108,7 +112,8 @@ Meta nodes:
 
 ```javascript
 // Get an array of all the META nodes as nodeObjs.
-// Since these may change it is a good idea to invoke this each time the territory of the root changes.
+// Since these may change it is a good idea to invoke this each time
+// the territory of the root changes.
 var metaNodes = client.getAllMetaNodes();
 ```
 
@@ -135,10 +140,11 @@ var parentIdOfParent = parentNode.getParentId(); //etc...
 // to load the nodes you need to add a pattern from your node.
 var childrenIds = nodeObj.getChildrenIds();
 
-// Setters are methods of the client and not accessible on the nodeObjects themselves.
+// Setters are methods of the client and not accessible on the 
+// nodeObjects themselves.
 // Just like getNode, you need to make sure the node is actually loaded.
-// Each setter will result in a commit to the server and persisted in the data-base
-// and you can pass an optional commit message.
+// Each setter will result in a commit to the server and persisted in 
+// the data-base and you can pass an optional commit message.
 // You can also start and complete transactions see below.
 var nodeId = 'someIdToANodeThatIsLoaded';
 
@@ -154,4 +160,29 @@ nodeObj.createChild(childCreationParams, 'Commit Message');
 
 // Delete nodes
 client.delMoreNodes(['id1', 'id2'], 'Commit Message');
+```
+
+Transactions
+
+```javascript
+var nodeId = 'someIdToANodeThatIsLoaded';
+client.startTransaction('start of commitMessage');
+
+// While transaction is open nothing will be committed to the server.
+client.setAttributes(nodeId, 'name', 'newName', 'some changes within the transaction');
+
+client.setRegistry(nodeId, 'position', {x: 100, y:200}, 'some more changes');
+
+// When we have made all of our changes we make single commit.
+client.completeTransaction('end of commitMessage', function (err, result) {
+  // Here we have the option to get notified when the commit has reached the server
+  // and been persisted in the data-base.
+
+  // The commit hash of the new state of our model.
+  console.log(result.hash);
+
+  // If we are working in a branch - this is the status of our commit.
+  // 'SYNCED', 'FORKED'.
+  console.log(result.status);
+});
 ```
