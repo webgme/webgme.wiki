@@ -8,7 +8,7 @@ Getting an instance:
 
 Connecting to the server/storage:
 
-```
+```javascript
 client.connectToDatabase(function (err) {
      //Here we have established a connection
 });
@@ -16,7 +16,7 @@ client.connectToDatabase(function (err) {
 
 Listing projects and branches:
 
-```
+```javascript
 client.getProjectsAndBranches(false, function (err, projects) {
      // projects:
      // [{
@@ -36,7 +36,7 @@ client.getProjectsAndBranches(false, function (err, projects) {
 
 Selecting a project and branch:
 
-```
+```javascript
 client.selectProject('projectId', 'master', function (err) {
     // The client has opened a project and a branch and from here we can start
     // registering for node events.
@@ -45,7 +45,7 @@ client.selectProject('projectId', 'master', function (err) {
 
 Loading/watching nodes:
 
-```
+```javascript
 // Define patterns for nodes to load/watch.
 var patterns = {};
 
@@ -53,32 +53,35 @@ var patterns = {};
 // Load the children at the first level (0-99999999999999...)
 patterns[''] = {children: 1}; 
 
-// Add a user associated with the pattern and an event handler.
-// The eventHandler will be invoked when the nodes within the territory (=nodes matching the patterns)
-// changes or on initial load (updateTerritory) - see example below.
+// Add a user associated with the pattern and an event-handler.
+// The eventHandler will be invoked when the nodes within the territory,
+// i.e. nodes matching any of the patterns, changes or on the initial
+// load (updateTerritory) - see example below.
 var userId = client.addUI(null, eventHandler);
 
 // Initiate the initial load of nodes matching the patterns.
 client.updateTerritory(userId, patterns);
 
-// When we are no longer interested in the the nodes for the userId, we remove the user.
-// This will prevent further invocations of our eventHandler and it will be cleaned up.
+// When we are no longer interested in the the nodes for the userId
+// so we remove the user. This will prevent further invocations of
+// our eventHandler and it will be cleaned up.
 client.removeUI(userId);
 ```
 
 The eventHandler
 
-```
+```javascript
 function eventHandler(events) {
   var i,
       nodeObj;
   for (i = 0; i < events.length; i += 1) {
     if (events[i].etype === 'load') {
       // The node is loaded and we have access to it.
-      // It was either just created or this is the initial updateTerritory we invoked.
+      // It was either just created or this is the initial
+      // updateTerritory we invoked.
       nodeObj = client.getNode(events[i].eid);
 
-      // The nodeObj contains methods querying and changing the node.
+      // The nodeObj contains methods querying and changing the node, see below.
     } else if (events[i].etype === 'update') {
       // There were changes to the node (some might not apply to your application).
       // The node is still loaded and we have access to it.
