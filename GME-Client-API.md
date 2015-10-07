@@ -173,7 +173,7 @@ client.setAttributes(nodeId, 'name', 'newName', 'some changes within the transac
 
 client.setRegistry(nodeId, 'position', {x: 100, y:200}, 'some more changes');
 
-// When we have made all of our changes we make single commit.
+// When we have made all of our changes we make a single commit.
 client.completeTransaction('end of commitMessage', function (err, result) {
   // Here we have the option to get notified when the commit has reached the server
   // and been persisted in the data-base.
