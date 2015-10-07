@@ -49,8 +49,9 @@ Loading/watching nodes:
 // Define patterns for nodes to load/watch.
 var patterns = {};
 
-// The root-node (with path '') always exist in a project so it is the safest starting point.
-// Load the children at the first level (0-99999999999999...)
+// The root-node (with path '') always exist in a project so it is 
+// the safest starting point. We specify to load the children at 
+// the first level, but could set any positive integer [0, Inf).
 patterns[''] = {children: 1}; 
 
 // Add a user associated with the pattern and an event-handler.
@@ -68,7 +69,7 @@ client.updateTerritory(userId, patterns);
 client.removeUI(userId);
 ```
 
-The eventHandler
+The eventHandler and nodeObj ([getters](https://github.com/webgme/webgme/blob/master/src/client/js/client/gmeNodeGetter.js), [setters](https://github.com/webgme/webgme/blob/master/src/client/js/client/gmeNodeSetter.js))
 
 ```javascript
 function eventHandler(events) {
@@ -96,3 +97,5 @@ function eventHandler(events) {
 
 }
 ```
+
+
