@@ -14,7 +14,7 @@ Steps:
 -	Run “VsDevCmd.bat” file from
  -       `cd C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools`
 -	Execute these commands:
- -       `npm install node-gyp –g; npm install bcrypt –g`
+ -       `npm install -g node-gyp; npm install -g bcrypt`
 -	Then run “npm install webgme” and that should install it correctly 
 
 N.B. If you still get the following error (with multiple Visual Studios installed) for use the --msvs_version=2013 option when you do npm install, e.g. (also make sure to use the same version of bcrypt as webgme (@0.8.3):
