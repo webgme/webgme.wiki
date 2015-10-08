@@ -39,7 +39,7 @@ var attributeNames = self.core.getAttributeNames(node);
 ```javascript
 // Get/set the assigned registry
 var postion = self.core.getRegistry(node, 'position');
-self.core.setRegistry(node, 'name', 'newName');
+self.core.setRegistry(node, 'name', {x: 100, y: 100});
 
 // Get the defined registry names
 var registryNames = self.core.getRegistryNames(node);
