@@ -46,4 +46,42 @@ var registryNames = self.core.getRegistryNames(node);
 ```
 
 #### Containment
-So far all functions have been synchronous, the proceeding lines of codes are not executed until the function has finished. The reason is that all the data we have request so far is available once the node has been loaded. This is not always the case, in many cases we need to load the data from the server before we access it. These functions are called asynchronous 
+So far all functions have been synchronous, when used the proceeding lines of codes are not executed until the function has finished. The reason is that all the data we have request so far is available once the node has been loaded. This is not always the case, in many cases we need to load the data from the server before we access it. These functions are called asynchronous, and instead of a returning the requested data it is provided via a callback function (which in always the last argument of the API function). All callbacks takes an `err` as the first element - if there was an error the callback will be invoked with an error `string` otherwise it will be `null`.
+
+```javascript
+// The children paths are available from the node.
+var childrenPaths = self.core.getChildrenPaths(node);
+
+// So is the parent node (N.B. the node)
+var parentNode = self.core.getParent(node);
+
+// Loading the children however requires data that is not (necessarily) available
+self.core.loadChildren(node, function (err, children) {
+  if (err) {
+     // Something went wrong!
+     // Handle the error and return.
+  }
+  // We have an array of the children and can get information from them.
+  var i;
+  for (i = 0; i < children.length; i += 1) {
+    console.log(self.core.getAttribute(children[i], 'name'));
+  }
+}
+// This line will be hit before the callback of loadChildren
+
+// Create a new node, the new node is available directly.
+var params = {
+  parent: parentNode,
+  base: baseNode
+};
+
+var newNode = self.core.createNode(params);
+
+// Copy a node.
+var copiedNode = self.core.copyNode(node, parentNode);
+
+// Delete a node.
+self.core.deleteNode(newNode);
+```
+
+
