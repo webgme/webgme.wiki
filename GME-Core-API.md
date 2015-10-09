@@ -6,7 +6,7 @@ In this overview we will mainly focus on how you can use the Core API once it ha
 Within Plugins and AddOns we do not have deal with persisting explicitly, for the former there is a method `save` that can be invoked and for the latter the manager detects any changes and persists to the database.
 
 #### Using the API
-All core functions takes a CoreNode as its first argument. When using the Core API externally each CoreNode corresponds to one node/model in the project tree. To access data from the node the Core API should be used and the properties on the CoreNode itself should not be accessed or modified directly.
+Nearly all core functions takes a CoreNode as its first argument. When using the Core API externally each CoreNode corresponds to one node/model in the project tree. To access data from the node the Core API should be used and the properties on the CoreNode itself should not be accessed or modified directly.
 
 Below follows a handpicked selection of basic core functions, for a more comprehensive documentation you can generate the API documentation from the source code using these steps.
 
