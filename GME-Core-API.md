@@ -45,6 +45,18 @@ self.core.setRegistry(node, 'name', {x: 100, y: 100});
 var registryNames = self.core.getRegistryNames(node);
 ```
 
+#### Inheritance
+```javascript
+// Get the base node 
+var baseNode = self.core.getBase();
+
+// Get the base node at the top of the inheritance chain (typically the fco).
+var fcoNode = self.core.getBaseRoot();
+
+// Get the most specific meta node
+var aMetaNode = self.core.getBaseType(node);
+```
+
 #### Containment
 So far all functions have been synchronous, when used the proceeding lines of codes are not executed until the function has finished. The reason is that all the data we have request so far is available once the node has been loaded. This is not always the case, in many cases we need to load the data from the server before we access it. These functions are called asynchronous, and instead of a returning the requested data it is provided via a callback function (which in always the last argument of the API function). All callbacks takes an `err` as the first element - if there was an error the callback will be invoked with an error `string` otherwise it will be `null`.
 
@@ -52,7 +64,7 @@ So far all functions have been synchronous, when used the proceeding lines of co
 // The children paths are available from the node.
 var childrenPaths = self.core.getChildrenPaths(node);
 
-// So is the parent node (N.B. the node)
+// So is the parent node, (just like the base nodes).
 var parentNode = self.core.getParent(node);
 
 // Loading the children however requires data that is not (necessarily) available
@@ -100,17 +112,22 @@ self.core.loadByPath(rootNode, '/1', function (err, node) {
 // Connections are just nodes with two pointers named "src" and "dst".
 var isConn = self.core.isConnection(connNode);
 
-// Get the path to the node that is pointed to from node.
-// (Here the source node of the connection.)
-var pointedToPath = self.core.getPointerPath(connNode, 'src');
+// Get the path of the node that is pointed to, via 'src', from connNode.
+// (Here the paths to the source node of the connection.)
+var sourceNodePath = self.core.getPointerPath(connNode, 'src');
 
-// Load the source node (could alternatively core.loadByPath and pass pointedToPath)
+// Load the node node that is pointed to, via 'src', from connNode.
+// (Here the source node of the connection.)
 self.core.loadPointer(connNode, 'src', function (err, sourceNode) {
   if (err) {
     // Handle error
   }
   // Here we have access to the sourceNode.
 }
+
+//  Get the paths of the nodes with pointers named 'src' to the sourceNode.
+// (Here the paths to the connections that have sourceNode as source.)
+var connectionPaths = self.core.getCollectionPaths(sourceNode, 'src');
 
 // Load the nodes with pointers named 'src' to the sourceNode.
 // (Here the connections that have sourceNode as source.)
@@ -121,10 +138,4 @@ self.core.loadCollection(sourceNode, 'src', function (err, connNodes) {
   // connNodes is an array (a node can have multiple connections/pointers)
   // connNode above is within connNodes.
 }
-
-//  Get the paths to the nodes with pointers named 'src' to the sourceNode.
-// (Here the paths to the connections that have sourceNode as source.)
-var connectionPaths = self.core.getCollectionPaths(sourceNode, 'src');
-
-// The path of connNode is within connectionPaths.
 ```
