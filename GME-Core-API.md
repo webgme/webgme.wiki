@@ -82,6 +82,49 @@ var copiedNode = self.core.copyNode(node, parentNode);
 
 // Delete a node.
 self.core.deleteNode(newNode);
+
+// Loading nodes by paths
+// N.B. the path provided is relative the node in the first argument,
+// here the root-node is passed to the path is the absolute (i.e. same
+// as self.core.getPath(someNode);)
+self.core.loadByPath(rootNode, '/1', function (err, node) {
+  if (err) {
+    // Handle error
+  }
+  // Here we have access to the node.
+}
 ```
 
+#### Pointers and connections
+```javascript
+// Connections are just nodes with two pointers named "src" and "dst".
+var isConn = self.core.isConnection(connNode);
 
+// Get the path to the node that is pointed to from node.
+// (Here the source node of the connection.)
+var pointedToPath = self.core.getPointerPath(connNode, 'src');
+
+// Load the source node (could alternatively core.loadByPath and pass pointedToPath)
+self.core.loadPointer(connNode, 'src', function (err, sourceNode) {
+  if (err) {
+    // Handle error
+  }
+  // Here we have access to the sourceNode.
+}
+
+// Load the nodes with pointers named 'src' to the sourceNode.
+// (Here the connections that have sourceNode as source.)
+self.core.loadCollection(sourceNode, 'src', function (err, connNodes) {
+  if (err) {
+    // Handle error
+  }
+  // connNodes is an array (a node can have multiple connections/pointers)
+  // connNode above is within connNodes.
+}
+
+//  Get the paths to the nodes with pointers named 'src' to the sourceNode.
+// (Here the paths to the connections that have sourceNode as source.)
+var connectionPaths = self.core.getCollectionPaths(sourceNode, 'src');
+
+// The path of connNode is within connectionPaths.
+```
