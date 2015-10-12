@@ -105,6 +105,15 @@ self.core.loadByPath(rootNode, '/1', function (err, node) {
   }
   // Here we have access to the node.
 }
+
+// Loading an entire sub-tree of nodes.
+self.core.loadSubTree(node, function (err, nodes) {
+  if (err) {
+    // Handle error
+  }
+  // Here we have access to all the nodes that is contained in node
+  // at any level.
+}
 ```
 
 #### Pointers and connections
