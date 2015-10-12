@@ -58,7 +58,7 @@ var aMetaNode = self.core.getBaseType(node);
 ```
 
 #### Containment
-So far all functions have been synchronous, when used the proceeding lines of codes are not executed until the function has finished. The reason is that all the data we have request so far is available once the node has been loaded. This is not always the case, in many cases we need to load the data from the server before we access it. These functions are called asynchronous, and instead of a returning the requested data it is provided via a callback function (which in always the last argument of the API function). All callbacks takes an `err` as the first element - if there was an error the callback will be invoked with an error `string` otherwise it will be `null`.
+So far all functions have been synchronous (when used the proceeding lines of codes are not executed until the function has finished). The reason is that all the data we have request so far is available once the node has been loaded. This is not always the case, in many cases we need to fetch data from the server before we access it. These functions are called asynchronous. Instead of a returning the requested data, it is provided via a callback function (which is always the last argument of the API function). All callbacks takes an `err` as its first argument - if there was an error the callback will be invoked with an error `string` otherwise it will be `null`.
 
 ```javascript
 // The children paths are available from the node.
