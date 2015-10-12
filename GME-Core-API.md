@@ -3,7 +3,7 @@ The Core API provides functionality for querying and editing models of WebGME. T
 
 In this overview we will mainly focus on how you can use the Core API once it has been initialized and loaded the root-node of the context of the invocation. When writing a Plugin or an AddOn this is the case inside the `main`-function of the plugin and `update`-function of the AddOn. In both cases the core is accessible from the object itself via `this.core` (in the examples below it will be assumed that a [variable "self"](http://www.javascriptkata.com/2007/05/14/how-to-use-the-self-with-object-oriented-javascript-and-closures/) `var self = this;`, where `this` is the instance of the Plugin- or AddOn-class, has been declared and defined).
 
-Within Plugins and AddOns we do not have deal with persisting explicitly, for the former there is a method `save` that can be invoked and for the latter the manager detects any changes and persists to the database.
+When writing Plugins or AddOns we do not have deal with persisting explicitly, Plugins have a method `save` that can be invoked and for AddOns the manager detects any changes and persists to the database when needed.
 
 #### Using the API
 Nearly all core functions takes a CoreNode as its first argument. When using the Core API externally each CoreNode corresponds to one node/model in the project tree. To access data from the node the Core API should be used and the properties on the CoreNode itself should not be accessed or modified directly.
