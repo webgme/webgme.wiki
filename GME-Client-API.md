@@ -158,7 +158,7 @@ var childCreationParams = {
   parentId: nodeId,
   baseId: 'idToALoadedNodeThatWillBeTheBaseOfTheNewNode'
 };
-var childId = nodeObj.createChild(childCreationParams, 'Commit Message');
+var childId = client.createChild(childCreationParams, 'Commit Message');
 
 // The new children are always loaded so we can access it via getNode,
 // and/or make changes to it via the setters.
