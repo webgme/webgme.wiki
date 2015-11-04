@@ -147,4 +147,9 @@ self.core.loadCollection(sourceNode, 'src', function (err, connNodes) {
   // connNodes is an array (a node can have multiple connections/pointers)
   // connNode above is within connNodes.
 }
+
+// Creating new pointers.
+// (Since we create both the 'src' and 'dst' this will be rendered as a connection between the two nodes.)
+self.core.setPointer(connNode, 'src', sourceNode);
+self.core.setPointer(connNode, 'dst', destinationNode);
 ```
