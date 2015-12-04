@@ -26,8 +26,10 @@ See https://github.com/webgme/webgme-deployment
  - Flavor `m1.large`
  - Add your ssh key
  - Open the port that you will use, for example
+```
     ALLOW 22:22 from 0.0.0.0/0
     ALLOW 80:80 from 129.59.104.0/23
+```
  - Assign a public IP __or__ use a reverse proxy machine from within the cloud.
 - SSH in to the machine
  - you change the mongodb.conf if you like then `sudo cp mongodb.conf /etc/mongodb.conf && sudo service mongodb restart`
