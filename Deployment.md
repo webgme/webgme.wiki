@@ -32,4 +32,6 @@ See https://github.com/webgme/webgme-deployment
 ```
  - Assign a public IP __or__ use a reverse proxy machine from within the cloud.
 - SSH in to the machine
- - you change the mongodb.conf if you like then `sudo cp mongodb.conf /etc/mongodb.conf && sudo service mongodb restart`
+ - Change the mongodb.conf if you like, then `sudo cp mongodb.conf /etc/mongodb.conf && sudo service mongodb restart`
+ - Change the nginx.conf if you like, then `sudo cp nginx.conf /etc/nginx/sites-available/default && sudo /etc/init.d/nginx restart`
+ -
