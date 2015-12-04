@@ -33,5 +33,8 @@ See https://github.com/webgme/webgme-deployment
  - Assign a public IP __or__ use a reverse proxy machine from within the cloud.
 - SSH in to the machine
  - Change the mongodb.conf if you like, then `sudo cp mongodb.conf /etc/mongodb.conf && sudo service mongodb restart`
- - Change the nginx.conf if you like, then `sudo cp nginx.conf /etc/nginx/sites-available/default && sudo /etc/init.d/nginx restart`
- -
+ - Clone your repository to the home directory e.g. `git clone https://github.com/webgme/webgme-fsm`
+ - `cd webgme-fsm && npm install && cd`
+ - Edit `webgme.conf` to reflect your project path, then `sudo cp webgme.conf /etc/init/webgme.conf && sudo service webgme restart`
+ - Checking logs `sudo cat /var/log/upstart/webgme.log`
+ - Change the `nginx.conf` to reflect the port that you use, then `sudo cp nginx.conf /etc/nginx/sites-available/default && sudo /etc/init.d/nginx restart`
