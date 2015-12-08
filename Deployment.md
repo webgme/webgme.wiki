@@ -22,7 +22,8 @@ See https://github.com/webgme/webgme-deployment
 ## VU cloud
 
 - Log in to https://cloud.isis.vanderbilt.edu/horizon
-- From `Instances` Launch Instance.
+- From Instances do Launch Instance.
+![webgme_instance](https://cloud.githubusercontent.com/assets/6518904/11665567/b22815d8-9dad-11e5-9106-7dec6989faa4.PNG)
 - Create a virtual machine for your project
  - E.g. flavor `m1.large`
  - Add your ssh key
