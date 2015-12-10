@@ -25,7 +25,7 @@ See https://github.com/webgme/webgme-deployment
 - From Instances do Launch Instance.
 ![snip20151209_5](https://cloud.githubusercontent.com/assets/6518904/11706837/366e00d6-9ec2-11e5-8a4f-850adddf41b9.png)
 - Create a virtual machine for your project
- - E.g. flavor `m1.large` (make sure to have at least 80GB disk)
+ - E.g. flavor `m1.large`
  - Add your ssh key
  - Open the port that you will use, for example
 ```
