@@ -40,4 +40,11 @@ See https://github.com/webgme/webgme-deployment
  - Edit `webgme.conf` to reflect your project path, then `sudo cp webgme.conf /etc/init/webgme.conf && sudo service webgme restart`
  - Checking logs `sudo cat /var/log/upstart/webgme.log`
  - Change the `nginx.conf` to reflect the port that you use, then `sudo cp nginx.conf /etc/nginx/sites-available/default && sudo /etc/init.d/nginx restart`
+ - If you're using the blob-client and want to upload files larger than 1 Mb - you need to increase the max body size value in the nginx config.
+```
+...
+server {
+    client_max_body_size 10M;
+...
+```
  - Managing users https://github.com/webgme/webgme-deployment/tree/master/aws#user-management
