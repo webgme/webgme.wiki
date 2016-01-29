@@ -23,3 +23,6 @@ This wiki is for supporting the planning, design and development of a Web-based 
 * [[seedProject|specSeedProject]]
 * [[fork|specFork]]
 * [[rooms|specSocketIORooms]]
+
+### Quick helps and guides
+* [[Basic library usage|Quick-help-for-using-libraries]]
