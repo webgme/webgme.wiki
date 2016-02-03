@@ -34,6 +34,7 @@ We built a model using `languageA` in a dependent project, and we would like to 
 
 # Remarks
 * Updating a library will destroy the changes made in the destination container. The best practice is to handle it as a read-only part of your dependent project.
+* Import and update library procedures are only able to check if the necessary base types (like FCO) are present in the destination project, so make sure that you **import a library only once** and you **always call the update on the proper container node**. 
 * After a library update the following changes will happen in the dependent project's model:
  * If a concept is removed, then all of its instances will be removed automatically.
  * If an attribute is removed, then the instances that used the default value will automatically lose that attribute, while the ones that changed it, will preserve the value. **The latter one results in Meta violation.**
