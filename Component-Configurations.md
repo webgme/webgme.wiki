@@ -2,7 +2,7 @@ TODO: This is currently just a plan
 
 Customizing individual components differs from the regular WebGME configuration in two ways:
 
-- It does not alter the behavior of server.
+- It does not alter the behavior of the server.
 - Different users on the same deployment can have different settings.
 
 ### Configuring a components using the WebGME configuration
