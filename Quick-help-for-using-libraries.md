@@ -21,7 +21,7 @@ We built a model using `languageA` in a dependent project, and we would like to 
 1. We create a model in our dependent project `modelB`. Note: It should have a single entry-point in the containment hierarchy.
 1. To share, copy, or move our `modelB` into the main project `projectA`, first we have to export it as a library from the dependent project `projectB`
 1. Then we should import it as a library into the main project (select the ROOT as a container, or better if you have a specific container node for all the models)
-1. **If for any reason the version of `languageA` differs in the two projects, then as part of the import process `modelB` will be converted into the version used by the destination project. (Thus, default values will be updated. If some concept was removed from the language, than all of its dependents will be removed from `modelB` as well)!**
+1. **If for any reason the version of `languageA` differs in the two projects, then as part of the import process `modelB` will be converted into the version used by the destination project. (Thus, default values will be updated. If some concept was removed from the language, then all of its dependents will be removed from `modelB` as well)!**
 1. If later the `modelB` is updated in the dependent project, we can update it also in the main project by exporting it again and using the library update function (at the place of the import)
   
 ### Combining two languages
