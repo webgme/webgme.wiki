@@ -28,14 +28,36 @@ The order of look up for a specific plugin config is the following:
 1. The default settings defined in the plugin.
 
 ### Examples
+TreeBrowser settings under `'GenericUITreeBrowserControl'`:
+```
+{
+    treeRoot: '',
+    filters: {
+        toggled: {
+            hideConnections: false,
+            hideAbstracts: false,
+            hideLeaves: false
+        }
+    },
+    byProjectName: {
+        treeRoot: {}
+    },
+    byProjectId: {
+        treeRoot: {}
+    }
+}
+```
 
+ModelEditor settings under `'GenericUIModelEditorControl'`:
 
-
-
-
-
-
-
-
-
-
+```
+{
+    topNode: '',
+    byProjectName: {
+        topNode: {}
+    },
+    byProjectId: {
+        topNode: {}
+    }
+}
+```
