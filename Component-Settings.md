@@ -6,7 +6,7 @@ Customizing individual components differs from the regular WebGME settings in tw
 
 To fit this model each configurable component is associated with a unique ID - `componentId`.
 - To configure the default behavior of component within a deployment, add its `componentId` to `./config/components.json` , and specify the settings that should be overwritten.
-- Whether or not the component supports setting user specific settings or not, is up to the component. If it does it can either automatically, or through e.g. a configuration dialog, update the `userData.settings` at the `componetId` of the user.
+- Whether or not the component supports setting user specific settings or not, is up to the component. If it does it can either automatically, or through e.g. a configuration dialog, update the `userData.settings` at the `componentId` of the user.
 
 The generic UI reads in the settings for both the deployment and user at start and provides a helper module (`js/Utils/ComponentSettings.js`) for reading, resolving and writing component settings. When the actual setting is resolved the following is the order precedence.
 
