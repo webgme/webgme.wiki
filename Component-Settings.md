@@ -18,7 +18,7 @@ N.B. Only the last item needs to contain all settings.
 
 
 ### Plugins
-Plugins executed from the generic UI have support for components by default. The Interpreter-manager looks for stored settings both in the user settings and in `./config/components.json` and falls back on the default configuration defined in the plugin. When stored in the user settings the manager automatically assigns a key based on the plugin's name and version as follow `componentId = 'Plugin_' + <pluginId> + '__' + <PluginVersionWithDotsReplacedWithUnderscores>`, e.g. `Plugin_ExecutorPlugin__v0_1_0`.
+Plugins executed from the generic UI automatically have support for component-settings. The Interpreter-manager looks for stored settings both in the user settings and in `./config/components.json` and falls back on the default configuration defined in the plugin. When stored in the user settings the manager automatically assigns a key based on the plugin's name and version as follow `componentId = 'Plugin_' + <pluginId> + '__' + <PluginVersionWithDotsReplacedWithUnderscores>`, e.g. `Plugin_ExecutorPlugin__v0_1_0`.
 
 The order of look up for a specific plugin config is the following:
 
