@@ -1,0 +1,41 @@
+Customizing individual components differs from the regular WebGME settings in two ways:
+
+- It does not alter the behavior of the server.
+- Different users on the same deployment can have different settings.
+- Needs to be more flexible since a deployment can bring in components from different sources.
+
+To fit this model each configurable component is associated with a unique ID - `componentId`.
+- To configure the default behavior of component within a deployment, add its `componentId` to `./config/components.json` , and specify the settings that should be overwritten.
+- Whether or not the component supports setting user specific settings or not, is up to the component. If it does it can either automatically, or through e.g. a configuration dialog, update the `userData.settings` at the `componetId` of the user.
+
+The generic UI reads in the settings for both the deployment and user at start and provides a helper module (`js/Utils/ComponentSettings.js`) for reading, resolving and writing component settings. When the actual setting is resolved the following is the order precedence.
+
+1. Settings stored in the user at `userData.settings[componentId]`.
+1. Settings defined in `./config/components.json` under the `componentId`.
+1. The default settings defined in the component.
+
+N.B. Only the last item needs to contain all settings.
+
+
+### Plugins
+Plugins executed from the generic UI have support for components by default. The Interpreter-manager looks for stored settings both in the user settings and in `./config/components.json` and falls back on the default configuration defined in the plugin. When stored in the user settings the manager automatically assigns a key based on the plugin's name and version as follow `componentId = 'Plugin_' + <pluginId> + '__' + <PluginVersionWithDotsReplacedWithUnderscores>`, e.g. `Plugin_ExecutorPlugin__v0_1_0`.
+
+The order of look up for a specific plugin config is the following:
+
+1. The cached config from the last invocation in a session.
+1. Settings stored in the user at `userData.settings[componentId]`.
+1. Settings defined in `./config/components.json` under the plugins `componentId`.
+1. The default settings defined in the plugin.
+
+### Examples
+
+
+
+
+
+
+
+
+
+
+
