@@ -14,7 +14,7 @@ The GME-config parameter at `config.visualization.svgDirs` takes an array of dir
 - If you cannot find good svgs and instead want to add a `png` or `bmp` for instance - it is possible to by changing the extension to `.svg`. However the _SVGDecorator_ will not be able to process these images and will throw errors. So use this "hack" with caution!
 
 ## Customizing Icons
-If using icons for the _SVGDecorator_ you can add css-rules applying to specific svgs. (See the `config.visualization.extraCss` for how to add custom css-files.) The code-snippet below illustrates how you can edit the size of the container of the svg when it appears on the _DigramDesigner_ and _PartBrowser_. Knowing the svg content you can also modify the internals of the svg, adding colors etc.
+If using icons for the _SVGDecorator_ you can add css-rules applying to specific svgs. (See `config.visualization.extraCss` for how to add custom css-files.) The code-snippet below illustrates how you can edit the size of the container of the svg when it appears on the _DigramDesigner_ and _PartBrowser_. Knowing the svg content you can also modify the internals of the svg, adding colors etc.
 
 N.B. Illegal css-class characters will be replaced with double underscores (`__`). In the example the actual identifier of the icons is `MyIcons/myIcon.svg`.
 
