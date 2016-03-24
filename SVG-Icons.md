@@ -1,7 +1,7 @@
 ## Basic Usage
 The generic you supports assignment of icons to nodes. There are current four types of icons that are stored in the registry of the node (and thus is inherited by any derived instances).
 
-- SVGIcon - Used by both the SVG-, Circle- and the Model-Decorator. The two former adds the actual svg content to the html, whereas the latter embeds the svg as an img element with a fixed size.
+- SVGIcon - Used by both the SVG- and the Model-Decorator. The former adds the actual svg content to the html, whereas the latter embeds the svg as an img element with a fixed size.
 - PortSVG - Used by the ModelDecorator when decorator contained ports. 
 - TreeItemCollapsed/ExpandedIcon - The object-browsers use these as embedded img elements. If only one of them is defined - it will be used for both cases.
 
