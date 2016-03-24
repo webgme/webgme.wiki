@@ -11,7 +11,19 @@ Any deployment specific UI piece (e.g. decorator or visualizer) can of course re
 The GME-config parameter at `config.visualization.svgDirs` takes an array of directories that will be added to the available svg-icons at server start up. A couple of things to keep in mind before adding icons.
 
 - The process of adding icons recursively looks for files with `.svg` extensions. The id of the svg will be the relative path starting from (and including) the name of the directory pointed to. The icons will be grouped based on the name of the directory - so a good practice is to name the directory something reasonable (not just icons).
-- If you cannot find good svgs and instead want to add a png or bmp for instance - it is possible to by changing the extension to `.svg`. However the SVG- and Circle-Decorator will not be able to process these images and will throw errors. So use this with caution!
+- If you cannot find good svgs and instead want to add a png or bmp for instance - it is possible to by changing the extension to `.svg`. However the SVGDecorator will not be able to process these images and will throw errors. So use this "hack" with caution!
 
 ## Customizing Icons
-TODO:...
+If using icons for the SVGDecorator you can add css-rules applying to specific svgs. (See the `config.visualization.extraCss` for how to add custom css-files.) The code-snippet below illustrates how you can edit the size of the container of the svg. Knowing the svg content you can also modify the internals of the svg, adding colors etc.
+
+N.B. Illegal css-class characters will be replaced with double underscores (`__`). In the example the actual identifier of the icons is `MyIcons/myIcon.svg`.
+
+```
+.designer-item .svg-decorator .svg-content.MyIcons__myIcon__svg svg {
+  width: 100px;
+  height: 100px; }
+
+.part .svg-decorator .svg-content.MyIcons__myIcon__svg svg {
+  width: 30px;
+  height: 30px; }
+```
