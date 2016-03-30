@@ -1,7 +1,7 @@
 This is the main wiki page for [webgme](https://webgme.org).
 
 ## Deployment
-For dependencies and how to get started see (main read-me)[https://github.com/webgme/webgme#getting-started]. For an example of a more advanced usage (webgme.org)[https://github.com/webgme/webgme.org] is the repository used to host https://webgme.org.
+For dependencies and how to get started see [main read-me](https://github.com/webgme/webgme#getting-started). For an example of a more advanced usage [webgme.org](https://github.com/webgme/webgme.org) is the repository used to host https://webgme.org.
 
 ## Introductions
 See the right hand side menu.
