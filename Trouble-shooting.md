@@ -9,7 +9,7 @@ not with npm itself.
 Tell the author that this fails on your system:
     node ./node_modules/bower/bin/bower install && node ./utils/postinstall.js -c jsdoc_conf.json
 ```
-It seems that if bower has never been installed on the machine something goes wrong in the sequence of installing the npm-packages and running the post-install script. A fix that seems to work is to install bower once, e.g. `npm install -g bower` or `npm install bower` in any repository.
+It seems that if bower has never been installed on the machine something goes wrong in the sequence of installing the npm-packages and running the post-install script. A fix that seems to work is to install bower once, e.g. `npm install -g bower` (or `npm install bower` in any repository) and then install webgme again.
 
 ## Bcrypt issue
 
