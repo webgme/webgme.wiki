@@ -1,3 +1,16 @@
+Before trying to resolve any issues make sure you have the correct dependencies as described on top of the [main read-me](https://github.com/webgme/webgme/blob/master/README.md).
+
+## Bower issue
+Around version 1.5.0 it has been a reoccurring issue to install webgme as a dependency. The error looks something like this:
+```
+Failed at the webgme@1.6.0 postinstall script 'node ./node_modules/bower/bin/bower install && node ./u
+This is most likely a problem with the webgme package,
+not with npm itself.
+Tell the author that this fails on your system:
+    node ./node_modules/bower/bin/bower install && node ./utils/postinstall.js -c jsdoc_conf.json
+```
+It seems that if bower has never been installed on the machine something goes wrong in the sequence of installing the npm-packages and running the post-install script. A fix that seems to work is to install bower once, e.g. `npm install -g bower` or `npm install bower` in any repository.
+
 ## Bcrypt issue
 
 I previously had some trouble installing webgme from npm on my 64-bit Window 7 machine, following the steps in the Readme.  The bcrypt package required several other packages and tools which are not built in to the OS.  Here are the tools I installed and the steps I followed to finally have webgme running: 
