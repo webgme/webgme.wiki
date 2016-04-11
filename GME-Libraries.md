@@ -1,14 +1,14 @@
 # Intro
-Libraries provide a way for reusing models (including META models) between different projects. Any project can be used as a library within another project. When a library is imported into a project, the (chosen) name of the library root becomes the library's namespace identifier. All nodes within the imported library will be stored under the given namespace. Nodes within a library cannot be modified, however they may still be referred and instantiated (the read-only property is not carried over to the instances).
+Libraries provide a way for reusing models (including Meta models) between different projects. Any project can be used as a library within another project. When a library is imported into a project, the (chosen) name of the library root becomes the library's namespace identifier. All nodes within the imported library will be stored under the given namespace. Nodes within a library cannot be modified, however they may still be referred and instantiated (the read-only property is not carried over to the instances).
 
 ## Properties of a library
 * A library is always read-only.
-* The root of the library cannot be moved or copied.
-* Meta elements of the library became part of your project's Meta.
-* Elements of the library can be instantiated or copied but not moved or changed in any way.
-* The libraries will always show up as direct children of the project's ROOT.
+* The root of the library cannot be moved or copied. [P: Can it be instantiated?]
+* Meta elements of the library are part of the owning project's Meta.
+* Elements of the library can be instantiated or copied but not moved or modified in any way.
+* The libraries are stored as direct children of the project's ROOT.
 * The FCO of the library will be a descendant of the FCO of the container project.
-* If the same library is used under multiple namespaces, there will be no automatic association among them.
+* A library source may be used multiple times under different namespaces, however within the project there will be no association between them (more than the source info stored within the library roots).
 
 ## Adding a library to your project from the GUI
 You can add a library to your project with the following steps:
