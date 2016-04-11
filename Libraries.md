@@ -41,4 +41,5 @@ With the introduction of libraries, the core now implements the concept of fully
 The FQN and the namespaces are used throughout the UI making the identification of nodes easy.
 
 ## Checking the information of a library
-If you forget the origin of your library and the 'refresh' option is not available you can get information about the project of the library by hovering over the root of the library in the ObjectBrowser. The tooltip will contain all accessible information about your library.
+If you forget the origin of your library and the 'refresh' option is not available you can get information about the project of the library by hovering over the root of the library in the ObjectBrowser. The tooltip will contain all accessible information about your library. Here is an example of how the information could look like:  
+`origin: demo+FiniteStateMachine : master@#808e3ca0070629ff4f6cc96be3605bbaade96cc9` (it contains the projectId of the library, the branch it follows, and the commit hash to show the 'version').
