@@ -1,3 +1,44 @@
 # How libraries works
 In WebGME every project can behave as library in another project. When a library is created, it gets a name that would be its namespace identifier, and the target project will have all its contents under the given namespace. The libraries of a project cannot be modified but elements in the library can be referred and instantiated. You can use libraries that already include their own libraries.
 
+## Properties of a library
+* A library is always read-only.
+* The root of the library cannot be moved or copied.
+* Meta elements of the library became part of your project's Meta.
+* Elements of the library can be instantiated or copied but not moved or changed in any way.
+* The libraries will always show up as direct children of the project's ROOT.
+* The FCO of the library will be a descendant of the FCO of the container project.
+* If the same library is used under multiple namespaces, there will be no automatic association among them.
+
+## Adding a library to your project
+You can add a library to your project with the following steps:
+* Bring up the context-menu of the ROOT of your project in the ObjectBrowser panel, by right-clicking on the ROOT item.
+* Choose the 'Add Library ...' option, that will bring up a dialog box.
+* In the dialog give a unique name to your library and set its source with one of the following options:
+ * Use an earlier exported project package (.webgmeX).
+ * Use the URL of your library project (only URL pointing to the same WebGME server are allowed).
+* Press the 'Add' button.
+
+After this, the library became and integral part of your project and you can use its contents.
+
+## Updating a library
+You can update any library in your project using the next procedure:
+* Bring up the context-menu of the root of the library in the ObjectBrowser panel.
+* Choose the 'Update Library ...' option that will bring up a dialog.
+* Give the source of the new version of your library:
+ * by using a project package (.webgmeX)
+ * or by giving the URL of the library project
+* Press the 'Update' and your library will be refreshed.
+
+**The library update will follow any change in the library, but beware that if a concept was removed, than it will be removed, and all of the pieces of your project that depends on it will be removed as well!!**
+
+## Refresh a library
+If your library follows a branch of a project, you are able to refresh it without giving any additional source of the new version. If in the update library dialog the Refresh button is active, then it means you are able to refresh your library. The library will then be identical with the latest version of the branch of the given project. Other than that, it is the same update procedure, so lookout for automatic element removal!
+
+## Namespaces and Fully Qualified Name
+With the introduction of libraries, the core now implements the concept of fully qualified name (FQN). The FQN will be computed based on the namespaces of the containing libraries. For example if your project uses a library under the namespace 'LibraryA' and that library contains another library  under the namespace 'InnerLibrary', then the FQN of the 'Item' node of the embedded library will be LibraryA.InnerLibrary.Item.
+
+The FQN and the namespaces are used throughout the UI making the identification of nodes easy.
+
+## Checking the information of a library
+If you forget the origin of your library and the 'refresh' option is not available you can get information about the project of the library by hovering over the root of the library in the ObjectBrowser. The tooltip will contain all accessible information about your library.
