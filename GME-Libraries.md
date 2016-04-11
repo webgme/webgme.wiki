@@ -1,5 +1,5 @@
-# How libraries works
-In WebGME every project can behave as library in another project. When a library is created, it gets a name that would be its namespace identifier, and the target project will have all its contents under the given namespace. The libraries of a project cannot be modified but elements in the library can be referred and instantiated. You can use libraries that already include their own libraries.
+# Intro
+Libraries provide a way for reusing models (including META models) between different projects. Any project can be used as a library within another project. When a library is imported into a project, the (chosen) name of the library root becomes the library's namespace identifier. All nodes within the imported library will be stored under the given namespace. Nodes within a library cannot be modified, however they may still be referred and instantiated (the read-only property is not carried over to the instances).
 
 ## Properties of a library
 * A library is always read-only.
