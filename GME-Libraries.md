@@ -11,7 +11,26 @@ Libraries provide a way for reusing models (including Meta models) between diffe
 * A library source may be used multiple times under different namespaces, however within the project there will be no association between them (more than the source info stored within the library roots).
 
 ## Namespaces and Fully Qualified Name
-With the introduction of libraries, the core now implements the concept of fully qualified name (FQN). The FQN will be computed based on the namespaces of the containing libraries. For example if your project uses a library under the namespace 'LibraryA' and that library contains another library  under the namespace 'InnerLibrary', then the FQN of the 'Item' node of the embedded library will be LibraryA.InnerLibrary.Item.
+With the introduction of libraries, the core now implements the concept of fully qualified name (FQN). 
+
+```
+        /**
+         * Returns the fully qualified name of the node, which is the list of its namespaces separated
+         * by dot and followed by the name of the node.
+         *
+         * @param {module:Core~Node} node - the node in question.
+         *
+         * @return {string} - Returns the fully qualified name of the node,
+         * i.e. its namespaces and name join together by dots.
+         *
+         * @example NS1.NS2.name
+         *
+         * @func
+         */
+        this.getFullyQualifiedName = core.getFullyQualifiedName;
+```
+
+The FQN will be computed based on the namespaces of the containing libraries. For example if your project uses a library under the namespace 'LibraryA' and that library contains another library  under the namespace 'InnerLibrary', then the FQN of the 'Item' node of the embedded library will be LibraryA.InnerLibrary.Item.
 
 The FQN and the namespaces are used throughout the UI making the identification of nodes easy.
 
