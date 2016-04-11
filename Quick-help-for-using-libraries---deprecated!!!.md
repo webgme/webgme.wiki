@@ -1,3 +1,5 @@
+# This page is deprecated! Please visit [Libraries](https://github.com/webgme/webgme/wiki/Libraries) page.
+
 # Necessary preparations
 To leverage the most of library functions, keep the following considerations in mind:
 * Only languages built on the same bases can be shared or used (so better start your projects from the same project seed for better compatibility)
