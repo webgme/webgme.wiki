@@ -10,7 +10,7 @@ Libraries provide a way for reusing models (including META models) between diffe
 * The FCO of the library will be a descendant of the FCO of the container project.
 * If the same library is used under multiple namespaces, there will be no automatic association among them.
 
-## Adding a library to your project
+## Adding a library to your project from the GUI
 You can add a library to your project with the following steps:
 * Bring up the context-menu of the ROOT of your project in the ObjectBrowser panel, by right-clicking on the ROOT item.
 * Choose the 'Add Library ...' option, that will bring up a dialog box.
@@ -21,7 +21,7 @@ You can add a library to your project with the following steps:
 
 After this, the library became and integral part of your project and you can use its contents.
 
-## Updating a library
+## Updating a library from the GUI
 You can update any library in your project using the next procedure:
 * Bring up the context-menu of the root of the library in the ObjectBrowser panel.
 * Choose the 'Update Library ...' option that will bring up a dialog.
