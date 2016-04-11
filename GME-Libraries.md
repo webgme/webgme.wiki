@@ -10,7 +10,9 @@ Libraries provide a way for reusing models (including Meta models) between diffe
 * The FCO of the library will be a descendant of the FCO of the container project.
 * A library source may be used multiple times under different namespaces, however within the project there will be no association between them (more than the source info stored within the library roots).
 
-## Adding a library to your project from the GUI
+## Using libraries from the GUI
+
+### Adding a library to your project
 You can add a library to your project with the following steps:
 * Bring up the context-menu of the ROOT of your project in the ObjectBrowser panel, by right-clicking on the ROOT item.
 * Choose the 'Add Library ...' option, that will bring up a dialog box.
@@ -21,7 +23,7 @@ You can add a library to your project with the following steps:
 
 After this, the library became and integral part of your project and you can use its contents.
 
-## Updating a library from the GUI
+### Updating a library
 You can update any library in your project using the next procedure:
 * Bring up the context-menu of the root of the library in the ObjectBrowser panel.
 * Choose the 'Update Library ...' option that will bring up a dialog.
@@ -32,7 +34,7 @@ You can update any library in your project using the next procedure:
 
 **N.B if a node was removed in the originating project, then all instances of that node will be removed in the project after updating the library.**
 
-## Refresh a library
+### Refresh a library
 If your library follows a branch of a project, you are able to refresh it without giving any additional source of the new version. If in the update library dialog the Refresh button is active, then it means you are able to refresh your library. The library will then be identical with the latest version of the branch of the given project. Other than that, it is the same update procedure, so lookout for automatic element removal!
 
 ## Namespaces and Fully Qualified Name
