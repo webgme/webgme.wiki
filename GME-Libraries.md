@@ -30,7 +30,7 @@ You can update any library in your project using the next procedure:
  * or by giving the URL of the library project
 * Press the 'Update' and your library will be refreshed.
 
-**The library update will follow any change in the library, but beware that if a concept was removed, than it will be removed, and all of the pieces of your project that depends on it will be removed as well!!**
+**N.B if a node was removed in the originating project, then all instances of that node will be removed in the project after updating the library.**
 
 ## Refresh a library
 If your library follows a branch of a project, you are able to refresh it without giving any additional source of the new version. If in the update library dialog the Refresh button is active, then it means you are able to refresh your library. The library will then be identical with the latest version of the branch of the given project. Other than that, it is the same update procedure, so lookout for automatic element removal!
