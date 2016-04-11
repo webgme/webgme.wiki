@@ -15,8 +15,8 @@ With the introduction of libraries, the core now implements the concept of fully
 
 ```
 /**
- * Returns the fully qualified name of the node, which is the list of its namespaces separated
- * by dot and followed by the name of the node.
+ * Returns the fully qualified name of the node, which is the list of 
+ * its namespaces separated by dot and followed by the name of the node.
  *
  * @param {module:Core~Node} node - the node in question.
  *
