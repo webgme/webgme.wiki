@@ -61,3 +61,11 @@ ModelEditor settings under `'GenericUIModelEditorControl'`:
     }
 }
 ```
+
+## Implementing Component Settings
+This section is intended to explain how developers writing their own components, e.g. UI components such as decorators or visualizers, can structure their code.
+
+#### Reading the Settings
+TODO: Fill out
+#### Writing Settings to current User
+TODO: Fill out
