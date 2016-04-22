@@ -1,3 +1,5 @@
+This page describes how icons are used using the generic webgme GUI.
+
 ## Basic Usage
 The generic you supports assignment of icons to nodes. There are current four types of icons that are stored in the registry of the node (and thus is inherited by any derived instances).
 
