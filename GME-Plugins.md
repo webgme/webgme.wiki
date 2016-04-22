@@ -4,7 +4,7 @@ Plugins are custom extension points to a webgme-deployment that are intended to 
 - Methods and properties of the [Plugin Base Class](https://editor.webgme.org/docs/source/PluginBase.html).
 - Listing of [core plugins](https://editor.webgme.org/docs/source/CorePlugins_ConfigurationArtifact.html) with link to source code.
 
-### Registering plugins in a model
+### Registering plugins in the UI
 By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain type of models. This requires users to manually set which plugins are available for a specific node.
 
 
