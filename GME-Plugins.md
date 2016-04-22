@@ -5,7 +5,7 @@ Plugins are custom extension points to a webgme-deployment that are intended to 
 - Listing of [core plugins](https://editor.webgme.org/docs/source/CorePlugins_ConfigurationArtifact.html) with link to source code.
 
 ## Registering Plugins in the UI
-By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of plugins to invoke. (N.B. this registration is not hard limit and it is possible to programatically invoke a plugin with any context.)
+By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of plugins to invoke. (N.B. this registration is not hard limitation and it is possible to programatically invoke a plugin with any context.)
 
 [[images/plugin_registration.PNG]]
 
