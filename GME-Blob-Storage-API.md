@@ -1,0 +1,1 @@
+[BlobClient](https://editor.webgme.org/docs/source/BlobClient.html) source code documentation.
