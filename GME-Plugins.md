@@ -14,6 +14,10 @@ By default webgme comes with a range of plugins illustrating different capabilit
 ## Plugin Configuration for a Deployment
 For a specific deployment it is possible to [configure](https://github.com/webgme/webgme/tree/master/config#plugin) the behavior of the plugin framework, e.g. is server execution enabled and where to look for plugins. The latter is described in the next section.
 
-## Adding Your Own Plugin
+# Writing Your Own Plugins
+Plugins are distributed and used as [requirejs](http://requirejs.org/docs/api.html) AMD modules, where the plugin "class" defines the module. This enables plugins to be loaded on demand and with the insurance that their dependencies are available when the plugins are. For plugins running on the client side - it requires that all the dependent libraries can be required as an AMD (when running on the server (nodejs) requirejs can fall back to [nodes require](https://nodejs.org/api/modules.html) when loading the dependencies).
 
+## Generating Template Code
+
+## Metadata.json Explained
 
