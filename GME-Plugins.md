@@ -15,9 +15,10 @@ By default webgme comes with a range of plugins illustrating different capabilit
 For a specific deployment it is possible to [configure](https://github.com/webgme/webgme/tree/master/config#plugin) the behavior of the plugin framework, e.g. is server execution enabled and where to look for plugins. The latter is described in the next section.
 
 # Writing Your Own Plugins
-Plugins are distributed and used as [requirejs](http://requirejs.org/docs/api.html) AMD modules, where the plugin "class" defines the module. This enables plugins to be loaded on demand and with the insurance that their dependencies are available when the plugins are. For plugins running on the client side - it requires that all the dependent libraries can be required as an AMD (when running on the server (nodejs) requirejs can fall back to [nodes require](https://nodejs.org/api/modules.html) when loading the dependencies).
+Plugins are distributed and used as [requirejs](http://requirejs.org/docs/api.html) AMD modules, where the plugin "class" defines the module. This enables plugins to be loaded on demand and with the insurance that their dependencies are available when the plugins are. For plugins running on the client side - it requires that all the dependent libraries can be required as an AMD. When running solely on the server (in a nodejs process) requirejs can fall back to [nodes require](https://nodejs.org/api/modules.html) when loading dependencies, which enables direct use of node modules.
 
 ## Generating Template Code
+Webgme comes pacakged with a [plugin generator](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/PluginGenerator/PluginGenerator.js) for generating a basic plugin template. It can be invoked like any other plugin and gives instructions on how to register the plugin using the [gme-config](https://github.com/webgme/webgme/tree/master/config#plugin). A better option is to use the [webgme-cli](https://github.com/webgme/webgme-cli) tool to add new plugins (`webgme add plugin --help`), which will automatically edit the configuration parameters and also add it to the repository description. The latter will enable easy sharing of the plugin across repositories.
 
 ## Metadata.json Explained
 
