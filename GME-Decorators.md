@@ -1,0 +1,1 @@
+Use the plugin DecoratorGenerator or cli-tool `webgme new decorator`.
