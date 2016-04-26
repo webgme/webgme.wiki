@@ -1,0 +1,1 @@
+Use the plugin VisualizerGenerator or cli-tool `webgme new viz`.
