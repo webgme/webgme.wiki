@@ -8,7 +8,7 @@ For more info about plugins see [GME Plugins](https://github.com/webgme/webgme/w
 Related PRs [#980](https://github.com/webgme/webgme/pull/980), [#926](https://github.com/webgme/webgme/pull/926)
 
 ### Serialization/Libraries
-The serialization of a webgme project does no longer support `json` or `zip` files - instead `webgmex` need to be used. This means that all seeds need to replaced with `webgmex` files. 
+The serialization of a webgme project does no longer support `json` or `zip` files, instead `webgmex` need to be used. This means that all seeds need to replaced with `webgmex` files. 
 
 Libraries in the old sub-tree sense are no longer supported - these need to be converted to full projects. The ImportV1 (still named ExportImport in master) plugin still supports the old serialization format (however the underlying code will no longer be maintained) and can be used to re-import old files.
 
