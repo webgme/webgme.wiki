@@ -1,7 +1,7 @@
 This page describes the breaking changes between v1.x and v2.x and how to resolve them.
 
 ### Plugins
-Plugins now require an associated `metadata.json` for an example see [FSM plugin example](https://github.com/webgme/finite-state-machine/pull/2/files). In addition the browser side execution through the interpreter manager has changed.
+Plugins now require an associated `metadata.json` for an example of how to port a plugin see [FSM plugin example](https://github.com/webgme/finite-state-machine/pull/2/files). In addition the browser side execution through the interpreter manager has changed - this only affects custom UI plugin invocation points.
 
 For more info about plugins see [GME Plugins](https://github.com/webgme/webgme/wiki/GME-Plugins).
 
