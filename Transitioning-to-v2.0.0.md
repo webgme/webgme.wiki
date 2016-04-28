@@ -1,0 +1,1 @@
+[FSM pluing example](https://github.com/webgme/finite-state-machine/pull/2/files)
