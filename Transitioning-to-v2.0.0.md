@@ -1,1 +1,4 @@
-[FSM pluing example](https://github.com/webgme/finite-state-machine/pull/2/files)
+Breaking changes and how to resolve them:
+
+- Plugins now require an associated `metadata.json` for an example see [FSM plugin example](https://github.com/webgme/finite-state-machine/pull/2/files).
+- The serialization of a webgme project does no longer support `json` or `zip` files - instead `webgmex` need to be used. This means that all seeds need to replaced with `webgmex` files. Libraries in the old sub-tree sense are no longer supported - these need to be converted to full projects. The ImportV1 plugin still supports the old serialization format (however the underlying code will no longer be maintained) and can be used to re-import old files.
