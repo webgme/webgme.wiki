@@ -1,6 +1,1 @@
-####General
-
-####Extensions
-
-####Developers
-
+TODO: Categorize pages
