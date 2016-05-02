@@ -1,4 +1,4 @@
-Plugins are custom extension points to a webgme-deployment that are intended to be used for querying, interpretation, analyzing models. The framework and API are designed to enable both server- and browser-side execution of the same code. At the point where a plugin is executed it will have access to the context it was invoked and various webgme APIs, e.g. [Core](https://github.com/webgme/webgme/wiki/GME-Core-API), Project, [BlobClient](https://github.com/webgme/webgme/wiki/GME-Blob-Storage-API) etc.
+Plugins are custom extension points to a webgme-deployment that are intended to be used for querying, interpreting, analyzing models. The framework and API are designed to enable both server- and browser-side execution of the same code. At the point where a plugin is executed it will have access to the context it was invoked and various webgme APIs, e.g. [Core](https://github.com/webgme/webgme/wiki/GME-Core-API), Project, [BlobClient](https://github.com/webgme/webgme/wiki/GME-Blob-Storage-API) etc.
 
 ## Source-code Documentation
 - Methods and properties of the [Plugin Base Class](https://editor.webgme.org/docs/source/PluginBase.html).
