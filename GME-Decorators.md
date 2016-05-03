@@ -1,7 +1,9 @@
-Use the plugin DecoratorGenerator or cli-tool `webgme new decorator`.
+### Creating a decorator
+Use the plugin DecoratorGenerator or cli-tool `webgme new decorator MyNewDecorator --inherit`.
+Passing the extra option will create a functional decorator that inherits from the ModelDecorator (see below for more info).
 
 ### Decorators 
-Most of the widgets were designed to support custom decorators for the items it needs to display. When an item needs to be rendered on the sheet, the widget only puts it into a container element but does not say anything about the look. The filling of the container with content remains the responsibility of the associated decorator. 
+Most of the widgets (e.g. ModelEditor and PartBrowser) were designed to support custom decorators for the items it needs to display. When an item needs to be rendered on the sheet, the widget only puts it into a container element but does not say anything about the look. The filling of the container with content remains the responsibility of the associated decorator. 
 Hoverwer there are multiple widgets that support decorators these widgets do not share any common interface regarding to the decorator support. Every widget defines its own decorator interface that fits its needs the best. If you are planning to implement a decorator that you would want to support multiple widgets, it’s your responsibility to find a common way to implement each of the interfaces of the widgets you need to.
 
 So far the DiagramDesignerWidget and PartBrowserWidget support decorators and their decorator APIs are defined in the files: 
