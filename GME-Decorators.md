@@ -22,31 +22,41 @@ The ModelDecorator is the default decorator in many of the WebGME controllers (P
 The DiagramDesigner’s decorator API is implemented in the decorators`\ModelDecorator\DiagramDesigner\ModelDecorator.DiagramDesignerWidget.js` class while the PartBrowserWidget’s decorator API is implemented in the decorators`\ModelDecorator\PartBrowser\ModelDecorator.PartBrowserWidget.js`. Since the ModelDecorator want to give the same look&feel in every supported widget it has its core implementation in `decorators\ModelDecorator\Core\ModelDecorator.Core.js` and both the PartBrowserWidget and ModelEditorWidget related decorator codes inherit from this base implementation. 
 
 The entry point of each decorator is the .js file named after the decorator in the decorator’s main folder, in this case `decorators\ModelDecorator\ModelDecorator.js`: 
-```
-"use strict";  
-define(['js/Decorators/DecoratorBase', 
-    './DiagramDesigner/ModelDecorator.DiagramDesignerWidget', 
-    './PartBrowser/ModelDecorator.PartBrowserWidget'], function ( 
-                                                           DecoratorBase, 
-                                    ModelDecoratorDiagramDesignerWidget, 
-                                      ModelDecoratorPartBrowserWidget) {  
-    var ModelDecorator, 
-        __parent__ = DecoratorBase, 
-        __parent_proto__ = DecoratorBase.prototype, 
-        DECORATOR_ID = "ModelDecorator";  
-    ModelDecorator = function (params) { 
-        var opts = _.extend( {"loggerName": this.DECORATORID}, params); 
-        __parent__.apply(this, [opts]); 
-        this.logger.debug("ModelDecorator ctor"); 
-    };  
-    _.extend(ModelDecorator.prototype, __parent_proto__); 
-    ModelDecorator.prototype.DECORATORID = DECORATOR_ID;  
-    /*************** OVERRIDE DecoratorBase MEMBERS ***********************/ 
-    ModelDecorator.prototype.initializeSupportedWidgetMap = function () { 
-        this.supportedWidgetMap = {'DiagramDesigner': ModelDecoratorDiagramDesignerWidget, 
-            'PartBrowser': ModelDecoratorPartBrowserWidget}; 
-    }; 
-    return ModelDecorator; 
+```javascript
+define([
+    'js/Decorators/DecoratorBase',
+    './DiagramDesigner/ModelDecorator.DiagramDesignerWidget',
+    './PartBrowser/ModelDecorator.PartBrowserWidget'
+], function (DecoratorBase, ModelDecoratorDiagramDesignerWidget, ModelDecoratorPartBrowserWidget) {
+
+    'use strict';
+
+    var ModelDecorator,
+        __parent__ = DecoratorBase,
+        __parent_proto__ = DecoratorBase.prototype,
+        DECORATOR_ID = 'ModelDecorator';
+
+    ModelDecorator = function (params) {
+        var opts = _.extend({loggerName: this.DECORATORID}, params);
+
+        __parent__.apply(this, [opts]);
+
+        this.logger.debug('ModelDecorator ctor');
+    };
+
+    _.extend(ModelDecorator.prototype, __parent_proto__);
+    ModelDecorator.prototype.DECORATORID = DECORATOR_ID;
+
+    /*********************** OVERRIDE DecoratorBase MEMBERS **************************/
+
+    ModelDecorator.prototype.initializeSupportedWidgetMap = function () {
+        this.supportedWidgetMap = {
+            DiagramDesigner: ModelDecoratorDiagramDesignerWidget,
+            PartBrowser: ModelDecoratorPartBrowserWidget
+        };
+    };
+
+    return ModelDecorator;
 });
 ```
 
