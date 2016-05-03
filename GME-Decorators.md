@@ -1,5 +1,8 @@
 ### Creating a decorator
-Use the plugin DecoratorGenerator or cli-tool `webgme new decorator MyNewDecorator --inherit`.
+Use the plugin DecoratorGenerator or cli-tool 
+```
+webgme new decorator MyNewDecorator --inherit
+````
 Passing the extra option will create a functional decorator that inherits from the ModelDecorator (see below for more info).
 
 ### Decorators 
