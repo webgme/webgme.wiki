@@ -48,4 +48,4 @@ server {
     ...
 }
 ```
- - Managing users https://github.com/webgme/webgme-deployment/tree/master/aws#user-management
+ - Managing users https://github.com/webgme/webgme.org/tree/master/aws#user-management
