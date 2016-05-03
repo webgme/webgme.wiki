@@ -5,7 +5,8 @@ Most of the widgets were designed to support custom decorators for the items it 
 Hoverwer there are multiple widgets that support decorators these widgets do not share any common interface regarding to the decorator support. Every widget defines its own decorator interface that fits its needs the best. If you are planning to implement a decorator that you would want to support multiple widgets, it’s your responsibility to find a common way to implement each of the interfaces of the widgets you need to.
 
 So far the DiagramDesignerWidget and PartBrowserWidget support decorators and their decorator APIs are defined in the files: 
-- .\client\Widgets\DiagramDesigner\DiagramDesignerWidget.DecoratorBase.js - .\client\Widgets\PartBrowser\PartBrowserWidget.DecoratorBase.js
+- `.\client\Widgets\DiagramDesigner\DiagramDesignerWidget.DecoratorBase.js`
+- `.\client\Widgets\PartBrowser\PartBrowserWidget.DecoratorBase.js`
 
 There are decorators and there are widgets that support decorators but not every decorator necessarily supports every widget. The decorators themselves define which widget they are supporting and how (see details later). The decorators themselves have a common API they need to implement and that is .\client\js\Decorators\DecoratorBase.js: it’s purpose is to define the matrix of what widgets are supported by this decorator and „how”: 
 DecoratorBase.prototype.initializeSupportedWidgetMap = function () {}; 
