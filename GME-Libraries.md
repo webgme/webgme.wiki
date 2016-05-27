@@ -3,7 +3,7 @@ Libraries provide a way for reusing models (including Meta models) between diffe
 
 ## Properties of a library
 * A library is always read-only.
-* The root of the library cannot be moved or copied. [P: Can it be instantiated?]
+* The root of the library cannot be moved, copied or instantiated.
 * Meta elements of the library are part of the owning project's Meta.
 * Elements of the library can be instantiated or copied but not moved or modified in any way.
 * The libraries are stored as direct children of the project's ROOT.
