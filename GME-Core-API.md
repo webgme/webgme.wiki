@@ -60,6 +60,33 @@ var aMetaNode = self.core.getBaseType(node);
 #### Containment
 So far all functions have been synchronous (when used the proceeding lines of codes are not executed until the function has finished). The reason is that all the data we have request so far is available once the node has been loaded. This is not always the case, in many cases we need to fetch data from the server before we access it. These functions are called asynchronous. Instead of a returning the requested data, it is provided via a callback function (which is always the last argument of the API function). All callbacks takes an `err` as its first argument - if there was an error the callback will be invoked with an error `string` otherwise it will be `null`.
 
+##### The Traverse Method
+To visit all nodes starting from a node the core API provides a utility methods that recursively loads and visits the children. For a full list of parameters see the generated docs at `<host>/docs/source/Core.html`, e.g. at [webgme.org](https://editor.webgme.org/docs/source/Core.html). Below is an example printing the meta-type for each node. The only assumption on order is that a parent is always visited (but not necessarily done if there are asynchronous work in the visit function) before its children.
+
+```javascript
+
+// This is the visit function that will be invoked on each node.
+function atNode(node, done) {
+  var metaNode = self.core.getBaseType(node),
+      nodeName = self.core.getAttribute(node, 'name'),
+      metaName = self.core.getAttribute(metaNode, 'name');
+
+  console.log(nodeName, 'at', self.core.getPath(node), 'is of meta type', metaName);
+  done(); 
+}
+
+// Traversal from the root-node (itself will be excluded since it doesn't have a meta-type).
+self.core.traverse(self.rootNode, {excludeRoot: true, stopOnError: true}, atNode, function (err) {
+  if (err) {
+     // Something went wrong!
+     // Handle the error and return.
+  }
+  // At this point we have successfully visited all nodes.
+});
+```
+
+Getting 
+
 ```javascript
 // The children paths are available from the node.
 var childrenPaths = self.core.getChildrenPaths(node);
@@ -106,7 +133,9 @@ self.core.loadByPath(rootNode, '/1', function (err, node) {
   // Here we have access to the node.
 }
 
-// Loading an entire sub-tree of nodes.
+// Loading an entire sub-tree of nodes 
+// N.B. this requires all nodes to be loaded at the same time.
+// For larger models core.traverse is preferred.
 self.core.loadSubTree(node, function (err, nodes) {
   if (err) {
     // Handle error
