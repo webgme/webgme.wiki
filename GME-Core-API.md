@@ -69,7 +69,8 @@ To visit all nodes starting from a node the core API provides a utility methods 
 function atNode(node, done) {
   var metaNode = self.core.getBaseType(node),
       nodeName = self.core.getAttribute(node, 'name'),
-      metaName = self.core.getAttribute(metaNode, 'name');
+      // Library-roots do not have a meta-type either.
+      metaName = metaNode ? self.core.getAttribute(metaNode, 'name') : ':LibraryRoot:';
 
   console.log(nodeName, 'at', self.core.getPath(node), 'is of meta type', metaName);
   done(); 
