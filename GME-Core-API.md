@@ -85,7 +85,7 @@ self.core.traverse(self.rootNode, {excludeRoot: true, stopOnError: true}, atNode
 });
 ```
 
-Getting 
+##### Containment methods
 
 ```javascript
 // The children paths are available from the node.
