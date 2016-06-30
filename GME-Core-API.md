@@ -76,7 +76,7 @@ function atNode(node, done) {
 }
 
 // Traversal from the root-node (itself will be excluded since it doesn't have a meta-type).
-self.core.traverse(self.rootNode, {excludeRoot: true, stopOnError: true}, atNode, function (err) {
+self.core.traverse(self.rootNode, {excludeRoot: true}, atNode, function (err) {
   if (err) {
      // Something went wrong!
      // Handle the error and return.
