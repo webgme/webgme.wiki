@@ -1,1 +1,1 @@
-TODO: Categorize pages
+[Wiki - Home](https://github.com/webgme/webgme/wiki)
