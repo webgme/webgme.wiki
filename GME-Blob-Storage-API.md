@@ -1,3 +1,8 @@
 ## Blob Client
-The BlobClient module is a wrapper around the REST API.
-[BlobClient](https://editor.webgme.org/docs/source/BlobClient.html) source code documentation.
+File-like objects/artifacts (which are neither a meta archetype model, nor an instance model) are stored separately from the WebGME meta-models and models. An example of such an artifact would be a resource file that is associated with a model (e.g., data for an instance model, or a generated artifact from analyzing a model). 
+
+The reason for separating these objects is that they do not conform the the data model, and they might not be well-suited for storage in a database.
+
+The WebGME implementation of the [BlobClient](https://editor.webgme.org/docs/source/BlobClient.html) module is a wrapper around the REST API. It allows WebGME UI users to manually upload artifacts as a property of a model, or to download an artifact from a model. It also provides users with the ability to programmatically save artifacts to a model (using a Plugin, for example), or conversely to read artifacts that are already associated with a model (e.g., using a Plugin or a Decorator).
+
+An example for storing a file-like object (a JSON string) to the Blob can be found in the [Plugin tutorial](https://www.youtube.com/watch?v=Ri4IC_u-TO4&list=PLhvSjgKmeyjhp4_hnf-xPdCgES56dnMJb&index=4). Curious developers can also look at the [example code](https://github.com/webgme/tutorials/tree/master/_session2_plugin), which is covered in the [tutorial video](https://www.youtube.com/watch?v=Ri4IC_u-TO4&list=PLhvSjgKmeyjhp4_hnf-xPdCgES56dnMJb&index=4) on Youtube.
