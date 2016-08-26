@@ -2,11 +2,11 @@
 
 **A**: There is a bin script at `webgme/src/bin/run_plugin.js`. It can be invoked through `npm run plugin -- --help`. The plugin config is passed via `-j, --pluginConfigPath [string]  Path to json file with plugin options that should be overwritten.`
 
+======
 
 **Q**: 
 NASA wants to use webgme, at two of their sites Ames and Langley. They want to set up servers at both sites, but they also want to share projects/models between them - the "meta" is the same for both. (We supply the meta.)
 What should I tell them how to do this?
-
 
 **A**: 
 The best would be to share the "meta" via a seed checked into the repo of the deployments.
