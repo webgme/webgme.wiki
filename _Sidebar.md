@@ -27,6 +27,7 @@ Deployment
 
 Misc.
 - [SVG Icons](https://github.com/webgme/webgme/wiki/SVG-Icons)
+- [v1.x -> v2.x](https://github.com/webgme/webgme/wiki/Transitioning-to-v2.0.0)
 
 
 [FAQ](https://github.com/webgme/webgme/wiki/FAQ)
