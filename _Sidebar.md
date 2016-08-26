@@ -17,3 +17,5 @@ Development
 Modeling
 - [Libraries](https://github.com/webgme/webgme/wiki/GME-Libraries)
 - [Mixins](https://github.com/webgme/webgme/wiki/GME-Mixins-(multiple-inheritance))
+
+[FAQ](https://github.com/webgme/webgme/wiki/FAQ)
