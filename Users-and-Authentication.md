@@ -5,3 +5,5 @@ WebGME uses [JSON WebTokens](https://jwt.io/) for authentication and an asymmetr
 With authentication enabled the [user management/profile-page](https://github.com/webgme/user-management-page) is accessible at `<host>/profile/`.
 
 Any initial site-admin must be added using the usermanagement bin script available at `npm run users`.
+
+For a thorough walk-through of how to set up authentication see [session6 in the tutorial repository](https://github.com/webgme/tutorials/tree/master/_session6_auth).
