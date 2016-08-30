@@ -14,7 +14,8 @@ An example for storing a file-like object (a JSON string) to the Blob can be fou
 
 When writing a Plugin for analyzing and interacting with a WebGME model, the BlobClient is available within the Plugin by default, by inheritance from the [PluginBase](https://github.com/webgme/webgme/tree/master/src/plugin). Below is a snippet from the FSM Plugin tutorial, which saves a JSON string to the Blob and returns a hash to the Plugin, which is subsequently added to a `complex` Blob artifact:
 
-```
+```javascript
+...
 .then(function (dataModel) {
     var dataModelStr = JSON.stringify(dataModel, null, 4);
     self.dataModel = dataModel;
@@ -25,7 +26,6 @@ When writing a Plugin for analyzing and interacting with a WebGME model, the Blo
 })
 .then(function (jsonFileHash) {
     var programJS;
-    self.logger.info('dataModel.json available with blobHash', jsonFileHash);
     // Add link from result to this file.
     self.result.addArtifact(jsonFileHash);
 
