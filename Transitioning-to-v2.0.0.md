@@ -1,4 +1,5 @@
 This page describes the breaking changes between v1.x and v2.x and how to resolve them.
+The best way to make the transition is to checkout v1.7.2 which supports both formats.
 
 ### Serialization/Libraries
 The serialization of a webgme project does no longer support `json` or `zip` files, instead `webgmex` need to be used. This means that all seeds need to replaced with `webgmex` files. 
