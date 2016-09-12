@@ -1,3 +1,10 @@
+**Q**: I'm working behind a proxy and `npm install` fails due to blocked `git://`-requests. How can I come around this?
+
+**A**: The following command will reroute all git requests: `git config --global url.https://github.com/.insteadOf git://github.com/`
+
+
+======
+
 **Q**: Is there a way to run the **plugins** from the **commandline** in webgme? How would I pass the plugin config?
 
 **A**: There is a bin script at `webgme/src/bin/run_plugin.js`. It can be invoked through `npm run plugin -- --help`. The plugin config is passed via `-j, --pluginConfigPath [string]  Path to json file with plugin options that should be overwritten.`
