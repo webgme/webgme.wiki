@@ -1,6 +1,8 @@
 **Q**: I'm working behind a proxy and `npm install` fails due to blocked `git://`-requests. How can I come around this?
 
-**A**: The following command will reroute all git requests: `git config --global url.https://github.com/.insteadOf git://github.com/`
+**A**: The following command will reroute all `git://`-requests to `https`-requests: 
+
+```git config --global url.https://github.com/.insteadOf git://github.com/```
 
 
 ======
