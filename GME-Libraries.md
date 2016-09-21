@@ -39,7 +39,7 @@ You can add a library to your project with the following steps:
 * Bring up the context-menu of the ROOT of your project in the ObjectBrowser panel, by right-clicking on the ROOT item.
 * Choose the 'Add Library ...' option, that will bring up a dialog box.
 * In the dialog give a unique name to your library and set its source with one of the following options:
- * Use an earlier exported project package (.webgmeX).
+ * Use an earlier exported project package (.webgmex).
  * Use the URL of your library project (only URL pointing to the same WebGME server are allowed).
 * Press the 'Add' button.
 
@@ -50,7 +50,7 @@ You can update any library in your project using the next procedure:
 * Bring up the context-menu of the root of the library in the ObjectBrowser panel.
 * Choose the 'Update Library ...' option that will bring up a dialog.
 * Give the source of the new version of your library:
- * by using a project package (.webgmeX)
+ * by using a project package (.webgmex)
  * or by giving the URL of the library project
 * Press the 'Update' and your library will be refreshed.
 
