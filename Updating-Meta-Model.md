@@ -1,4 +1,4 @@
-Although the UI imposes the meta definitions by hiding or blocking changes that would cause the model to violate the meta rules, it is still possible to end up with a model not conforming to meta. 
+Although the UI imposes the meta definitions by hiding or blocking changes that would cause the model to violate the meta rules, it is still possible to end up with a model not conforming to the meta. 
 
 1. Programmatically nodes can be edited completely agnostic of the defined meta. For instance `core.setAttribute(node, 'someAttr', 'myValue')` will set the `'someAttr'` to `'myValue'` for any passed node.
 
