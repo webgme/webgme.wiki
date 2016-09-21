@@ -7,3 +7,5 @@ Although the UI imposes the meta definitions by hiding or blocking changes that 
 In both these cases the invalid values would show up in the Property Editor with an exclamation point next to it. To detect all violations in a sub-tree of the project, the meta rule checker can be invoked (either from the UI or programatically using the APIs defined in `/common/core/metarules.js` and `/common/core/constraintchecker.js`).
 
 ### What can break when updating the meta?
+Before going into details about specific changes (attributes, containment , pointers etc.) it is important to make clear that any changes made regarding the meta rules (i.e. changes done using the META editor) will not alter any of the nodes not part of the meta.
+
