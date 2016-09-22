@@ -11,7 +11,7 @@ Before going into details about specific changes (**attributes**,**containment**
 
 The above includes the removal of meta-nodes from the meta (i.e. removing a node from the set that makes up the meta and removing all the meta-definitions stored at the node). If a meta-node (or any other node for that matter) is deleted from the model all derived instances will also be deleted from the model. This may seem surprising at first, but if one remembers that the inheritance relations form a tree (with the `FCO` as root) just like the containment does (with the `ROOT` as root) - that fact that the children are deleted when a parent is might, make it more clear. In the picture below if `B` were deleted, `b` and `b'` would be deleted too. If `A` were deleted, all nodes but the `FCO` would be deleted. In this example both `A` and `B` are meta-nodes, but this does not alter the behavior (if `a` were deleted, so would `a'`).
 
-![The inheritance tree](images/meta_changes_01.PNG "The inheritance tree")
+-> ![The inheritance tree](images/meta_changes_01.PNG "The inheritance tree") <-
 
 
  
