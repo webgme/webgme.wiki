@@ -28,6 +28,8 @@ The order of look up for a specific plugin config is the following:
 1. The default settings defined in the plugin.
 
 ### Examples
+For a complete up-to-date list of the generic UI components and their default values see here [config/componentsGenericUIDefaults](https://github.com/webgme/webgme/blob/master/config/componentsGenericUIDefaults.json)
+
 TreeBrowser settings under `'GenericUITreeBrowserControl'`:
 ```
 {
