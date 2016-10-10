@@ -183,5 +183,6 @@ Q5: Are there any potential issues with this? Which node does not have a meta-ty
 
 Add a guard against this issue.
 
-### Connections
+### Containment hierarchy
+
 
