@@ -86,7 +86,34 @@ Now when we have access to all the nodes, we can start by getting some data abou
 
 ```javascript
     TutorialPlugin.prototype.printRandomly = function (nodes) {
-        var self = this;
+        var self = this,
+            path,
+            name,
+            node;
+
+        for (path in nodes) {
+            node = nodes[path];
+            name = self.core.getAttribute(node, 'name');
+            self.logger.info(name, 'has path', self.core.getPath(node));
+        }
         
     };
+```
+
+In javascript you can iterate over the keys of an object (i.e. map) by using `for (key in myObj) {...}`. The name of a node is just an attribute with the identifier `'name'`, so in order to get the name we request the attribute `'name'` using the core. We also request to get the path of the node. 
+
+Q3: Is there another way we can obtain the path of the node in this case?
+
+With the method created, make sure to invoke it after the nodes have been obtained.
+
+```javascript
+        self.loadNodeMap(self.rootNode)
+            .then(function (nodes) {
+                self.logger.info(Object.keys(nodes));
+                self.printRandomly(nodes);
+                self.result.setSuccess(true);
+                callback(null, self.result);
+            })
+            .catch(function (err) {
+            ...
 ```
