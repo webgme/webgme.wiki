@@ -6,3 +6,22 @@
 - Make sure mongodb is up and running.
 
 ### Pre-loading the nodes
+Before we start to write any code for gathering information about the model, we will make sure that all nodes are loaded and available. By creating a map from the paths (ids) to the nodes we don't have to worry about loading the nodes when traversing the model.
+
+Copy the following code-snippet and paste is below the `main` function of the plugin.
+
+```javascript
+TutorialPlugin.prototype.loadNodeMap = function (node) {
+   var self = this; 
+   return self.core.loadSubTree(node)
+       .then(function (nodeArr) {
+           var nodes = {},
+               i;
+           for (i = 0; i < nodeArr.length; i += 1) {
+               nodes[self.core.getPath(nodeArr[i])] = nodeArr[i];
+           }
+
+           return nodes;
+       });
+};
+```
