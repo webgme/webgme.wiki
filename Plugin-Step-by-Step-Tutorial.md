@@ -25,3 +25,25 @@ TutorialPlugin.prototype.loadNodeMap = function (node) {
        });
 };
 ```
+
+Then locate the following lines of code inside the generated plugin (#72 - #86).
+
+```javascript
+
+        self.core.setAttribute(nodeObject, 'name', 'My new obj');
+        self.core.setRegistry(nodeObject, 'position', {x: 70, y: 70});
+
+
+        // This will save the changes. If you don't want to save;
+        // exclude self.save and call callback directly from this scope.
+        self.save('TutorialPlugin updated model.')
+            .then(function () {
+                self.result.setSuccess(true);
+                callback(null, self.result);
+            })
+            .catch(function (err) {
+                // Result success is false at invocation.
+                callback(err, self.result);
+            });
+```
+
