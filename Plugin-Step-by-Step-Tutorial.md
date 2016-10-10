@@ -224,4 +224,4 @@ Q6: Why can we leave out the third argument?
 
 Q7: Modify the code in a such way that the containment depth is printed for each node.
 
-Q8: For each child-node check if it is a connection and print the name and paths of the nodes it is connecting. (Hint `core.getPointerPath(childNode, pointerName)`, where `pointerName` is either `'src'` or `'dst'`.) Remember a connection is something that has both of these pointers defined.
+Q8: For each child-node check if it is a connection and print the name and paths of the nodes it is connecting. (Hint `self.core.getPointerPath(childNode, pointerName)`, where `pointerName` is either `'src'` or `'dst'`. Remember a connection is something that has both of these pointers defined.)
