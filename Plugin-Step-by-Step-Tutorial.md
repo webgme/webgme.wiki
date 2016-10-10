@@ -4,6 +4,7 @@
 - You need a repository initialized by the webgme-cli (if not, in an empty directory do `webgme init`)
 - A generated plugin via `webgme new plugin TutorialPlugin` inside the root of the repository.
 - Make sure mongodb is up and running.
+- You need `nodemon` installed globally (check by typing `nodemon --version`, if not do `npm install -g nodemon`)
 
 ### Pre-loading the nodes
 Before we start to write any code for gathering information about the model, we will make sure that all nodes are loaded and available. By creating a map from the paths (ids) to the nodes we don't have to worry about loading the nodes when traversing the model.
@@ -81,6 +82,14 @@ Q2: Are they unique?
 
 To get better feed-back while we're developing our plugin, make sure to add the extra logging of the stack at `(3)`.
 
+After this point make sure that you can run the plugin using `nodemon`. Open up a new shell in the root of the directory and start the watcher by invoking:
+
+```
+nodemon ./node_modules/webgme/src/bin/run_plugin.js TutorialPlugin <NameOfYourProject>
+```
+
+(By default the active-node will be the rootNode)
+
 ### Get data about the nodes
 Now when we have access to all the nodes, we can start by getting some data about the nodes without regard to the place in the project. Create a method that takes the nodes as the first argument. (In all methods we will start by creating a reference to `this` and always refer to it via `self`. That way we avoid to accidentally use `this` in a place where it no longer refers to our plugin instance.)
 
@@ -115,5 +124,34 @@ With the method created, make sure to invoke it after the nodes have been obtain
                 callback(null, self.result);
             })
             .catch(function (err) {
-            ...
+                 ...
 ```
+
+### Using the META
+Now we would like to get extra information depending on the meta-type of the encountered nodes. Based on the META-model for your project, pick a meta-type that has an attribute defined and print out the value when a node of that type is encountered.
+
+Below we show how this is done for `Transition` with an attribute named `event`. (N.B. if there are special characters in the name of the meta you need to use the string approach to get to the node, e.g. `self.META['Name of a Meta Type']`.
+
+```javascript
+    TutorialPlugin.prototype.printRandomly = function (nodes) {
+        var self = this,
+            path,
+            name,
+            attr,
+            node;
+
+        for (path in nodes) {
+            node = nodes[path];
+            if (self.isMetaTypeOf(node, self.META.Transition)) {
+                name = self.core.getAttribute(node, 'name');
+                attr = self.core.getAttribute(node, 'event');
+                self.logger.info(name, 'has event', attr);
+            }
+        }
+        
+    };
+```
+
+Q4: What is printed if you remove the guard checking for the meta-type?
+
+
