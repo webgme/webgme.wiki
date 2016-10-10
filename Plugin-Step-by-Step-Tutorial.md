@@ -142,8 +142,8 @@ Below we show how this is done for `Transition` with an attribute named `guard`.
 
         for (path in nodes) {
             node = nodes[path];
+            name = self.core.getAttribute(node, 'name');
             if (self.isMetaTypeOf(node, self.META.Transition)) {
-                name = self.core.getAttribute(node, 'name');
                 attr = self.core.getAttribute(node, 'guard');
                 self.logger.info(name, 'has event', attr);
             }
@@ -154,4 +154,34 @@ Below we show how this is done for `Transition` with an attribute named `guard`.
 
 Q4: What is printed if you remove the checking for the meta-type?
 
+Let extend the function by printing out the name of the meta-type if it isn't a Transition (or the type you're using).
+
+```javascript
+    TutorialPlugin.prototype.printRandomly = function (nodes) {
+        var self = this,
+            path,
+            name,
+            attr,
+            metaNode,
+            node;
+
+        for (path in nodes) {
+            node = nodes[path];
+            name = self.core.getAttribute(node, 'name');
+            if (self.isMetaTypeOf(node, self.META.Transition)) {
+                attr = self.core.getAttribute(node, 'guard');
+                self.logger.info(name, 'has event', attr);
+            } else {
+                metaNode = self.getMetaType(node);
+                self.logger.info(name, 'is of meta-type', self.core.getAttribute(metaNode, 'name'));
+            }
+        }
+    };
+```
+
+Q5: Are there any potential issues with this? Which node does not have a meta-type?
+
+Add a guard against this issue.
+
+### Connections
 
