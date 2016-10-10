@@ -184,5 +184,44 @@ Q5: Are there any potential issues with this? Which node does not have a meta-ty
 Add a guard against this issue.
 
 ### Containment hierarchy
+So far we have visited all nodes in the project without any regard to their place in the containment hierarchy. Now create a method called `printChildrenRec` on the prototype.
 
+```javascript
+    TutorialPlugin.prototype.printChildrenRec = function (root, nodes, indent) {
+        var self = this,
+            childrenPaths,
+            childNode,
+            i;
 
+        indent = indent || '';
+
+        childrenPaths = self.core.getChildrenPaths(root);
+        self.logger.info(indent, self.core.getAttribute(root, 'name'), 'has', childrenPaths.length, 'children.');
+
+        for (i = 0; i < childrenPaths.length; i += 1) {
+            childNode = nodes[childrenPaths[i]];
+            self.printChildrenRec(childNode, nodes, indent + '  ');
+        }
+
+    };
+```
+
+From now on we will no longer print the nodes randomly, so edit the invoked method inside of main to call this method instead.
+
+```javascript
+        self.loadNodeMap(self.rootNode)
+            .then(function (nodes) {
+                self.logger.info(Object.keys(nodes));
+                self.printChildrenRec(self.rootNode, nodes);
+                self.result.setSuccess(true);
+                callback(null, self.result);
+            })
+            .catch(function (err) {
+                 ...
+```
+
+Q6: Why can we leave out the third argument?
+
+Q7: Modify the code in a such way that the containment depth is printed for each node.
+
+Q8: For each child-node check if it is a connection and print the name and paths of the nodes it is connecting. (Hint `core.getPointerPath(childNode, pointerName)`, where `pointerName` is either `'src'` or `'dst'`.) Remember a connection is something that has both of these pointers defined.
