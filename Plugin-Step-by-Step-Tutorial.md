@@ -267,5 +267,8 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 ```
 
 **Q13**: What is the second and third argument of `JSON.stringify`?
+
 **Q14**: Run the plugin in the browser, where are `self.result.addArtifact` showing up in the results dialog?
+
 **Q15**: What is the difference between the two linked artifacts?
+
