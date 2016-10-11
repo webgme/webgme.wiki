@@ -21,6 +21,9 @@ Below follows a handpicked selection of basic core functions, for a more compreh
 // Get the path/id
 var path = self.core.getPath(node);
 
+// Get the relative id
+var relid = self.core.getRelid(node);
+
 // Get the GUID
 var guid= self.core.getGuid(node);
 ```
