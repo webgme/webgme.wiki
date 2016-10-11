@@ -234,6 +234,13 @@ From now on we will no longer print the nodes randomly, so edit the invoked meth
 **Q12**: For each child-node check if it is a connection and print the name and paths of the nodes it is connecting. (Hint `self.core.getPointerPath(childNode, pointerName)`, where `pointerName` is either `'src'` or `'dst'`. Remember a connection is something that has both of these pointers defined.)
 
 ### Saving and returning an artifact
+Modify `printChildrenRec` in a way such that for each encountered meta-node an entry with the name, path and number of children is added to an array:
+
+```
+self.metaNodeInfo.push({name: <nameOfMetaNode>, path: <pathOfMetaNode>, numberOfChildren: <numberOfChildrenOfMetaNode>});
+```
+
+Before pushing to the array we need to declare it. We can do that in our main function, as long as we do it before we try to add to it.
 
 ```javascript
         self.metaNodeInfo = [];
@@ -258,3 +265,7 @@ From now on we will no longer print the nodes randomly, so edit the invoked meth
             .catch(function (err) {
                  ...
 ```
+
+**Q13**: What is the second and third argument of `JSON.stringify`?
+**Q14**: Run the plugin in the browser, where are `self.result.addArtifact` showing up in the results dialog?
+**Q15**: What is the difference between the two linked artifacts?
