@@ -229,7 +229,7 @@ From now on we will no longer print the nodes randomly, so edit the invoked meth
 ```
 **Q10**: Why can we leave out the third argument?
 
-**Q11**: For each node determine if it is a meta node or not using the method `self.getMetaType(node)`.
+**Q11**: For each node determine if it is a meta-node or not (hint use the method `self.getMetaType(node)`).
 
 **Q12**: For each child-node check if it is a connection and print the name and paths of the nodes it is connecting. (Hint `self.core.getPointerPath(childNode, pointerName)`, where `pointerName` is either `'src'` or `'dst'`. Remember a connection is something that has both of these pointers defined.)
 
