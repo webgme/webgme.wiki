@@ -13,6 +13,7 @@ Development
 - [Plugins](https://github.com/webgme/webgme/wiki/GME-Plugins)
 - [Decorators](https://github.com/webgme/webgme/wiki/GME-Decorators)
 - [Visualizers](https://github.com/webgme/webgme/wiki/GME-Visualizers)
+- [Typescript](https://github.com/webgme/webgme/wiki/Typescript)
 
 Modeling
 - [Libraries](https://github.com/webgme/webgme/wiki/GME-Libraries)
@@ -20,6 +21,7 @@ Modeling
 
 Deployment
 - [Deployment](https://github.com/webgme/webgme/wiki/Deployment)
+- [Deployment under systemd](https://github.com/webgme/webgme/wiki/Systemd)
 - [GmeConfig](https://github.com/webgme/webgme/blob/master/config/README.md)
 - [Component Settings](https://github.com/webgme/webgme/wiki/Component-Settings)
 - [Users and Authentication](https://github.com/webgme/webgme/wiki/Users-and-Authentication)
