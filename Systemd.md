@@ -5,7 +5,7 @@ In those systems it is the preferred mechanism for running daemon processes, of 
 There are a few ways which systemd can be used to run webgme.
 
 - as a long-running daemon
-- as a persistent daemon that is started as needed
+- as an activated daemon that is started as needed
 - on demand
 
 ### Running as a long running daemon
@@ -38,11 +38,12 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl enable webgme.service
-sudo systemctl start webgme.service
+sudo systemctl --system daemon-reload
+sudo systemctl --system enable webgme.service
+sudo systemctl --system start webgme.service
 ```
 
-### Running as a persistent daemon
+### Running as a activated daemon
 
 In some cases it is better to split the processing into two parts.
 - On a development machine where the daemon will be restarted frequently
@@ -97,14 +98,19 @@ config.server.port = 8081;
 config.server.handle = systemdSocket(0);
 ```
 The port (8081) will be used in the long-running daemon but (3000) will be used 
-for the persistent daemon.
+for the activated daemon.
 
 ```bash
-sudo systemctl enable webgme.socket
-sudo systemctl enable webgme.service
-sudo systemctl start webgme.socket
+sudo systemctl --system daemon-reload
+sudo systemctl --system enable webgme.socket
+sudo systemctl --system enable webgme.service
+sudo systemctl --system start webgme.socket
 ```
 
+### autoquit
+
+It may be that you want the service to shutdown after a period with no use.
+This capability is currently not available. 
 
 ### Reference
 
