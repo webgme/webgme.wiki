@@ -136,7 +136,7 @@ With the new method created, make sure to call it after the nodes have been obta
 ### Using the META
 Now we would like to get extra information depending on the meta-type of the encountered nodes. Based on the META-model for your project, pick a meta-type that has an attribute defined and print out the value when a node of that type is encountered.
 
-Within a plugin `self.META` is map between the name of the meta-type nodes and the actual node. We can use the method `self.isMetaTypeOf` to check if a given node is of the meta-type node passed in the second argument.
+Within a plugin `self.META` is map between the name of the meta-type nodes and the actual nodes. We can use the method `self.isMetaTypeOf` to check if a given node is of the meta-type node passed in the second argument.
 
 Below we show how this is done for `Transition` with an attribute named `guard`. (N.B. if there are special characters in the name of the meta you need to use the string approach to get to the node, e.g. `self.META['Name of a Meta Type']`.
 
@@ -294,4 +294,6 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q6**: The definition of an attribute will be propagated to all nodes that are of the meta-type. That is all nodes that somewhere along its base chain have the given meta-type node. We also refer to this as all instances of the meta-type node. In addition the definitions will be propagated from all the mixins of the bases (however in this case those values are not).
 
-**Q7**:
+**Q7**: The `rootNode` does not have a meta-type. It doesn't have any base nor any instances. The FCO doesn't have a base either, however it itself is part of the meta and thus is of meta-type FCO. To guard against the exception, we can either add a check if the path is the empty string or if the returned metaNode is `undefined` (both of these are "falsy" in javascript).
+
+**Q8**:
