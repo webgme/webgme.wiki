@@ -292,4 +292,6 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q5**: Attributes definitions are typically added using the Meta-Editor on the UI (you can use the core-API to programatically add such too).
 
-**Q6**:
+**Q6**: The definition of an attribute will be propagated to all nodes that are of the meta-type. That is all nodes that somewhere along its base chain have the given meta-type node. We also refer to this as all instances of the meta-type node. In addition the definitions will be propagated from all the mixins of the bases (however in this case those values are not).
+
+**Q7**:
