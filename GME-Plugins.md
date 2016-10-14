@@ -2,6 +2,8 @@ Plugins are custom extension points to a webgme-deployment that are intended to 
 
 For a [Step-by-step tutorial of how to write a plugin see here.](https://github.com/webgme/webgme/wiki/Plugin-Step-by-Step-Tutorial)
 
+For a [video covering similar concepts see here](https://www.youtube.com/watch?v=Ri4IC_u-TO4&list=PLhvSjgKmeyjhp4_hnf-xPdCgES56dnMJb&index=4), it is part of (the tutorials repository)[https://github.com/webgme/tutorials].
+
 ## Registering Plugins in the UI
 By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of plugins to invoke. (N.B. this registration is not hard limitation and it is possible to programatically invoke a plugin with any context.)
 
