@@ -88,10 +88,14 @@ After this point make sure that you can run the plugin using `nodemon`. Open up 
 nodemon ./node_modules/webgme/src/bin/run_plugin.js TutorialPlugin <NameOfYourProject>
 ```
 
-(By default the active-node will be the rootNode)
+By default the active-node will be the rootNode, for more options invoke:
+
+```
+node ./node_modules/webgme/src/bin/run_plugin.js --help
+```
 
 ### Get data about the nodes
-Now when we have access to all the nodes, we can start by getting some data about the nodes without regard to the place in the project. Create a method that takes the nodes as the first argument. (In all methods we will start by creating a reference to `this` and always refer to it via `self`. That way we avoid to accidentally use `this` in a place where it no longer refers to our plugin instance.)
+Now when we have access to all the nodes, we can start by getting some data about the nodes without regard to their place in the project tree. Create a method that takes the nodes as the first argument. (In all methods we will start by creating a reference to `this` and always refer to it via `self`. That way we avoid to accidentally use `this` in a place where it no longer refers to our plugin instance.)
 
 ```javascript
     TutorialPlugin.prototype.printRandomly = function (nodes) {
@@ -109,7 +113,9 @@ Now when we have access to all the nodes, we can start by getting some data abou
     };
 ```
 
-In javascript you can iterate over the keys of an object (i.e. map) by using `for (key in myObj) {...}`. The name of a node is just an attribute with the identifier `'name'`, so in order to get the name we request the attribute `'name'` using the core. We also request to get the path of the node. 
+Note that in JavaScript you can iterate over the keys of an object (i.e. map) by using `for (key in myObj) {...}`. 
+
+The name of a node is just an attribute with the identifier `'name'`, so in order to get the name we request the attribute `'name'` using the core. We also request to get the path of the node. 
 
 **Q3**: Is there another way we can obtain the path of the node in this case?
 
@@ -278,4 +284,6 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q2**: At each level in the containment tree the relative ids among siblings are unique - this means that the paths are unique among all nodes.
 
-**Q3**:
+**Q3**: Since we're iterating over the nodes indexed by their paths, we can simply use the `path` variable from the for-loop.
+
+**Q4**:
