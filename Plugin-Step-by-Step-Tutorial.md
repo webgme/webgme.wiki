@@ -302,15 +302,20 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q10**: When not passing the trailing arguments when calling a function in JavaScript the values become `undefined`. At this point, `indent = indent || '';`, indent is `undefined` which is "falsy". The or (`||`) used in assignments means that if the LHS is "falsy", continue to the RHS. (When the function is called the second time in the recursion `indent = '  '`, which is "truthy", meaning indent will still have that value.
 
-**Q11**: `if (self.getMetaType(childNode) === childNode) { self.logger.info('node is a meta-node'); }`
+**Q11**: 
+```javascript
+if (self.getMetaType(childNode) === childNode) {
+    self.logger.info('childNode is a meta-node'); 
+}
+```
 
 **Q12**: 
-```
+```javascript
 var srcPath = self.core.getPointerPath(childNode, 'src');
 var dstPath = self.core.getPointerPath(childNode, 'dst');
 
-// Pathes are always non-empty strings (expect for the rootNode which cannot be the target of a pointer),
-// and non-empty strings are "truthy"
+// Pathes are always non-empty strings (expect for the rootNode which
+// cannot be the target of a pointer) and non-empty strings are "truthy"..
 if (srcPath && dstPath) {
     var srcNode = nodes[srcPath];
     var dstNode = nodes[dstPath];
