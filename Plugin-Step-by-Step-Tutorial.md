@@ -288,4 +288,8 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q3**: Since we're iterating over the nodes indexed by their paths, we can simply use the `path` variable from the for-loop.
 
-**Q4**:
+**Q4**: Assuming no meta-violations in the project and the attribute is not defined in any other type that the node is of, the returned value will be `undefined`.
+
+**Q5**: Attributes definitions are typically added using the Meta-Editor on the UI (you can use the core-API to programatically add such too).
+
+**Q6**:
