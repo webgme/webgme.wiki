@@ -274,6 +274,8 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 ### Answers
 
-**Q1**: The paths (a.k.a.) ids of the nodes. These are a concatenation (joined by `/`) of the relative ids of all its parents and its own. The `rootNode` have an empty string as its relative id and therefor all other nodes paths start with a leading `/`. At each level in the containment tree the relative ids among siblings are unique - this means that the paths are unique among all nodes.
+**Q1**: The paths (a.k.a.) ids of the nodes. These are a concatenation (joined by `/`) of the relative ids of all its parents and its own. The `rootNode` have an empty string as its relative id and therefor all other nodes paths start with a leading `/`.
 
-**Q2**:
+**Q2**: At each level in the containment tree the relative ids among siblings are unique - this means that the paths are unique among all nodes.
+
+**Q3**:
