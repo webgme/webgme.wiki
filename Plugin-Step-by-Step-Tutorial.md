@@ -119,7 +119,7 @@ The name of a node is just an attribute with the identifier `'name'`, so in orde
 
 **Q3**: Is there another way we can obtain the path of the node in this case?
 
-With the method created, make sure to invoke it after the nodes have been obtained.
+With the new method created, make sure to call it after the nodes have been obtained back in the main method.
 
 ```javascript
         self.loadNodeMap(self.rootNode)
@@ -136,6 +136,8 @@ With the method created, make sure to invoke it after the nodes have been obtain
 ### Using the META
 Now we would like to get extra information depending on the meta-type of the encountered nodes. Based on the META-model for your project, pick a meta-type that has an attribute defined and print out the value when a node of that type is encountered.
 
+Within a plugin `self.META` is map between the name of the meta-type nodes and the actual node. We can use the method `self.isMetaTypeOf` to check if a given node is of the meta-type node passed in the second argument.
+
 Below we show how this is done for `Transition` with an attribute named `guard`. (N.B. if there are special characters in the name of the meta you need to use the string approach to get to the node, e.g. `self.META['Name of a Meta Type']`.
 
 ```javascript
@@ -151,7 +153,7 @@ Below we show how this is done for `Transition` with an attribute named `guard`.
             name = self.core.getAttribute(node, 'name');
             if (self.isMetaTypeOf(node, self.META.Transition)) {
                 attr = self.core.getAttribute(node, 'guard');
-                self.logger.info(name, 'has event', attr);
+                self.logger.info(name, 'has guard', attr);
             }
         }
         
