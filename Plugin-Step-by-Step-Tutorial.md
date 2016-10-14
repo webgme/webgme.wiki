@@ -280,7 +280,7 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q15**: What is the difference between the two linked artifacts?
 
-### Answers
+## Answers
 
 **Q1**: The paths (a.k.a.) ids of the nodes. These are a concatenation (joined by `/`) of the relative ids of all its parents and its own. The `rootNode` have an empty string as its relative id and therefor all other nodes paths start with a leading `/`.
 
@@ -296,4 +296,4 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q7**: The `rootNode` does not have a meta-type. It doesn't have any base nor any instances. The FCO doesn't have a base either, however it itself is part of the meta and thus is of meta-type FCO. To guard against the exception, we can either add a check if the path is the empty string or if the returned metaNode is `undefined` (both of these are "falsy" in javascript).
 
-**Q8**:
+**Q8**: In the Meta-Editor we select the black diamond connection (it's selected by default) and draw a connection from the meta-type that should be able to _be contained_ to the meta-type that should be able to _contain_ the other node.
