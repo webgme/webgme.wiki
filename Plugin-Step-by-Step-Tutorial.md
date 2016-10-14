@@ -327,4 +327,8 @@ if (srcPath && dstPath) {
 }
 ```
 
-**Q13**:
+**Q13**: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify](See here)
+
+**Q14**: Expand the Details and they show up under Artifacts.
+
+**Q15**: `data` is a complex blob-object that can hold multiple files, whereas `metaNodeInfo.json` is regular single file blob-object.
