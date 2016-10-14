@@ -239,7 +239,7 @@ From now on we will no longer print the nodes randomly, so edit the invoked meth
 
 **Q11**: For each node determine if it is a meta-node or not (hint use the method `self.getMetaType(node)`).
 
-**Q12**: For each child-node check if it is a connection and print the name and paths of the nodes it is connecting. (Hint `self.core.getPointerPath(childNode, pointerName)`, where `pointerName` is either `'src'` or `'dst'`. Remember a connection is something that has both of these pointers defined.)
+**Q12**: For each child-node check if it is a connection and print the name and paths of the nodes it is connecting. (Hint `self.core.getPointerPath(childNode, pointerName)`, where `pointerName` is either `'src'` or `'dst'`. Remember a connection is something that has a value for both of these pointers.)
 
 ### Saving and returning an artifact
 Modify `printChildrenRec` in a way such that for each encountered meta-node an entry with the name, path and number of children is added to an array:
@@ -296,4 +296,30 @@ Before pushing to the array we need to declare it. We can do that in our main fu
 
 **Q7**: The `rootNode` does not have a meta-type. It doesn't have any base nor any instances. The FCO doesn't have a base either, however it itself is part of the meta and thus is of meta-type FCO. To guard against the exception, we can either add a check if the path is the empty string or if the returned metaNode is `undefined` (both of these are "falsy" in javascript).
 
-**Q8**: In the Meta-Editor we select the black diamond connection (it's selected by default) and draw a connection from the meta-type that should be able to _be contained_ to the meta-type that should be able to _contain_ the other node.
+**Q8**: In the Meta-Editor we select the black filled diamond connection (it's selected by default) and draw a connection from the meta-type that should be able to _be contained_ to the meta-type that should be able to _contain_ the other node. For example if we want a StateMachine to be able to _contain_ States we would draw the following connection: `State *---<> StateMachine`.
+
+**Q9**: Containment is called a strong relationship since we the parent (the container) is deleted, the contained children are also deleted. (For instance if we delete the StateMachine example from the project tree, all the contained States and Transitions are deleted too.)
+
+**Q10**: When not passing the trailing arguments when calling a function in JavaScript the values become `undefined`. At this point, `indent = indent || '';`, indent is `undefined` which is "falsy". The or (`||`) used in assignments means that if the LHS is "falsy", continue to the RHS. (When the function is called the second time in the recursion `indent = '  '`, which is "truthy", meaning indent will still have that value.
+
+**Q11**: `if (self.getMetaType(childNode) === childNode) { self.logger.info('node is a meta-node'); }`
+
+**Q12**: 
+```
+var srcPath = self.core.getPointerPath(childNode, 'src');
+var dstPath = self.core.getPointerPath(childNode, 'dst');
+
+// Pathes are always non-empty strings (expect for the rootNode which cannot be the target of a pointer),
+// and non-empty strings are "truthy"
+if (srcPath && dstPath) {
+    var srcNode = nodes[srcPath];
+    var dstNode = nodes[dstPath];
+    self.logger.info(self.core.getAttribute(childNode, 'name'),
+        'connects',
+        self.core.getAttribute(srcNode, 'name'),
+        '-->',
+        self.core.getAttribute(dstNode, 'name'));
+}
+```
+
+**Q13**:
