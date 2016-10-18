@@ -36,4 +36,5 @@ Sharing models from within a project can (currently) only be done by providing a
 **Q**: It would be nice to have some way to visually distinguish connections from each other. i.e. if a component has multiple different connections, changing the color of the lines or something similar.
 
 **A**: See discussion at [#1204](https://github.com/webgme/webgme/issues/1204)
+
 ======
