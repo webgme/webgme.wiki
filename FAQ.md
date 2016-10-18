@@ -30,3 +30,10 @@ The advantage of 2. is that "meta" updates (mainly augmentations) could be handl
 Sharing projects between deployments can be done by exporting a branch (as a webgmex file) and importing that seed.
 
 Sharing models from within a project can (currently) only be done by providing a DSML-plugin that exports and imports models via a domain specific exchange format.
+
+======
+
+**Q**: It would be nice to have some way to visually distinguish connections from each other. i.e. if a component has multiple different connections, changing the color of the lines or something similar.
+
+**A**: See discussion at [#1204](https://github.com/webgme/webgme/issues/1204)
+======
