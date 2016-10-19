@@ -51,10 +51,10 @@ var registryNames = self.core.getRegistryNames(node);
 #### Inheritance
 ```javascript
 // Get the base node 
-var baseNode = self.core.getBase();
+var baseNode = self.core.getBase(node);
 
 // Get the base node at the top of the inheritance chain (typically the fco).
-var fcoNode = self.core.getBaseRoot();
+var fcoNode = self.core.getBaseRoot(node);
 
 // Get the most specific meta node
 var aMetaNode = self.core.getBaseType(node);
