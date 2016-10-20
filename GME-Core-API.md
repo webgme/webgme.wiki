@@ -109,7 +109,7 @@ self.core.loadChildren(node, function (err, children) {
   for (i = 0; i < children.length; i += 1) {
     console.log(self.core.getAttribute(children[i], 'name'));
   }
-}
+});
 // This line will be hit before the callback of loadChildren
 
 // Create a new node, the new node is available directly.
@@ -135,7 +135,7 @@ self.core.loadByPath(rootNode, '/1', function (err, node) {
     // Handle error
   }
   // Here we have access to the node.
-}
+});
 
 // Loading an entire sub-tree of nodes 
 // N.B. this requires all nodes to be loaded at the same time.
@@ -146,7 +146,7 @@ self.core.loadSubTree(node, function (err, nodes) {
   }
   // Here we have access to all the nodes that is contained in node
   // at any level.
-}
+});
 ```
 
 #### Pointers and connections
@@ -165,7 +165,7 @@ self.core.loadPointer(connNode, 'src', function (err, sourceNode) {
     // Handle error
   }
   // Here we have access to the sourceNode.
-}
+});
 
 //  Get the paths of the nodes with pointers named 'src' to the sourceNode.
 // (Here the paths to the connections that have sourceNode as source.)
@@ -179,7 +179,7 @@ self.core.loadCollection(sourceNode, 'src', function (err, connNodes) {
   }
   // connNodes is an array (a node can have multiple connections/pointers)
   // connNode above is within connNodes.
-}
+});
 
 // Creating new pointers.
 // (Since we create both the 'src' and 'dst' this will be rendered as a connection between the two nodes.)
