@@ -1,4 +1,4 @@
-WebGME comes with a decorator, **DocumentDecorator**, that when enabled looks for an attribute named `documentation`. If it finds the attribute it will render it as [markdown](https://daringfireball.net/projects/markdown/) and display the content at the item on the canvas.
+WebGME comes with a decorator, **DocumentDecorator**, that when enabled looks for an attribute named `documentation`. If it finds the attribute it will render it as [markdown](https://daringfireball.net/projects/markdown/) and display the result at the item on the canvas.
 
 The typical setup is to create a dedicated Meta-type for documentation and allow it to be contained in any node. In the image below you can see the definition of such node. Make sure to set the _decorator_ to **DocumentDecorator** for the documentation meta-node under _Preferences_ in the **PropertyEditor**. (If it is not available as an option, select the `RootNode` and under _Meta_ in the **PropertyEditor** check the **DocumentDecorator**.)
 
