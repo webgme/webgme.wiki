@@ -28,5 +28,6 @@ client.js
  this.checkCustomConstraints = function (nodePaths, includeChildren, callback) { ... }
 ```
 
-The API for evaluation custom constraints (and also constraints imposed by the meta model) is available from requirejs at [common/core/users/constraintchecker](https://github.com/webgme/webgme/blob/master/src/common/core/users/constraintchecker.js).
+
+The API for evaluating custom constraints (and also constraints imposed by the meta model) is available at (in requirejs sense) [common/core/users/constraintchecker](https://github.com/webgme/webgme/blob/master/src/common/core/users/constraintchecker.js).
 
