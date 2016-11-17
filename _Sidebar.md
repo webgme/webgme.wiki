@@ -18,6 +18,7 @@ Development
 Modeling
 - [Libraries](https://github.com/webgme/webgme/wiki/GME-Libraries)
 - [Mixins](https://github.com/webgme/webgme/wiki/GME-Mixins-(multiple-inheritance))
+- [Constraints](https://github.com/webgme/webgme/wiki/GME-Constraints)
 - [Documenting Models](https://github.com/webgme/webgme/wiki/Documenting-Models)
 
 Deployment
