@@ -22,8 +22,8 @@ client.js
 /**
  *
  * @param {string[]} nodePaths - Paths to nodes of which to check.
- * @param {boolean} includeChildren - If true will recursively check the children of the nodes to check.
- * @param {function(Error, Object)} callback - Resolves with result object if.
+ * @param {boolean} includeChildren - If true, will recursively check the children.
+ * @param {function(Error, Object)} callback - Resolves with a result object.
  */
  this.checkCustomConstraints = function (nodePaths, includeChildren, callback) { ... }
 ```
