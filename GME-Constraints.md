@@ -2,7 +2,7 @@ Metamodeling in itself can be seen as a way of imposing constraints on models. T
 
 ![Editing Custom Constraints](images/constraints01.PNG "Editing Custom Constraints")
 
-Custom constraints are not enforced by the UI and are only evaluated on demand. To evaluate constraints `config.core.enableCustomConstraints = true;` must be set to true in the [config](https://github.com/webgme/webgme/tree/master/config#core) on the server hosting the application. (Currently the constraints are evaluated on the server and for public applications enabling these imposes a major security risk.) Once enabled the toolbar item below should be visible in the UI.
+Custom constraints are not enforced by the UI and are only evaluated on demand. To evaluate constraints, `config.core.enableCustomConstraints = true;` must be set to true in the [config](https://github.com/webgme/webgme/tree/master/config) on the server hosting the application. (Currently the constraints are evaluated on the server and for public applications enabling these imposes a major security risk.) Once enabled the toolbar item below should be visible in the UI.
 
 ![Evaluating Custom Constraints](images/constraints02.PNG "Evaluating Custom Constraints")
 
