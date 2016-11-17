@@ -1,4 +1,6 @@
-Metamodeling in itself can be seen as a way of imposing constraints on models. The most obvious example is the cardinality constraint on a containment relation, which can be edited directly from the Meta Editor and is enforced by the UI. Many times there are constraints that cannot be expressed using the regular meta concepts. For example, ensuring that there are no white spaces in the `name`-attribute of a certain meta-type requires customization. One way to implement constraints like these are by using **custom constraints**. Custom constraints can be added from the Meta Editor as shown below, to access the model the [core](https://github.com/webgme/webgme/wiki/GME-Core-API) is provided together with the current node.
+Metamodeling in itself can be seen as a way of imposing constraints on models. The most obvious example is the cardinality constraint on a containment relation, which can be edited directly from the Meta Editor and is enforced by the UI. Many times there are constraints that cannot be expressed using the regular meta concepts. For example, ensuring that there are no white spaces in the `name`-attribute of a certain meta-type requires customization. One way to implement constraints like these are by using **custom constraints**.
+
+Custom constraints can be added from the Meta Editor as shown below, to access the model the [core](https://github.com/webgme/webgme/wiki/GME-Core-API) is provided together with the current node.
 
 ![Editing Custom Constraints](images/constraints01.PNG "Editing Custom Constraints")
 
