@@ -2,15 +2,14 @@ Webgme contains an optional middle-ware for handling of executor workers. This a
 
 Source code documentation for [Executor Client](https://editor.webgme.org/docs/source/ExecutorClient.html).
 
+## Scenario for using executor
 
-### Scenario for using executor
-
-#### Running task using plugin
+### Running a task using plugin
 Plugins can be configured to run on the server by first allowing server execution on the server from the [gme-config](https://github.com/webgme/webgme/tree/master/config#plugin). When a plugin is executed (in nodejs) process on the server it has full accesses to the [file-system](https://nodejs.org/api/fs.html) and can spawn [processes](https://nodejs.org/api/child_process.html) as it wishes. For smaller applications this is a feasible solution. However plugins running on the server are bound by the resources available on the server machine and the [configured bound of maximum workers](https://github.com/webgme/webgme/tree/master/config#server).
 
 An example of plugin generating some script or consumable resource and invokes a different application can be found at [here](https://github.com/webgme/xmi-tools/blob/master/src/plugins/PythonPlugin/PythonPlugin.js) (N.B. this particular example uses [child-process-promise](https://www.npmjs.com/package/child-process-promise module) which wraps the API functions from the standard [child_process module](https://nodejs.org/api/child_process.html) in promises.
 
-#### Scaling up the tasks
+### Scaling up the tasks
 When the resources on the server isn't enough the Executor framework can be used to attach workers from other machines. 
 
 1. Enable the executor framework on the server.
