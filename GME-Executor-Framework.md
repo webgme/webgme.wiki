@@ -7,9 +7,10 @@ You have a plugin that generates some configuration or executable code from mode
 
 ### Running a task using a plugin
 Plugins can be configured to run on the server by first allowing server execution on the server from the [gme-config](https://github.com/webgme/webgme/tree/master/config#plugin) and then restricting the particular plugin from running in side browser by setting `disableBrowserSideExecution` to true it its `metadata.json`. When a plugin is executed in a nodejs-process on the server it has full accesses to the [file-system](https://nodejs.org/api/fs.html) and can spawn [processes](https://nodejs.org/api/child_process.html) as it wishes.
-For smaller applications this is a feasible solution for the problem described. However plugins running on the server are bound by the resources available on the server machine and the [configured bound of maximum workers](https://github.com/webgme/webgme/tree/master/config#server).
 
 An example of plugin generating some script or consumable resource and invokes a different application can be found at [here](https://github.com/webgme/xmi-tools/blob/master/src/plugins/PythonPlugin/PythonPlugin.js) (N.B. this particular example uses [child-process-promise](https://www.npmjs.com/package/child-process-promise module) which wraps the API functions from the standard [child_process module](https://nodejs.org/api/child_process.html) in promises.
+
+For smaller applications this is a feasible solution for the problem described. However plugins running on the server are bound by the resources available on the server machine and the [configured bound of maximum workers](https://github.com/webgme/webgme/tree/master/config#server).
 
 ### Scaling up the tasks
 When the resources on the server isn't enough the Executor framework can be used to attach workers from other machines. 
