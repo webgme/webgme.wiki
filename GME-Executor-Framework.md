@@ -13,9 +13,9 @@ An example of plugin generating some script or consumable resource and invokes a
 For smaller applications this is a feasible solution for the problem described. However plugins running on the server are bound by the resources available on the server machine and the [configured bound of maximum workers](https://github.com/webgme/webgme/tree/master/config#server).
 
 ### Scaling up the tasks
-When the resources on the server isn't enough the Executor framework can be used to attach workers from other machines. 
+When the resources on the server aren't enough the Executor framework can be used to attach workers from other machines. 
 
-1. Enable the executor framework on the server.
+1. Enable the executor framework on the server from the [gme-config](https://github.com/webgme/webgme/tree/master/config#executor).
 2. Attaching a worker - inside `<webgme>/src/server/middleware/executor/worker/node_worker.js` run `node node_worker.js` after creating a `config.json` from `config_example.json`.
 3. Create a job from the plugin using the ExecutorClient. See example at [Executor Client](https://editor.webgme.org/docs/source/src_plugin_coreplugins_ExecutorPlugin_ExecutorPlugin.js.html).
 
