@@ -1,1 +1,22 @@
 # WebHooks
+The webgme server can be configured to send out events to external agents when changes to a project in the storage is made. These events are typically related to the evolution of the model, e.g. when a commit is made or a branch hash is updated, but also include other events such as when a branch or tag is created.
+
+Which and where to forward events are configured at a per project basis. To view/created/modify/delete web-hooks the [REST-API/projects](https://editor.webgme.org/developer/api#projects) provides the necessary routes. The parameters for registering a new web-hook may look like:
+```
+{
+  description: 'MyWebHook triggered on each commit.',
+  events: ['COMMIT'],
+  url: 'http://127.0.0.1:8080/MyWebHook'
+}
+```
+
+Note that the url only needs to be accessible from the webgme server (and is typically not a public address).
+
+
+
+
+### Events
+- `'COMMIT'`
+- `'BRANCH_HASH_UPDATED'`
+- `'TAG_CREATED'`
+- ...
