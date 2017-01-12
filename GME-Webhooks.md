@@ -15,7 +15,9 @@ Note that the url only needs to be accessible from the webgme server (and is typ
 
 
 ### Events
-- `'COMMIT'`
-- `'BRANCH_HASH_UPDATED'`
+- `'COMMIT'` - Triggered on every commit to a project (with or without a branch update).
+- `'BRANCH_HASH_UPDATED'` - The HEAD of a branch was updated (with or without a commit)
+- `'BRANCH_CREATED'`
+- `'BRANCH_DELETED'`
 - `'TAG_CREATED'`
-- ...
+- `'TAG_DELETED'`
