@@ -21,7 +21,7 @@ payload = {
   owner: 'guest',
   projectName: 'MyProject',
   hookId: 'MyWebHook',
-  data: <see event list below>
+  data: <see list of events below>
 };
 ```
 
