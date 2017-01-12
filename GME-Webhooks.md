@@ -33,7 +33,7 @@ Triggered on every commit to a project (with or without a branch update).
 
 ##### `'BRANCH_HASH_UPDATED'`
 The branch hash, i.e. the HEAD of a branch, was updated (with or without a commit)
-```
+```javascript
 {
   "projectId": "demo+Templates",
   "branchName": "master",
@@ -45,6 +45,7 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
 ```
 
 ##### `'BRANCH_CREATED'`
+```javascript
 {
   "projectId": "demo+Templates",
   "branchName": "b1",
@@ -53,8 +54,10 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "userId": "demo",
   "etype": "BRANCH_CREATED"
 }
+```
 
 ##### `'BRANCH_DELETED'`
+```javascript
 {
   "projectId": "demo+Templates",
   "branchName": "b1",
@@ -63,8 +66,10 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "userId": "demo",
   "etype": "BRANCH_DELETED"
 }
+```
 
 ##### `'TAG_CREATED'`
+```javascript
 {
   "projectId": "demo+Templates",
   "tagName": "tag",
@@ -72,11 +77,14 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "userId": "demo",
   "etype": "TAG_CREATED"
 }
+```
 
 ##### `'TAG_DELETED'`
+```javascript
 {
   "projectId": "demo+Templates",
   "tagName": "tag",
   "userId": "demo",
   "etype": "TAG_DELETED"
 }
+```
