@@ -30,6 +30,16 @@ payload = {
 ### Event list
 - `'COMMIT'` - Triggered on every commit to a project (with or without a branch update).
 - `'BRANCH_HASH_UPDATED'` - The HEAD of a branch was updated (with or without a commit)
+```
+{
+  "projectId": "demo+Templates",
+  "branchName": "master",
+  "newHash": "#8d7ef4b244a906e3af04a6bca7a8388cd006bae1",
+  "oldHash": "#909af9a4b16944ebd955d3e20f90ba01a0eb1c3c",
+  "userId": "demo",
+  "etype": "BRANCH_HASH_UPDATED"
+}
+```
 - `'BRANCH_CREATED'`
 - `'BRANCH_DELETED'`
 - `'TAG_CREATED'`
