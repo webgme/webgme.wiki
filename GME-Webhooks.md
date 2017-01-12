@@ -30,6 +30,13 @@ payload = {
 ### Event list
 ##### `'COMMIT'`
 Triggered on every commit to a project (with or without a branch update).
+```javascript
+{
+  "projectId": "demo+Templates",
+  "commitHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
+  "userId": "demo"
+}
+```
 
 ##### `'BRANCH_HASH_UPDATED'`
 The branch hash, i.e. the HEAD of a branch, was updated (with or without a commit)
