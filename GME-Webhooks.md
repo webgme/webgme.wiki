@@ -46,8 +46,7 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "branchName": "master",
   "newHash": "#8d7ef4b244a906e3af04a6bca7a8388cd006bae1",
   "oldHash": "#909af9a4b16944ebd955d3e20f90ba01a0eb1c3c",
-  "userId": "demo",
-  "etype": "BRANCH_HASH_UPDATED"
+  "userId": "demo"
 }
 ```
 
@@ -58,8 +57,7 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "branchName": "b1",
   "newHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
   "oldHash": "",
-  "userId": "demo",
-  "etype": "BRANCH_CREATED"
+  "userId": "demo"
 }
 ```
 
@@ -70,8 +68,7 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "branchName": "b1",
   "newHash": "",
   "oldHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
-  "userId": "demo",
-  "etype": "BRANCH_DELETED"
+  "userId": "demo"
 }
 ```
 
@@ -81,8 +78,7 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "projectId": "demo+Templates",
   "tagName": "tag",
   "commitHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
-  "userId": "demo",
-  "etype": "TAG_CREATED"
+  "userId": "demo"
 }
 ```
 
@@ -91,7 +87,6 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
 {
   "projectId": "demo+Templates",
   "tagName": "tag",
-  "userId": "demo",
-  "etype": "TAG_DELETED"
+  "userId": "demo"
 }
 ```
