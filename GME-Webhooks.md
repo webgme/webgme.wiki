@@ -11,10 +11,23 @@ Which and where to forward events are configured at a per project basis. To view
 
 Note that the url only needs to be accessible from the webgme server (and is typically not a public address).
 
+## Events and Payload
+When an event is dispatched from the storage all webhooks registered (and active) for the affected project gets a post request sent to them with the following payload:
+
+```javascript
+payload = {
+  event: 'COMMIT',
+  projectId: 'guest+MyProject',
+  owner: 'guest',
+  projectName: 'MyProject',
+  hookId: 'MyWebHook',
+  data: <see event list below>
+};
+```
 
 
 
-### Events
+### Event list
 - `'COMMIT'` - Triggered on every commit to a project (with or without a branch update).
 - `'BRANCH_HASH_UPDATED'` - The HEAD of a branch was updated (with or without a commit)
 - `'BRANCH_CREATED'`
