@@ -28,8 +28,11 @@ payload = {
 
 
 ### Event list
-- `'COMMIT'` - Triggered on every commit to a project (with or without a branch update).
-- `'BRANCH_HASH_UPDATED'` - The HEAD of a branch was updated (with or without a commit)
+##### `'COMMIT'`
+Triggered on every commit to a project (with or without a branch update).
+
+##### `'BRANCH_HASH_UPDATED'`
+The branch hash, i.e. the HEAD of a branch, was updated (with or without a commit)
 ```
 {
   "projectId": "demo+Templates",
@@ -40,7 +43,40 @@ payload = {
   "etype": "BRANCH_HASH_UPDATED"
 }
 ```
-- `'BRANCH_CREATED'`
-- `'BRANCH_DELETED'`
-- `'TAG_CREATED'`
-- `'TAG_DELETED'`
+
+##### `'BRANCH_CREATED'`
+{
+  "projectId": "demo+Templates",
+  "branchName": "b1",
+  "newHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
+  "oldHash": "",
+  "userId": "demo",
+  "etype": "BRANCH_CREATED"
+}
+
+##### `'BRANCH_DELETED'`
+{
+  "projectId": "demo+Templates",
+  "branchName": "b1",
+  "newHash": "",
+  "oldHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
+  "userId": "demo",
+  "etype": "BRANCH_DELETED"
+}
+
+##### `'TAG_CREATED'`
+{
+  "projectId": "demo+Templates",
+  "tagName": "tag",
+  "commitHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
+  "userId": "demo",
+  "etype": "TAG_CREATED"
+}
+
+##### `'TAG_DELETED'`
+{
+  "projectId": "demo+Templates",
+  "tagName": "tag",
+  "userId": "demo",
+  "etype": "TAG_DELETED"
+}
