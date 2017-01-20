@@ -24,6 +24,8 @@ var PORT = 9000,
 
 var app = new Express();
 
+app.use(bodyParser.json());
+
 app.post('/' + HOOK_ID, function (req, res) {
     var payload = req.body;
 
