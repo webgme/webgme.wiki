@@ -11,7 +11,7 @@ Which and where to forward events are configured at a per project basis. To view
 
 The parameter events either takes an array of the events that should be triggered (see list at bottom) or a string `'all'`  which will trigger all events.
 
-Note that the url only needs to be accessible from the webgme server (and is typically not a public address).\
+Note that the url only needs to be accessible from the webgme server (and is typically not a public address).
 
 ## Creating a basic webhook handler
 In nodejs using an express server.
