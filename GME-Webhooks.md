@@ -5,11 +5,40 @@ Which and where to forward events are configured at a per project basis. To view
 {
   description: 'MyWebHook triggered on each commit.',
   events: ['COMMIT'],
-  url: 'http://127.0.0.1:8080/MyWebHook'
+  url: 'http://127.0.0.1:9000/MyWebHook'
 }
 ```
 
-Note that the url only needs to be accessible from the webgme server (and is typically not a public address).
+Note that the url only needs to be accessible from the webgme server (and is typically not a public address).\
+
+## Creating a basic webhook handler
+In nodejs using an express server.
+
+```javascript
+var PORT = 9000,
+    HOOK_ID = 'MyWebHook',
+    Express = require('express'),
+    bodyParser = require('body-parser');
+
+var app = new Express();
+
+app.post('/' + HOOK_ID, function (req, res) {
+    var payload = req.body;
+
+    console.log('received payload', JSON.stringify(payload, null, 2));
+    res.sendStatus(200);
+});
+
+app.listen(PORT);
+
+console.log('Server listening at port', PORT);
+```
+
+Start your webgme server (make sure `config.webhooks.enable = true`) at say port 8888. To register a hook triggered on commits you can use the following curl command. 
+
+```
+curl -H 'Content-Type: application/json' -X PUT -d '{"description":"MyWebHook triggered on each commit.","events":["COMMIT"],"url":"http://127.0.0.1:9000/MyWebHook"}' http://127.0.0.1:888/api/projects/guest/TestProject/hooks/MyWebHook
+```
 
 ## Events and Payload
 When an event is dispatched from the storage all webhooks registered (and active) for the affected project gets a post request sent to them with the following payload:
