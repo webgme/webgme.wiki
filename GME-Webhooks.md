@@ -34,11 +34,13 @@ app.listen(PORT);
 console.log('Server listening at port', PORT);
 ```
 
-Start your webgme server (make sure `config.webhooks.enable = true`) at say port 8888. To register a hook triggered on commits you can use the following curl command. 
+Start your webgme server (make sure `config.webhooks.enable = true`) at say port 8888. To register a hook triggered on commits you can use the following curl command.
 
 ```
-curl -H 'Content-Type: application/json' -X PUT -d '{"description":"MyWebHook triggered on each commit.","events":["COMMIT"],"url":"http://127.0.0.1:9000/MyWebHook"}' http://127.0.0.1:888/api/projects/guest/TestProject/hooks/MyWebHook
+curl -H 'Content-Type: application/json' -X PUT -d '{"description":"MyWebHook triggered on each commit.","events":["COMMIT"],"url":"http://127.0.0.1:9000/MyWebHook"}' http://127.0.0.1:8888/api/projects/guest/MyProject/hooks/MyWebHook
 ```
+
+N.B. The project need to exist and if authentication is turned on you need to generate a token and add to the headers under `Bearer <token>`. An easy way to obtain a token is to login from a browser and go to `/api/user/token`.
 
 ## Events and Payload
 When an event is dispatched from the storage all webhooks registered (and active) for the affected project gets a post request sent to them with the following payload:
