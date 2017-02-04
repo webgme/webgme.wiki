@@ -14,6 +14,7 @@ Development
 - [Decorators](https://github.com/webgme/webgme/wiki/GME-Decorators)
 - [Visualizers](https://github.com/webgme/webgme/wiki/GME-Visualizers)
 - [Typescript](https://github.com/webgme/webgme/wiki/Typescript)
+- [Publish Extensions](https://github.com/webgme/webgme/wiki/Publish-Extensions)
 
 Modeling
 - [Libraries](https://github.com/webgme/webgme/wiki/GME-Libraries)
