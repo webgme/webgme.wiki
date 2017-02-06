@@ -2,7 +2,7 @@ Extension components generated with [webgme-cli](https://github.com/webgme/webgm
 
 Once a set of components or domain has matured, it is recommended (if it's public and meant to be shared) to publish the repository as a node-module on [npmjs.org](https://www.npmjs.com/). That way the module can be versioned using [semantic versioning](http://semver.org/) and become visible for other webgme users/developers.
 
-Follow the instruction below to make your repository visible at [webgme.org](https://webgme.org/?tab=extensions).
+Follow the instruction below to make your repository visible [here](https://webgme.org/?tab=extensions).
 
 ### Making a WebGME Module Visible to the Community
 Before publishing a repository the content of it should be categorized into to one of these types, 'webgme-domain' or `webgme-extension`. 
