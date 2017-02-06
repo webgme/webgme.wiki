@@ -6,14 +6,12 @@ Follow the instruction below to make your repository visible [here](https://webg
 
 ### Making a WebGME Module Visible to the Community
 Before publishing a repository the content of it should be categorized as a `webgme-domain` or `webgme-extension`.
-
+___
 ##### WebGME Domain
-___
 A domain is always defines a meta-model (distributed as a seed), and is typically associated with some domain specific visualization and/or interpretation via some plugin. A simple example of this is [webgme-finite-state-machine](https://www.npmjs.com/package/webgme-finite-state-machine), that contains a seed with the meta-model, a domain specific decorator for the diagram-designer and plugin that generates executable code.
-___
 
-##### WebGME Extension
 ___
+##### WebGME Extension
 An extension is more or less domain-independent. It could require that a certain attribute is defined meta-model, but does not enforce any domain specific semantics on the models. The extension could contain a single component, a range of independent components, e.g. [webgme-ui-components](https://github.com/webgme/ui-components), or a set of dependent component that together forms an entire feature, (e.g. [webgme-constraint-checker](https://github.com/webgme/constraint-checker).
 ___
 
