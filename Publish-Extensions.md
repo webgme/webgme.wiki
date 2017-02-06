@@ -26,7 +26,7 @@ A side-node... It may very well be that a repository that started out as a domai
 Before publishing the package, the `README` should clearly state how to bring the components together (typically the commands used from webgme-cli) and which configurations can or need to be set in order for the extension to work. It's also a good idea to state which external dependencies (beyond the ones needed for a webgme app in general) are needed, e.g. some analysis tool, some database etc.
 
 With a decent looking `README` and a decision of which category the repository belongs.
- 1. Add the keywords `webgme` and one of `webgme-domain`, `webgme-extension` (depending on the category) in your `package.json`.
+ 1. Add the [keywords](https://docs.npmjs.com/files/package.json#keywords) `webgme` and one of `webgme-domain` and `webgme-extension` (depending on the category) in your `package.json`.
  2. Make sure your `package.json` additionally contains the following fields: [name](https://docs.npmjs.com/files/package.json#name), [description](https://docs.npmjs.com/files/package.json#description), [version](https://docs.npmjs.com/files/package.json#version), [repository](https://docs.npmjs.com/files/package.json#repository)
 
 
