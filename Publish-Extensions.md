@@ -4,8 +4,8 @@ Once a set of components or domain has matured, it is recommended (if it's publi
 
 Follow the instruction below to make your repository visible [here](https://webgme.org/?tab=extensions).
 
-### Making a WebGME Module Visible to the Community
-#### Domain or Extension?
+## Making a WebGME Module Visible to the Community
+### Domain or Extension?
 Before publishing a repository the content of it should be categorized as a `webgme-domain` or `webgme-extension`.
 ___
 ##### WebGME Domain
@@ -22,7 +22,7 @@ ___
 
 A side-node... It may very well be that a repository that started out as a domain ended up containing components that are more or less domain independent. In that case it might be worth migrating those pieces over to a separate repository and include them from the main repository. That way those components can be maintain independently and reused outside of the initial domain.
 
-#### Conventions before Publishing
+### Conventions before Publishing
 Before publishing the package, the `README` should clearly state how to bring the components together (typically the commands used from webgme-cli) and which configurations can or need to be set in order for the extension to work. It's also a good idea to state which external dependencies (beyond the ones needed for a webgme app in general) are needed, e.g. some analysis tool, some database etc.
 
 With a decent looking `README` and a decision of which category the repository belongs.
