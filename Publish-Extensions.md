@@ -20,7 +20,7 @@ An extension is more or less domain-independent. It could require that a certain
 The extension could contain a single component, a range of independent components, e.g. [webgme-ui-components](https://github.com/webgme/ui-components), or a set of dependent component that together forms an entire feature, (e.g. [webgme-constraint-checker](https://github.com/webgme/constraint-checker).
 ___
 
-A side-note... It may very well be that a repository that started out as a domain ended up containing components that are more or less domain independent. In that case it might be worth migrating those pieces over to a separate repository and include them from the main repository. That way those components can be maintain independently and reused outside of the initial domain.
+*Note*: It may very well be that a repository that started out as a domain ended up containing components that are more or less domain independent. In that case it might be worth migrating those pieces over to a separate repository and include them from the main repository. That way those components can be maintain independently and reused outside of the initial domain.
 
 ### Conventions before Publishing
 Before publishing the package, the `README` should clearly state how to bring the components together (typically the commands used from webgme-cli) and which configurations can or need to be set in order for the extension to work. It's also a good idea to state which external dependencies (beyond the ones needed for a webgme app in general) are needed, e.g. some analysis tool, some database etc.
