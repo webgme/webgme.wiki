@@ -34,7 +34,7 @@ Before publishing a package, the `README` should clearly state how to bring the 
 *If it's a `webgme-domain` or `webgme-component`
 
 With a decent looking `README` and a decision of which category the repository belongs.
- 1. Add the [keywords](https://docs.npmjs.com/files/package.json#keywords) `webgme` and one of `webgme-domain` and `webgme-extension` (depending on the category) in your `package.json`.
+ 1. Add the [keywords](https://docs.npmjs.com/files/package.json#keywords) `webgme` and one of `webgme-app`, `webgme-domain` and `webgme-component` (depending on the category) in your `package.json`.
  2. Make sure your `package.json` additionally contains the following fields: [name](https://docs.npmjs.com/files/package.json#name), [description](https://docs.npmjs.com/files/package.json#description), [version](https://docs.npmjs.com/files/package.json#version), [repository](https://docs.npmjs.com/files/package.json#repository)
 
 ### How to Publish
