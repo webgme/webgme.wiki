@@ -23,7 +23,7 @@ ___
 ##### WebGME Component
 A component is more or less domain-independent. It could require that a certain attribute is defined meta-model, but does not enforce any domain specific semantics on the models. 
 
-The `webgme-component` could contain a single component, a range of independent components, e.g. [webgme-ui-components](https://github.com/webgme/ui-components), or a set of dependent component that together forms an entire feature, (e.g. [webgme-constraint-checker](https://github.com/webgme/constraint-checker).
+The `webgme-component` could contain a single component, a range of independent components, e.g. [webgme-ui-components](https://github.com/webgme/ui-components), or a set of dependent component that together forms an entire feature, e.g. [webgme-constraint-checker](https://github.com/webgme/constraint-checker).
 ___
 
 **Note**: It may very well be that a repository that started out as a domain or app that ended up containing components that are more or less domain independent. In that case it might be worth migrating those pieces over to a separate repository and include them from the main repository. That way those components can be maintain independently and reused outside of the initial domain.
