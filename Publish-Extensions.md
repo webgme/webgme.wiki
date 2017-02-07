@@ -5,11 +5,17 @@ Once a set of components or domain has matured, it is recommended (if it's publi
 Follow the instruction below to make your repository visible [here](https://webgme.org/?tab=extensions).
 
 ## Making a WebGME Module Visible to the Community
-### Domain or Extension?
-Before publishing a repository the content of it should be categorized as a `webgme-domain` or `webgme-extension`.
+### Component, Domain or App?
+Before publishing a repository the content of it should be categorized as a `webgme-component`, `webgme-domain` or `webgme-app`.
+___
+##### WebGME App
+A webgme app typically defines a meta-model (distributed as a seed) and is associated with a range of custom visualization and/or plugins. A `webgme-app` does not have to guarantee re-usability of components and can have a complex range of dependencies. A `webgme-app` can be seen as a complete "end-product" where if someone would like to use it - they would typically clone the repository.
+
+An example of an app is [DeepForge](https://github.com/deepforge-dev/deepforge). It pulls in components for other repositories, has a range of dependencies on the back-end and defines lots of custom domain-specific visualization components.
+
 ___
 ##### WebGME Domain
-A domain is always defines a meta-model (distributed as a seed), and is typically associated with some domain specific visualization and/or interpretation via some plugin.
+A domain is always defines a meta-model (distributed as a seed), and is typically associated with some domain specific visualization and/or interpretation via some plugin(s). To be classified as a `webgme-domain`, it should be possible for others to import (at least a subset of) components and be able to use it with minor (documented) configuration settings. This is where a `webgme-domain` differs from a `webgme-app`.
 
 A simple example of this is [webgme-finite-state-machine](https://www.npmjs.com/package/webgme-finite-state-machine), that contains a seed with the meta-model, a domain specific decorator for the diagram-designer and plugin that generates executable code.
 
