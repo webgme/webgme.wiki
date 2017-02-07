@@ -6,7 +6,7 @@ Follow the instruction below to make your repository visible [here](https://webg
 
 ## Making a WebGME Module Visible to the Community
 ### Component, Domain or App?
-Before publishing a repository the content of it should be categorized as a `webgme-component`, `webgme-domain` or `webgme-app`.
+Before publishing a repository the content of it should be categorized as a `webgme-app`, `webgme-domain` or `webgme-component`.
 ___
 ##### WebGME App
 A webgme app typically defines a meta-model (distributed as a seed) and is associated with a range of custom visualization and/or plugins. A `webgme-app` does not have to guarantee re-usability of components and can have a complex range of dependencies. A `webgme-app` can be seen as a complete "end-product" where if someone would like to use it - they would typically clone the repository.
