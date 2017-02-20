@@ -1,0 +1,18 @@
+Since v2.11.0 webgme supports grouping of projects by the field `kind` under `projectData.info.kind`. The intended use of kind is to enable grouping of projects based on the domain. The generic UI supports binding a kind of projects to a specific layout and some ui-components offers configurations based on kind too, search for 'byProjectKind' in [DefaultComponentSettings.json](https://github.com/webgme/webgme/blob/master/config/componentsGenericUIDefaults.json) for details.
+
+The project kind enables multiple domains with specific ui settings to live on the same deployment.
+
+### Developers
+#### Getting the project kind
+- From a project - [`getProjectInfo`](https://editor.webgme.org/docs/source/Project.html#getProjectInfo__anchor) contains the kind under `result.info.kind`.
+- From REST API - [`api\projects(\:ownerId\:projectName`)](https://editor.webgme.org/developer/api) contains the kind under `result.info.kind` 
+- From the client API clientAPI - use `client.getProjectInfo()` for same result as above or `client.getProjectKind()`.
+
+#### Setting the project kind
+- From REST API - [patch(`api\projects\:ownerId\:projectName`)](https://editor.webgme.org/developer/api)
+- At project seeding/import - It will be resolved in the following order based on kind
+ - DB-seed (from existing project) - `parameters.kind`, the one defined for the project.
+ - File-seed - `parameters.kind`, the one defined in the webgmex-file, the name of the seed (e.g. `'EmptyProject'`).
+ - Import - `parameters.kind`, the one defined in the webgmex-file.
+
+Note that when a project is exported - the one defined in the project will stick to the webgmex-file (unless `parameters.kind` is explicitly passed).
