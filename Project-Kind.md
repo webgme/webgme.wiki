@@ -6,7 +6,7 @@ The project kind enables multiple domains with specific ui settings to live on t
 #### Getting the project kind
 - From a project - [`getProjectInfo`](https://editor.webgme.org/docs/source/Project.html#getProjectInfo__anchor) contains the kind under `result.info.kind`.
 - From REST API - [`api\projects(\:ownerId\:projectName`)](https://editor.webgme.org/developer/api) contains the kind under `result.info.kind` 
-- From the client API clientAPI - use `client.getProjectInfo()` for same result as above or `client.getProjectKind()`.
+- From the client API clientAPI - use `client.getProjectInfo()` for same result as above or `client.getActiveProjectKind()`.
 
 #### Setting the project kind
 - From REST API - [patch(`api\projects\:ownerId\:projectName`)](https://editor.webgme.org/developer/api)
