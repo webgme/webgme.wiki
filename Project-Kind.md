@@ -1,4 +1,4 @@
-Since v2.11.0 webgme supports grouping of projects by the field `kind` under `projectData.info.kind`. The intended use of kind is to enable grouping of projects based on the domain. The generic UI supports binding a kind of projects to a specific layout and some ui-components offers configurations based on kind too, search for 'byProjectKind' in [DefaultComponentSettings.json](https://github.com/webgme/webgme/blob/master/config/componentsGenericUIDefaults.json) for details.
+Since v2.11.0 webgme supports grouping of projects by the field `kind` under `projectData.info.kind`. The intended use of kind is to enable grouping of projects based on the domain. The generic UI supports binding a kind of projects to a specific layout and some ui-components offers configurations based on kind too, search for "byProjectKind" in [DefaultComponentSettings.json](https://github.com/webgme/webgme/blob/master/config/componentsGenericUIDefaults.json) for details.
 
 The project kind enables multiple domains with specific ui settings to live on the same deployment.
 
