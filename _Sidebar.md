@@ -29,6 +29,7 @@ Deployment
 - [Component Settings](https://github.com/webgme/webgme/wiki/Component-Settings)
 - [Users and Authentication](https://github.com/webgme/webgme/wiki/Users-and-Authentication)
 - [Webhooks](https://github.com/webgme/webgme/wiki/GME-WebHooks)
+- [Project Kind](https://github.com/webgme/webgme/wiki/Project-Kind)
 
 Misc.
 - [SVG Icons](https://github.com/webgme/webgme/wiki/SVG-Icons)
