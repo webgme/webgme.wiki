@@ -15,7 +15,7 @@ An example of an app is [DeepForge](https://github.com/deepforge-dev/deepforge).
 
 ___
 ##### WebGME Domain
-A domain always defines a meta-model (distributed as a seed), and is typically associated with some domain specific visualization and/or interpretation via some plugin(s). To be classified as a `webgme-domain`, it should be possible for others to import (at least a subset of) components and be able to use it with minor (documented) configuration settings. This is where a `webgme-domain` differs from a `webgme-app`.
+A domain always defines (or is associated with) a meta-model (distributed as a seed), and is typically associated with some domain specific visualization and/or interpretation via some plugin(s). To be classified as a `webgme-domain`, it should be possible for others to import (at least a subset of) components and be able to use it with minor (documented) configuration settings. This is where a `webgme-domain` differs from a `webgme-app`.
 
 A simple example of this is [webgme-finite-state-machine](https://www.npmjs.com/package/webgme-finite-state-machine), that contains a seed with the meta-model, a domain specific decorator for the diagram-designer and plugin that generates executable code.
 
