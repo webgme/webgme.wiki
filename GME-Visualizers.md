@@ -48,7 +48,7 @@ The type of events that can be listened to are defined in ['js/Constants'](https
 
 `WebGMEGlobal.State.on('change:' + CONSTANTS.STATE_ACTIVE_OBJECT, <function>);`
 
-An example of a function:
+The signature of the event handler.
 ```javascript
 /**
  * To have the "this" reference for the function invocation pointing to e.g. your controller instance
@@ -62,7 +62,9 @@ function onActiveObjectChanged(_model, activeObjectId, opts) {
 }
 ```
 
-`WebGMEGlobal.State.off('change:' + CONSTANTS.STATE_ACTIVE_OBJECT, <reference to registered function>);`
+To unregister for state changes make sure to pass in a reference to the same function that was registered. When a visualizer is deactivated (or destroyed) it should stop listening to events.
+
+`WebGMEGlobal.State.off('change:' + CONSTANTS.STATE_ACTIVE_OBJECT, <function>);`
 
 ### State-object example
 ```javascript
