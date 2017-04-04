@@ -15,6 +15,30 @@ To access the current state use `WebGMEGlobal.State.get<Type>` some examples:
  - `WebGMEGlobal.State.getActiveObject()` returns e.g. `'/w'`
  - `WebGMEGlobal.State.getActiveSelection()` returns e.g. `['/w/1', '/w/f']`
  - `WebGMEGlobal.State.getActiveBranch()` returns e.g. `'master'`
+ - For a full list see the source of [StateManager](https://github.com/webgme/webgme/blob/master/src/client/js/Utils/StateManager.js)
+
+To register a new value for the state use `WebGMEGlobal.State.register<Type>` some examples:
+ - `WebGMEGlobal.State.registerActiveObject('/w/1')`
+ - `WebGMEGlobal.State.registerActiveSelection(['/w/1', '/w/f'])`
+
+As described in the [StateManager](https://github.com/webgme/webgme/blob/master/src/client/js/Utils/StateManager.js) you can pass an optional option object as the second argument.
+
+```javascript
+ * @param {object} [opts] - Optional options when setting the state.
+ * @param {object} [opts.invoker] - Optional reference to the instance that set the state.
+ * @param {object} [opts.suppressHistoryUpdate=false] - If true, state update will not be added to history.
+```
+
+`SuppressHistoryUpdate` should typically not be used and is only used when page is being bootstrapped. The `invoker` can (and typically is) used by primary visualizers to check if an incoming state update was triggered by the visualizer itself.
+
+
+`WebGMEGlobal.State.registerActiveObject` has a special option - which is important! 
+```javascript
+ * @param {boolean} [opts.suppressVisualizerFromNode=false] - If true, stops the visualizer panel from 
+ * automatically setting the visualizer based on the order of the registered 'validVisualizers'.
+``` 
+
+By default whenever a new activeObject is set the webgme UI, specifically the [VisualizerPanel](https://github.com/webgme/webgme/blob/master/src/client/js/Panels/Visualizer/VisualizerPanel.js), looks for the first registered visualizer and automatically switches to it. Passing this extra flag disables that behavior. This is important when a (primary) visualizer becomes active. If the users is viewing multiple visualizers in split mode, the activated visualizer should register its active-object at activation. At this point the [VisualizerPanel](https://github.com/webgme/webgme/blob/master/src/client/js/Panels/Visualizer/VisualizerPanel.js) should not switch visualizer and the option needs to be suppressed. This option can also be used if navigating from within a visualizer should keep the visualizer open.
 
 An example of the serialized state-object is shown below.
 ```javascript
