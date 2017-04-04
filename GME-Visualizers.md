@@ -52,7 +52,8 @@ The type of events that can be listened to are defined in ['js/Constants'](https
 An example of a function:
 ```javascript
 /**
- * 
+ * To have the "this" reference for the function invocation pointing to e.g. your controller instance
+ * pass a reference to it as the third argument to "WebGMEGlobal.State.on".
  * @param {object} _model - The `WebGMEGlobal.State` reference.
  * @param {string|string[]|number|null} state - The state value of the state type listened to.
  * @param {object} opts - The options passed by invoker.
