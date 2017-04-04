@@ -6,7 +6,6 @@ A primary visualizer is typically controlled using the Visualizer Panel in the t
 Secondary visualizers are UI pieces that needs to be controlled by some other panel. An example of this is an extra button in the footer.
 
 ## The State Object
-For primary visualizers some best practices are described here.
 
 ```javascript
 {
