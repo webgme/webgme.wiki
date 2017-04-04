@@ -9,8 +9,17 @@ Secondary visualizers are UI pieces that needs to be controlled by some other pa
 For primary visualizers some best practices are described here.
 
 ```javascript
-WebGMEGlobal.State.getActiveObject()
-WebGMEGlobal.State.getActiveSelection()
+{
+  "activeAspect": "All",
+  "layout": "DefaultLayout",
+  "activeVisualizer": "ModelEditor",
+  "activeProjectName": "guest+altert",
+  "activeBranchName": "master",
+  "activeCommit": null,
+  "activeObject": "/W",
+  "activeTab": 0,
+  "activeSelection": []
+}
 ```
 
 
