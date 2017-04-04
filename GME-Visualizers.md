@@ -1,6 +1,5 @@
-Use the plugin VisualizerGenerator or cli-tool `webgme new viz`.
+Use the plugin VisualizerGenerator or cli-tool `webgme new viz`. For options do `webgme new viz --help`.
 
-## Primary vs Secondary
 A primary visualizer is typically controlled using the Visualizer Panel in the top left corner and is displayed in the center window. Such visualizer typically controls parts of the state described below. 
 
 Secondary visualizers are UI pieces that needs to be controlled by some other panel. An example of this is an extra button in the footer.
