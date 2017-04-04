@@ -8,15 +8,17 @@ Secondary visualizers are UI pieces that needs to be controlled by some other pa
 ## The State Object
 The webgme UI maintains a state regarding the current context that is being visualized. Different controllers register and listen to events of this state (where the underlying implementation is [backbone](http://backbonejs.org/)). At each state-update the url query is updated which allows users to easily share contexts between one another.
 
-### How to access it
+### How to use the State Object
 An single instance of the [StateManager](https://github.com/webgme/webgme/blob/master/src/client/js/Utils/StateManager.js) is available under `WebGMEGlobal.State`.
 
+#### Accessing states
 To access the current state use `WebGMEGlobal.State.get<Type>` some examples:
  - `WebGMEGlobal.State.getActiveObject()` returns e.g. `'/w'`
  - `WebGMEGlobal.State.getActiveSelection()` returns e.g. `['/w/1', '/w/f']`
  - `WebGMEGlobal.State.getActiveBranch()` returns e.g. `'master'`
  - For a full list see the source of [StateManager](https://github.com/webgme/webgme/blob/master/src/client/js/Utils/StateManager.js)
 
+#### Register new states
 To register a new value for the state use `WebGMEGlobal.State.register<Type>` some examples:
  - `WebGMEGlobal.State.registerActiveObject('/w/1')`
  - `WebGMEGlobal.State.registerActiveSelection(['/w/1', '/w/f'])`
@@ -41,6 +43,26 @@ As described in the [StateManager](https://github.com/webgme/webgme/blob/master/
 ``` 
 
 By default whenever a new activeObject is set the webgme UI, specifically the [VisualizerPanel](https://github.com/webgme/webgme/blob/master/src/client/js/Panels/Visualizer/VisualizerPanel.js), looks for the first registered visualizer and automatically switches to it. Passing this extra flag disables that behavior. This is important when a (primary) visualizer becomes active. If the users is viewing multiple visualizers in split mode, the activated visualizer should register its active-object at activation. At this point the [VisualizerPanel](https://github.com/webgme/webgme/blob/master/src/client/js/Panels/Visualizer/VisualizerPanel.js) should not switch visualizer and the option needs to be suppressed. This option can also be used if navigating from within a visualizer should keep the visualizer open.
+
+#### Listen to state changes
+The type of events that can be listened to are defined in ['js/Constants'](https://github.com/webgme/webgme/blob/master/src/client/js/Constants.js#L84-L95).
+
+`WebGMEGlobal.State.on('change:' + CONSTANTS.STATE_ACTIVE_OBJECT, <function>);`
+
+An example of a function:
+```javascript
+/**
+ * 
+ * @param {object} _model - The `WebGMEGlobal.State` reference.
+ * @param {string|string[]|number|null} state - The state value of the state type listened to.
+ * @param {object} opts - The options passed by invoker.
+ */
+function onActiveObjectChanged(_model, activeObjectId, opts) {
+
+}
+```
+
+`WebGMEGlobal.State.off('change:' + CONSTANTS.STATE_ACTIVE_OBJECT, <reference to registered function>);`
 
 An example of the serialized state-object is shown below.
 ```javascript
