@@ -64,7 +64,7 @@ function onActiveObjectChanged(_model, activeObjectId, opts) {
 
 `WebGMEGlobal.State.off('change:' + CONSTANTS.STATE_ACTIVE_OBJECT, <reference to registered function>);`
 
-An example of the serialized state-object is shown below.
+### State-object example
 ```javascript
 {
   // These are set by the client and should not be updated by anyone else. You can still listen to changes..
