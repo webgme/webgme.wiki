@@ -23,17 +23,20 @@ To register a new value for the state use `WebGMEGlobal.State.register<Type>` so
 
 As described in the [StateManager](https://github.com/webgme/webgme/blob/master/src/client/js/Utils/StateManager.js) you can pass an optional option object as the second argument.
 
-```javascript
+```
  * @param {object} [opts] - Optional options when setting the state.
- * @param {object} [opts.invoker] - Optional reference to the instance that set the state.
- * @param {object} [opts.suppressHistoryUpdate=false] - If true, state update will not be added to history.
+ * @param {object} [opts.invoker] - Optional reference to the instance
+ * that set the state.
+ * @param {object} [opts.suppressHistoryUpdate=false] - If true, state 
+ * update will not be added to history.
 ```
 
 `SuppressHistoryUpdate` should typically not be used and is only used when page is being bootstrapped. The `invoker` can (and typically is) used by primary visualizers to check if an incoming state update was triggered by the visualizer itself.
 
 
 `WebGMEGlobal.State.registerActiveObject` has a special option - which is important! 
-```javascript
+
+```
  * @param {boolean} [opts.suppressVisualizerFromNode=false] - If true, stops the visualizer panel from 
  * automatically setting the visualizer based on the order of the registered 'validVisualizers'.
 ``` 
