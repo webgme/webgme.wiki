@@ -2,7 +2,7 @@ Use the plugin VisualizerGenerator or cli-tool `webgme new viz`. For options do 
 
 A primary visualizer is typically controlled using the Visualizer Panel in the top left corner and is displayed in the center window. Such visualizer typically controls parts of the state described below. 
 
-Secondary visualizers are UI pieces that needs to be controlled by some other panel. An example of this is an extra button in the footer.
+Secondary visualizers are UI pieces that needs to be controlled by some other panel. An example of this could be an extra button in the footer.
 
 ## The State Object
 The webgme UI maintains a state regarding the current context that is being visualized. Different controllers register and listen to events of this state (where the underlying implementation is [backbone](http://backbonejs.org/)). At each state-update the url query is updated which allows users to easily share contexts between one another.
