@@ -30,7 +30,7 @@ As described in the [StateManager](https://github.com/webgme/webgme/blob/master/
  * @param {object} [opts.suppressHistoryUpdate=false] - If true, state update will not be added to history.
 ```
 
-`SuppressHistoryUpdate` should typically not be used and is only used when page is being bootstrapped. The `invoker` can (and typically is) used by primary visualizers to check if an incoming state update was triggered by the visualizer itself.
+`SuppressHistoryUpdate` should typically not be used and is only used when the page is being bootstrapped. The `invoker` can (and typically is) used by primary visualizers to check if an incoming state update was triggered by the visualizer itself.
 
 
 `WebGMEGlobal.State.registerActiveObject` has a special option - which is important! 
