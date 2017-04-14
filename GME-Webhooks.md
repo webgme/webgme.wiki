@@ -18,7 +18,6 @@ In nodejs using an express server.
 
 ```javascript
 var PORT = 9000,
-    HOOK_ID = 'MyWebHook',
     Express = require('express'),
     bodyParser = require('body-parser');
 
@@ -26,7 +25,7 @@ var app = new Express();
 
 app.use(bodyParser.json());
 
-app.post('/' + HOOK_ID, function (req, res) {
+app.post('', function (req, res) {
     var payload = req.body;
 
     console.log('received payload', JSON.stringify(payload, null, 2));
@@ -41,7 +40,7 @@ console.log('Server listening at port', PORT);
 Start your webgme server at say port 8888 - make sure `config.webhooks.enable = true`! To register a hook to the project `guest+MyProject` that will forward all events to the handler you can use the following curl command.
 
 ```
-curl -H 'Content-Type: application/json' -X PUT -d '{"description":"MyWebHook triggered on each commit.","events":"all","url":"http://127.0.0.1:9000/MyWebHook"}' http://127.0.0.1:8888/api/projects/guest/MyProject/hooks/MyWebHook
+curl -H 'Content-Type: application/json' -X PUT -d '{"description":"MyWebHook triggered on each commit.","events":"all","url":"http://127.0.0.1:9000"}' http://127.0.0.1:8888/api/projects/guest/MyProject/hooks/MyWebHook
 ```
 
 N.B. If authentication is turned on you need to generate a token and add to the headers under `Bearer <token>`. An easy way to obtain a token is to login from a browser and go to `/api/user/token`.
