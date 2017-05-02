@@ -62,6 +62,11 @@ payload = {
 
 
 ### Event list
+An object with all webhook events are available in the common constants (since `v2.13.0`).
+```javascript
+var WEBHOOKS = requirejs('common/Constants').WEBHOOK_EVENTS;
+```
+
 ##### `'COMMIT'`
 Triggered on every commit to a project (with or without a branch update).
 ```javascript
@@ -102,6 +107,26 @@ The branch hash, i.e. the HEAD of a branch, was updated (with or without a commi
   "branchName": "b1",
   "newHash": "",
   "oldHash": "#d8de3bdd38be13c43ea182058d397e9e28d4b4ef",
+  "userId": "demo"
+}
+```
+
+##### `'BRANCH_JOINED'`
+Triggered when a client connects to a branch.
+```javascript
+{
+  "projectId": "demo+Templates",
+  "branchName": "b1",
+  "userId": "demo"
+}
+```
+
+##### `'BRANCH_LEFT'`
+Triggered when a client disconnects from, or leaves, a branch.
+```javascript
+{
+  "projectId": "demo+Templates",
+  "branchName": "b1",
   "userId": "demo"
 }
 ```
