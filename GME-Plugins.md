@@ -33,6 +33,3 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
 ## Source-code Documentation
 - Methods and properties of the [Plugin Base Class](https://editor.webgme.org/docs/source/PluginBase.html).
 - Listing of [core plugins](https://editor.webgme.org/docs/source/CorePlugins_ConfigurationArtifact.html) with link to source code.
-
-## Writing plugins in other languages than JavaScript
-TODO: When possible ..
