@@ -25,5 +25,27 @@ If add-ons are enabled (by default they are not) you need to launch a shared [`a
 gmeConfig.addOn.workerUrl = 'http://127.0.0.1:9000';
 ```
 
-### Reverse-proxy Examples
+### Reverse-proxy example
+Below is a [haproxy.config](http://www.haproxy.org/) example where the front-end listens to `8888` and two webgme servers are listening on `8001` and `8002` respectively.
 
+```
+frontend loadbalancer
+  bind 0.0.0.0:8888
+  default_backend webgme  
+
+  mode http
+  
+  
+  stats enable
+  stats refresh 1s
+  stats show-node
+  stats auth admin:admin
+  stats uri /haproxy?stats
+
+backend webgme
+  mode http
+  balance source
+  cookie server-id insert
+  server webgme1 127.0.0.1:8000 check cookie webgme1
+  server webgme2 127.0.0.1:8001 check cookie webgme2
+```
