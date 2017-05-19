@@ -1,6 +1,6 @@
 To scale up a deployment and/or to increase robustness by removing the single point of failure (the webgme server), multiple webgme server nodes can run behind a reverse proxy.
 
-In order to correctly propagate websocket events between to clients connected to a different webgme nodes, the adapter for socket.io must be set to redis (and a [redis store](https://redis.io/) must be accessible from all webgme nodes).
+In order to correctly propagate websocket events between clients connected to different webgme nodes, the adapter for socket.io must be set to redis (and a [redis store](https://redis.io/) must be accessible from all webgme nodes).
 
 ```javscript
 gmeConfig.socketIO.adapter.type = 'redis'; // default is 'memory'
