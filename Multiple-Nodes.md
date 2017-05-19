@@ -9,6 +9,8 @@ gmeConfig.socketIO.adapter.options = {
 };
 ```
 
+![some](images/multiple_nodes.png "Overview of multiple webgme servers") 
+
 ### Considerations
 
 #### Blob storage
