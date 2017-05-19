@@ -9,7 +9,7 @@ gmeConfig.socketIO.adapter.options = {
 };
 ```
 
-![some](images/multiple_nodes.png "Overview of multiple webgme servers") 
+![some](images/multilpe_nodes.png "Overview of multiple webgme servers") 
 
 ### Considerations
 
