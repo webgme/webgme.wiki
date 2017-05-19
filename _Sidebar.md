@@ -25,6 +25,7 @@ Modeling
 Deployment
 - [Deployment](https://github.com/webgme/webgme/wiki/Deployment)
 - [Deployment under systemd](https://github.com/webgme/webgme/wiki/Systemd)
+- [Multiple Nodes](https://github.com/webgme/webgme/wiki/Multiple-Nodes)
 - [GmeConfig](https://github.com/webgme/webgme/blob/master/config/README.md)
 - [Component Settings](https://github.com/webgme/webgme/wiki/Component-Settings)
 - [Users and Authentication](https://github.com/webgme/webgme/wiki/Users-and-Authentication)
