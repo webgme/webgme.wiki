@@ -4,6 +4,15 @@ Customizing individual components differs from the regular WebGME settings in tw
 - Different users on the same deployment can have different settings.
 - Needs to be more flexible since a deployment can bring in components from different sources.
 
+The deployment defaults for component settings used to be a json file under `./config`, now the route that returns the settings looks for the settings in the following order:
+```
+ * 1) ./config/components.<env>.js
+ * 2) ./config/components.json
+ * 3) {}
+```
+
+where `env` is the same environment variable (NODE_ENV) used when loading the gmeConfig. (Just like in the case of config it defaults to `'default'` if not set. Below `./config/components.json` is used to interchangeably for `./config/components.<env>.js`.
+
 To fit this model each configurable component is associated with a unique ID - `componentId`.
 - To configure the default behavior of component within a deployment, add its `componentId` to `./config/components.json` , and specify the settings that should be overwritten.
 - Whether or not the component supports setting user specific settings or not, is up to the component. If it does it can either automatically, or through e.g. a configuration dialog, update the `userData.settings` at the `componentId` of the user.
