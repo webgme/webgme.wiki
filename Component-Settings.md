@@ -11,7 +11,7 @@ The deployment defaults for component settings used to be a json file under `./c
  * 3) {}
 ```
 
-where `env` is the same environment variable (NODE_ENV) used when loading the gmeConfig. (Just like in the case of config it defaults to `'default'` if not set. Below `./config/components.json` is used to interchangeably for `./config/components.<env>.js`.
+where `env` is the same environment variable (NODE_ENV) used when loading the gmeConfig. (Just like in the case of config it defaults to `'default'` if not set. Below `./config/components.json` is used interchangeably for `./config/components.<env>.js`.
 
 To fit this model each configurable component is associated with a unique ID - `componentId`.
 - To configure the default behavior of component within a deployment, add its `componentId` to `./config/components.json` , and specify the settings that should be overwritten.
