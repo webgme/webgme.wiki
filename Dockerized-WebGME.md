@@ -11,7 +11,7 @@ For simplicity, through out this setup it is assumed that the following director
    /keys (only needed if authentication is enabled - these key names are just exmaples)
      EXAMPLE_PRIVATE_KEY
      EXAMPLE_PUBLIC_KEY
-   /logs (in this case the webgme log files are persisted outside)
+   /logs (in this case the webgme log files are persisted outside the container)
      ...  
 ```
 
