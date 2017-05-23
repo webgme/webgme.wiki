@@ -18,8 +18,51 @@ For simplicity, through out this setup it is assumed that the following director
 The webgme image will be bundled with nodejs, git, the webgme-app repository with all the node-modules installed (including webgme). Note that is your webgme app have more dependencies on the host sytem - the installation step for these need to be added to the Dockerfile (alternatively run as separate containers exposing a port accessible from the webgme server (similar to how mongo is linked below)).
 
 ### WebGME config
-Before building the image you need to 
-Preparing a webgme configuration for the dockerized version
+Before building the image you need to prepare a [webgme configuration](https://github.com/webgme/webgme/tree/master/config#which-configuration-file-is-being-used) for the dockerized version.
+
+Below is an example configuration located at (`./config/config.docker.js`).
+
+```javascript
+var config = require('./config.default'), // We will only augment the default config.
+    validateConfig = require('webgme/config/validator');
+
+// 1. The token keys live outside of the container. (Only needed if authentication is turned on.)
+config.authentication.jwt.privateKey = '/dockershare/keys/EXAMPLE_PRIVATE_KEY';
+config.authentication.jwt.publicKey = '/dockershare/keys/EXAMPLE_PUBLIC_KEY';
+
+// 2. Set logs to be written outside.
+config.server.log = {
+                transports: [{
+                    transportType: 'File',
+                    options: {
+                        name: 'info-file',
+                        filename: '/dockershare/logs/server.log',
+                        level: 'info', // This can be set to debug too.
+                        json: false
+                    }
+                }, {
+                    transportType: 'File',
+                    options: {
+                        name: 'error-file',
+                        filename: '/dockershare/logs/server-error.log',
+                        level: 'error',
+                        handleExceptions: true,
+                        json: false
+                    }
+                }]
+            };
+// 3. Blob files should be put outside..
+config.blob.fsDir = '/dockershare/blob-local-storage';
+
+// This is the exposed port from the docker container.
+config.server.port = 8888;
+
+// Connect to the linked mongo container N.B. container must be named mongo
+config.mongo.uri = 'mongodb://' + process.env.MONGO_PORT_27017_TCP_ADDR + ':' + process.env.MONGO_PORT_27017_TCP_PORT + '/multi';
+
+validateConfig(config);
+module.exports = config;
+```
 
 ## Launching the container(s)
 
