@@ -19,12 +19,12 @@ For simplicity, through out this setup it is assumed that the following director
 ### Mongodb
 Although possible, mongodb should not be running in the same container as the webgme app. In this setup mongo will be running in a separate docker container on the same host.
 
- -1. Get the latest image from https://hub.docker.com/_/mongo/
+1. Get the latest image from https://hub.docker.com/_/mongo/
 ```
 $ docker pull mongo
 ```
 
- -2. Start the mongo 
+2. Run the mongo container on default port. The `-v` option can be left out to persist within container.
 ```
 docker run -d -p 27017:27017 -v ~/dockershare/db:/data/db --name mongo mongo
 ```
