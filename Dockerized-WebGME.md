@@ -30,34 +30,45 @@ var config = require('./config.default'), // We will only augment the default co
 config.authentication.jwt.privateKey = '/dockershare/keys/EXAMPLE_PRIVATE_KEY';
 config.authentication.jwt.publicKey = '/dockershare/keys/EXAMPLE_PUBLIC_KEY';
 
-// 2. Set logs to be written outside.
+// 2. Set log files to be written outside of the container (the file logs could be omitted).
 config.server.log = {
-                transports: [{
-                    transportType: 'File',
-                    options: {
-                        name: 'info-file',
-                        filename: '/dockershare/logs/server.log',
-                        level: 'info', // This can be set to debug too.
-                        json: false
-                    }
-                }, {
-                    transportType: 'File',
-                    options: {
-                        name: 'error-file',
-                        filename: '/dockershare/logs/server-error.log',
-                        level: 'error',
-                        handleExceptions: true,
-                        json: false
-                    }
-                }]
-            };
+    transports: [{
+        transportType: 'File',
+        options: {
+            name: 'info-file',
+            filename: '/dockershare/logs/server.log',
+            level: 'info', // This can be set to debug too.
+            json: false
+        }
+    }, {
+        transportType: 'File',
+        options: {
+            name: 'error-file',
+            filename: '/dockershare/logs/server-error.log',
+            level: 'error',
+            handleExceptions: true,
+            json: false
+        }
+    }, {
+        // This will be accessible via $docker logs <container>
+        transportType: 'Console',
+        options: {
+            level: 'info',
+            colorize: true,
+            timestamp: true,
+            prettyPrint: true,
+            handleExceptions: true,
+            depth: 2
+        }
+    }]
+};
 // 3. Blob files should be put outside..
 config.blob.fsDir = '/dockershare/blob-local-storage';
 
 // This is the exposed port from the docker container.
 config.server.port = 8888;
 
-// Connect to the linked mongo container N.B. container must be named mongo
+// This gets the right address of the linked mongo container N.B. container must be named mongo
 config.mongo.uri = 'mongodb://' + process.env.MONGO_PORT_27017_TCP_ADDR + ':' + process.env.MONGO_PORT_27017_TCP_PORT + '/multi';
 
 validateConfig(config);
