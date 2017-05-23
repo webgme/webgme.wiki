@@ -15,7 +15,7 @@ For simplicity, through out this setup it is assumed that the following director
 ```
 
 ## Building the image
-The webgme image will be bundled with nodejs, git, the webgme-app repository with all the node-modules installed (including webgme). Note that is your webgme app have more dependencies on the host sytem - the installation step for these need to be added to the Dockerfile (alternatively run as separate containers exposing a port accessible from the webgme server (similar to how mongo is linked)).
+The webgme image will be bundled with nodejs, git, the webgme-app repository with all the node-modules installed (including webgme). Note that is your webgme app have more dependencies on the host sytem - the installation step for these need to be added to the Dockerfile (alternatively run as separate containers exposing a port accessible from the webgme server (similar to how mongo is linked below)).
 
 ### WebGME config
 Before building the image you need to 
