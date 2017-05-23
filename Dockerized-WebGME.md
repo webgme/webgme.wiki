@@ -1,17 +1,17 @@
 WebGME does not provide a pre-built docker image, instead an app building upon webgme needs to build such. This page gives guidelines and provides a complete Dockerfile (below) that can be used for a typical webgme app.
 
-For simplicity, through out this setup it is assumed that the following directory structure exists under the home directory (this can of course be changed).
+For simplicity, through out this setup it is assumed that the following directory structure exists under the home directory (this can of course be changed) on the deployment machine.
 
 ```
 ~/dockershare
-   /blob-local-storage
+   /blob-local-storage (blob files are persisted outside of the container)
      ...
-   /db
+   /db (database files also live outside of the container in this setup)
      ...
-   /keys
+   /keys (only needed if authentication is enabled - these key names are just exmaples)
      EXAMPLE_PRIVATE_KEY
      EXAMPLE_PUBLIC_KEY
-   /logs
+   /logs (in this case the webgme log files are persisted outside)
      ...  
 ```
 
