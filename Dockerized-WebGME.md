@@ -75,6 +75,49 @@ validateConfig(config);
 module.exports = config;
 ```
 
+### Dockerfile
+Create a Dockerfile in the root of the repository with the content below (change if needed).
+
+Make sure the local copy of the repository is clean (all files will be bundled in the image) and build the image. Here the name is` webgme`.
+
+```
+docker build -t webgme .
+```
+
+To save the generated image to a tar file that can be shared see [docker documentation for save](https://docs.docker.com/engine/reference/commandline/save).
+
+The docker-file
+```
+# https://github.com/nodejs/docker-node/blob/3b038b8a1ac8f65e3d368bedb9f979884342fdcb/6.9/Dockerfile
+FROM node:boron
+
+RUN apt-get update
+
+# Install git
+RUN apt-get install -y git
+
+RUN mkdir /usr/app
+
+WORKDIR /usr/app
+
+# copy app source
+ADD . /usr/app/
+
+# Install the node-modules.
+RUN npm install
+
+# Webgme is a peer-dependency and needs to be installed explicitly.
+RUN npm install webgme
+
+# Set environment variable in order to use ./config/config.docker.js.
+# This could be passed at launch to if multiple ones needed
+ENV NODE_ENV docker
+
+EXPOSE 8888
+
+CMD ["npm", "start"]
+```
+
 ## Launching the container(s)
 
 ### Mongodb container
@@ -91,3 +134,8 @@ docker run -d -p 27017:27017 -v ~/dockershare/db:/data/db --name mongo mongo
 ```
 
 ### WebGME container
+Make sure the webgme image has been [loaded](https://docs.docker.com/engine/reference/commandline/load) onto the deployment docker and that the file structure from the very beginning exists.
+
+```
+$ docker run -d -p 8888:8888 -v ~/dockershare:/dockershare --link mongo:mongo --name=webgme webgme
+```
