@@ -13,7 +13,8 @@ There are a few ways which systemd can be used to run webgme.
 This is the most obvious way of running the daemon.
 [Here is an explanation of the approach.](https://www.axllent.org/docs/view/nodejs-service-with-systemd/)
  
-/lib/systemd/system/webgme.service
+`sudo vi /lib/systemd/system/webgme.service`
+
 ```text
 [Unit]
 Description=webGME Example Server
