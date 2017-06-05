@@ -13,7 +13,7 @@ Any deployment specific UI piece (e.g. decorator or visualizer) can of course re
 The GME-config parameter at `config.visualization.svgDirs` takes an array of directories that will be added to the available svg-icons at server start up. A couple of things to keep in mind before adding icons.
 
 - The process of adding icons recursively looks for files with `.svg` extensions. The id of the svg will be the relative path starting from (and including) the name of the directory pointed to. The icons will be grouped based on the name of the directory - so a good practice is to name the directory something reasonable (not just icons).
-- If you cannot find good svgs and instead want to add a `png` or `bmp` for instance - it is possible to by changing the extension to `.svg`. However the **SVGDecorator** will not be able to process these images and will throw errors. So use this "hack" with caution! A better approach is to try to convert the images using this [converter](http://image.online-convert.com/convert-to-svg) or some other tool.
+- If you cannot find good svgs and instead want to add a `png` or `bmp` for instance - it is possible. However the **SVGDecorator** will not be able to process these images and will throw errors. So use this "hack" with caution! A better approach is to try to convert the images using this [converter](http://image.online-convert.com/convert-to-svg) or some other tool.
 - If your SVGs have elements with the `id` attribute set - you will run in to issues when a svg is inserted in multiple places by the **SVGDecorator**. Make sure to (if possible) manually remove such.
 
 ## Customizing Icons
