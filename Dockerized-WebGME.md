@@ -6,13 +6,11 @@ For simplicity, through out this setup it is assumed that the following director
 ~/dockershare
    /blob-local-storage (blob files are persisted outside of the container)
      ...
-   /db (database files also live outside of the container in this setup)
-     ...
    /keys (only needed if authentication is enabled - these key names are just exmaples)
      EXAMPLE_PRIVATE_KEY
      EXAMPLE_PUBLIC_KEY
-   /logs (in this case the webgme log files are persisted outside the container)
-     ...  
+   /db (database files also live outside of the container in this setup)
+     ...
 ```
 
 ## Building the image
@@ -33,39 +31,7 @@ var config = require('./config.default'), // We will only augment the default co
 config.authentication.jwt.privateKey = '/dockershare/keys/EXAMPLE_PRIVATE_KEY';
 config.authentication.jwt.publicKey = '/dockershare/keys/EXAMPLE_PUBLIC_KEY';
 
-// 2. Set log files to be written outside of the container (the file logs could be omitted).
-config.server.log = {
-    transports: [{
-        transportType: 'File',
-        options: {
-            name: 'info-file',
-            filename: '/dockershare/logs/server.log',
-            level: 'info', // This can be set to debug too.
-            json: false
-        }
-    }, {
-        transportType: 'File',
-        options: {
-            name: 'error-file',
-            filename: '/dockershare/logs/server-error.log',
-            level: 'error',
-            handleExceptions: true,
-            json: false
-        }
-    }, {
-        // This will be accessible via $docker logs <container>
-        transportType: 'Console',
-        options: {
-            level: 'info',
-            colorize: true,
-            timestamp: true,
-            prettyPrint: true,
-            handleExceptions: true,
-            depth: 2
-        }
-    }]
-};
-// 3. Blob files should be put outside..
+// 2. Blob files should be put outside..
 config.blob.fsDir = '/dockershare/blob-local-storage';
 
 // This is the exposed port from the docker container.
@@ -133,7 +99,7 @@ $ docker pull mongo
 
 2. Run the mongo container and expose the default port. The `-v` option can be left out to persist within container.
 ```
-docker run -d -p 27017:27017 -v ~/dockershare/db:/data/db --name mongo mongo
+docker run -d -v ~/dockershare/db:/data/db --name mongo mongo
 ```
 
 ### WebGME container
