@@ -39,7 +39,7 @@ console.log('Server listening at port', PORT);
 
 Start your webgme server at say port 8888 - make sure `config.webhooks.enable = true`! 
 
-### Register Webhooks
+### Registering Webhooks at Projects
 To register a hook to the project `guest+MyProject` that will forward all events to the handler you can use the [REST API ](https://editor.webgme.org/developer/api) or the `manage_webhooks.js` [command line interface](https://github.com/webgme/webgme/blob/master/README.md#command-line-interface).
 
 CLI
@@ -56,6 +56,8 @@ N.B. If authentication is turned on you need to generate a token and add to the 
 
 
 Since version 2.15.0 you can also specify a range of default webhooks that are added when a project is created using the [gmeConfig](https://github.com/webgme/webgme/tree/master/config#webhooks).
+
+Since version 2.15.0 all webhooks are copied over from the source project to the new one when duplicating or transferring a project.
 
 ## Events and Payload
 When an event is dispatched from the storage all webhooks registered (and active) for the affected project gets a post request sent to them with the following payload:
