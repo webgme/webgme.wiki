@@ -10,7 +10,9 @@ The generic you supports assignment of icons to nodes. There are current four ty
 Any deployment specific UI piece (e.g. decorator or visualizer) can of course reuse these icons to its liking - see below for details.
 
 ## In-model SVGs
-Since v2.14.0 the WebGME UI supports editing and storing SVG icons inside the models. [This video shows a step-by-step instruction](https://www.youtube.com/watch?v=l5m4CF4w8fE&t=6s) on how to edit "in-model" SVGs from the WebGME UI.
+Since v2.14.0 the WebGME UI supports editing and storing SVG icons inside the models.
+
+[This video shows a step-by-step instruction](https://www.youtube.com/watch?v=l5m4CF4w8fE&t=6s) on how to edit "in-model" SVGs from the WebGME UI.
 
 Things to consider
 - The unit for the `width` and `height` of the svg-element is always treated as being in pixels (`px`).
