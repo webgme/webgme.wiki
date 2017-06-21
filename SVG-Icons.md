@@ -14,7 +14,7 @@ Since v2.14.0 the WebGME UI supports editing and storing SVG icons inside the mo
 
 [This video shows a step-by-step instruction](https://www.youtube.com/watch?v=l5m4CF4w8fE&t=6s) on how to edit "in-model" SVGs from the WebGME UI.
 
-Things to consider
+Things to consider:
 - The unit for the `width` and `height` of the svg-element is always treated as being in pixels (`px`).
 - The attribute `xmlns="http://www.w3.org/2000/svg"` must be defined at the svg-element in order for the [data URI](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs) to work.
 
@@ -28,7 +28,7 @@ The SVGDecorator looks for the following tags
 ## Using the SvgManager
 With the introduction of ["in-model" svgs](https://github.com/webgme/webgme/pull/1408) the icon registries can store different type of data (a relative path to an `.svg` or `.ejs` on the server, or the actual svg/ejs content). To handle this the [SvgManager](https://github.com/webgme/webgme/blob/master/src/client/js/Utils/SvgManager.js) is defined at the global-variable `WebGMEGlobal`.
 
-The two main use cases are:
+The two methods of most interest are:
 - `WebGMEGlobal.SvgManager.getSvgElement(gmeNode, %IconRegistryKeyOfInterest%)` - returns a jquery (svg) element that can be inserted in the DOM.
 - `WebGMEGlobal.SvgManager.getSvgUri(gmeNode, %IconRegistryKeyOfInterest%)` - returns a [data URI](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs) to the rendered content of the svg. This can be used at `src` for an [img-tag](https://www.w3schools.com/tags/tag_img.asp).
 
