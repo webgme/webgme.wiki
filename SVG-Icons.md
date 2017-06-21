@@ -25,7 +25,7 @@ The SVGDecorator looks for the following tags
 
 ## Developers
 
-## Using the SvgManager
+### Using the SvgManager
 With the introduction of ["in-model" svgs](https://github.com/webgme/webgme/pull/1408) the icon registries can store different type of data (a relative path to an `.svg` or `.ejs` on the server, or the actual svg/ejs content). To handle this the [SvgManager](https://github.com/webgme/webgme/blob/master/src/client/js/Utils/SvgManager.js) is defined at the global-variable `WebGMEGlobal`.
 
 The two methods of most interest are:
@@ -33,7 +33,7 @@ The two methods of most interest are:
 - `WebGMEGlobal.SvgManager.getSvgUri(gmeNode, %IconRegistryKeyOfInterest%)` - returns a [data URI](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs) to the rendered content of the svg. This can be used at `src` for an [img-tag](https://www.w3schools.com/tags/tag_img.asp).
 
 
-## Adding Icons to a Deployment
+### Adding Icons to a Deployment
 The GME-config parameter at `config.visualization.svgDirs` takes an array of directories that will be added to the available svg-icons at server start up. A couple of things to keep in mind before adding icons.
 
 - The process of adding icons recursively looks for files with `.svg` extensions. The id of the svg will be the relative path starting from (and including) the name of the directory pointed to. The icons will be grouped based on the name of the directory - so a good practice is to name the directory something reasonable (not just icons).
