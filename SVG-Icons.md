@@ -20,8 +20,8 @@ Things to consider:
 
 #### Special data-tags for the SVGDecorator
 The SVGDecorator looks for the following tags 
-- "data-hidename" - when "true" will not render the name below the icon.
-- "data-hideporttitle" - when "true" will not render the names of the ports next to the port.
+- `"data-hidename"` - when `"true"` will not render the name below the icon.
+- `"data-hideporttitle"` - when `"true"` will not render the names of the ports next to the port.
 
 ## Developers
 
