@@ -61,7 +61,7 @@ Full a full example different types of configuration parameters view this [metad
 #### Config Widget
 By default the UI uses the `"configStructure"` to populate a dialog with configuration parameters. Since these are defined in the json-file they cannot be context aware (e.g. defined based on the state of the model). If this is required a custom widget with access to the [Client API](https://editor.webgme.org/docs/source/Client.html) can be set.
 
-The `"configWidget"` should be a path to a requirejs AMD module. The directory of the plugin itself is available at `plugin/<pluginId>/<pluginId>` and typically you would put the widget within the same directory. For example a plugin with id `CustomPluginWidget` and a widget inside `./widget/ConfigWidget.js` should configure the `metadata.json` like this:
+The `"configWidget"` should be a path to a requirejs AMD module. The directory of the plugin itself is available at `plugin/<pluginId>/<pluginId>` and typically you would put the widget within the same directory. For example a plugin with id `CustomPluginWidget` and a widget defined by `./widget/ConfigWidget.js` should configure the `metadata.json` like this:
 ```javascript
   ...
   "configWidget": "plugin/CustomPluginConfig/CustomPluginConfig/widget/ConfigWidget",
