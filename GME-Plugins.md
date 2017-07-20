@@ -39,7 +39,7 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
   "disableBrowserSideExecution": false, // Set to true to disable browser side execution
   "writeAccessRequired": false, // Only users with write access can invoke plugin
   "configStructure": [], // Array of configuration parameter see not below for example
-  "dependencies": [ // Add list of plugins being invoked by this plugin
+  "dependencies": [ // Add list of plugins being invoked by this plugin (feature added in 2.16.0)
     {
       "id": "AddOnGenerator", // Id of dependency
       "propagateConfig": true, // Set to true if configuration of dependency should be propagate to UI
