@@ -68,6 +68,9 @@ The `"configWidget"` should be a path to a requirejs AMD module. The directory o
   ...
 ```
 
+### Invoking other plugins
+...
+
 ### Including third-party modules
 The server execution of JavaScript is running under node/nodejs which defines the require/exports statements which is a way to share modules when having access to the file system. For plugins running only on the server (in a nodejs process) requirejs can fall back to [node's require](https://nodejs.org/api/modules.html) when loading dependencies, which enables direct use of node modules (shared using npm).
 
