@@ -1,29 +1,29 @@
 Plugins are custom extension points to a webgme-deployment that are intended to be used for e.g. querying, interpreting and building models. The framework and API are designed to enable both server- and browser-side execution of the same code. At the point where a plugin is executed it will have access to the context it was invoked and various webgme APIs, e.g. [Core](https://github.com/webgme/webgme/wiki/GME-Core-API), Project, [BlobClient](https://github.com/webgme/webgme/wiki/GME-Blob-Storage-API) etc.
 
-## Registering Plugins in the UI
+### Registering Plugins in the UI
 By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of available plugins to invoke. (N.B. this registration is not hard limitation and it is possible to programatically invoke a plugin with any context.)
 
 [[images/plugin_registration.PNG]]
 
 By default webgme comes with a range of plugins illustrating different capabilities of plugins, e.g. configuration structures, modifying and saving models, retrieving and adding files to the blob-storage, creating execution jobs onto registered machines/processes, etc. 
 
-## Plugin Configuration for a Deployment
+### Plugin Configuration for a Deployment
 For a specific deployment it is possible to [configure](https://github.com/webgme/webgme/tree/master/config#plugin) the behavior of the plugin framework, e.g. is server execution enabled and where to look for plugins.
 
 # Writing Your Own Plugins
 Plugins are distributed and used as [requirejs](http://requirejs.org/docs/api.html) AMD modules, where the plugin "class" defines the module. This enables plugins to be loaded on demand and with the insurance that their dependencies are available when the plugins are. All plugins inherit from the [PluginBase](https://editor.webgme.org/docs/source/PluginBase.html).
 
-## Tutorials
+### Tutorials
 - [Step-by-step tutorial of how to write a plugin.](https://github.com/webgme/webgme/wiki/Plugin-Step-by-Step-Tutorial)
 - [Video showing how to create and invoke plugins](https://www.youtube.com/watch?v=Ri4IC_u-TO4&list=PLhvSjgKmeyjhp4_hnf-xPdCgES56dnMJb&index=4), (session two of [the tutorials repository](https://github.com/webgme/tutorials)).
 
-## Generating Template Code
+### Generating Template Code
 Webgme comes packaged with a [plugin generator](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/PluginGenerator/PluginGenerator.js) for generating a basic plugin template. It can be invoked like any other plugin and gives instructions on how to register the plugin using the [gme-config](https://github.com/webgme/webgme/tree/master/config#plugin).
 
 A far better option though is to use the [webgme-cli](https://github.com/webgme/webgme-cli) tool to add new plugins (`webgme new plugin --help`), which will automatically edit the configuration parameters and also add it to the repository description. The latter will enable easy sharing of the plugin across repositories.
 
-## Metadata.json
-Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metadata in a json file separate from the plugin class.
+### Metadata.json
+Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metadata in a json file separate from the plugin class. The `metadata.json` is located next to the plugin class file.
 
 ```javascript
 {
@@ -38,7 +38,8 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
   "disableServerSideExecution": false, // Set to true to disable server side execution
   "disableBrowserSideExecution": false, // Set to true to disable browser side execution
   "writeAccessRequired": false, // Only users with write access can invoke plugin
-  "configStructure": [], // Array of configuration parameter see not below for example
+  "configStructure": [], // Array of configuration parameter see note below
+  "configWidget": "", // Path to custom widget for configuring plugin see note below
   "dependencies": [ // Add list of plugins being invoked by this plugin (feature added in 2.16.0)
     {
       "id": "AddOnGenerator", // Id of dependency
@@ -56,7 +57,7 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
 
 N.B. throughout the plugin framework it is assumed that all keys are present in the data. For a full example of the different types of configuration parameters see the plugin [Configuration Artifact](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/ConfigurationArtifact/metadata.json).
 
-## Including third-party modules
+### Including third-party modules
 The server execution of JavaScript is running under node/nodejs which defines the require/exports statements which is a way to share modules when having access to the file system. For plugins running only on the server (in a nodejs process) requirejs can fall back to [node's require](https://nodejs.org/api/modules.html) when loading dependencies, which enables direct use of node modules (shared using npm).
 
 Webgme uses [requirejs](http://requirejs.org/docs/api.html) to define and load modules from the browser (works on the server too) and you can add your own paths to [config.requirejsPaths](https://github.com/webgme/webgme/tree/master/config#requirejspaths). With this approach you can add paths to your specific npm-modules or other shared modules. It might be the case that an npm (a "require-module") isn't written in an AMD module like fashion or that it is only intended to be used on the server. (For instance the use of either require statements or accessing the file-system are good tells if it is not explicitly documented). In these cases you can either look for a browser side distribution of the same package (using e.g. bower), build the distribution file yourself and add it to your repository, or worse case you can always require the plugin to be executed on the server using the `metadata.json`.
