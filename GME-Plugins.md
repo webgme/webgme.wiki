@@ -1,11 +1,11 @@
-Plugins are custom extension points to a webgme-deployment that are intended to be used for querying, interpreting, analyzing models. The framework and API are designed to enable both server- and browser-side execution of the same code. At the point where a plugin is executed it will have access to the context it was invoked and various webgme APIs, e.g. [Core](https://github.com/webgme/webgme/wiki/GME-Core-API), Project, [BlobClient](https://github.com/webgme/webgme/wiki/GME-Blob-Storage-API) etc.
+Plugins are custom extension points to a webgme-deployment that are intended to be used for e.g. querying, interpreting and building models. The framework and API are designed to enable both server- and browser-side execution of the same code. At the point where a plugin is executed it will have access to the context it was invoked and various webgme APIs, e.g. [Core](https://github.com/webgme/webgme/wiki/GME-Core-API), Project, [BlobClient](https://github.com/webgme/webgme/wiki/GME-Blob-Storage-API) etc.
 
-For a [Step-by-step tutorial of how to write a plugin see here.](https://github.com/webgme/webgme/wiki/Plugin-Step-by-Step-Tutorial)
-
-For a [video covering similar concepts see here](https://www.youtube.com/watch?v=Ri4IC_u-TO4&list=PLhvSjgKmeyjhp4_hnf-xPdCgES56dnMJb&index=4), it covers session two of [the tutorials repository](https://github.com/webgme/tutorials).
+## Tutorials
+- [Step-by-step tutorial of how to write a plugin.](https://github.com/webgme/webgme/wiki/Plugin-Step-by-Step-Tutorial)
+- [Video showing how to create and invoke plugins](https://www.youtube.com/watch?v=Ri4IC_u-TO4&list=PLhvSjgKmeyjhp4_hnf-xPdCgES56dnMJb&index=4), (session two of [the tutorials repository](https://github.com/webgme/tutorials)).
 
 ## Registering Plugins in the UI
-By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of plugins to invoke. (N.B. this registration is not hard limitation and it is possible to programatically invoke a plugin with any context.)
+By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of available plugins to invoke. (N.B. this registration is not hard limitation and it is possible to programatically invoke a plugin with any context.)
 
 [[images/plugin_registration.PNG]]
 
