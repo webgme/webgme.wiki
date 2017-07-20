@@ -56,7 +56,7 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
 
 N.B. throughout the plugin framework it is assumed that all keys are present in the data. For a full example of the different types of configuration parameters see the plugin [Configuration Artifact](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/ConfigurationArtifact/metadata.json).
 
-## Adding dependencies
+## Including third-party modules
 The server execution of JavaScript is running under node/nodejs which defines the require/exports statements which is a way to share modules when having access to the file system. For plugins running only on the server (in a nodejs process) requirejs can fall back to [node's require](https://nodejs.org/api/modules.html) when loading dependencies, which enables direct use of node modules (shared using npm).
 
 Webgme uses [requirejs](http://requirejs.org/docs/api.html) to define and load modules from the browser (works on the server too) and you can add your own paths to [config.requirejsPaths](https://github.com/webgme/webgme/tree/master/config#requirejspaths). With this approach you can add paths to your specific npm-modules or other shared modules. It might be the case that an npm (a "require-module") isn't written in an AMD module like fashion or that it is only intended to be used on the server. (For instance the use of either require statements or accessing the file-system are good tells if it is not explicitly documented). In these cases you can either look for a browser side distribution of the same package (using e.g. bower), build the distribution file yourself and add it to your repository, or worse case you can always require the plugin to be executed on the server using the `metadata.json`.
