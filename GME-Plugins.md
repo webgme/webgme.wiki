@@ -67,7 +67,10 @@ The `"configWidget"` should be a path to a requirejs AMD module. The directory o
 ```
 
 ### Invoking other plugins
-...
+The plugin instance provides a method, `invokePlugin`, that gives a simple way for invoking other plugins. The direct dependencies of a plugin can be specified in the `metadata.json` under the field `dependencies`. From there it can be configured if the plugin-configuration should be propagated up to the calling plugin. Things to keep in mind when using invoke plugin.
+
+ - If the invoked plugin calls save - it will not persist nor make a commit. The message will be recorded in the InterPluginResult.
+ - Artifacts and files saved will be added to the blob-storage. Invoked plugins can expose the content by adding it to itself - the instance will be available in the InterPluginResult.
 
 ### Including third-party modules
 The server execution of JavaScript is running under node/nodejs which defines the require/exports statements which is a way to share modules when having access to the file system. For plugins running only on the server (in a nodejs process) requirejs can fall back to [node's require](https://nodejs.org/api/modules.html) when loading dependencies, which enables direct use of node modules (shared using npm).
