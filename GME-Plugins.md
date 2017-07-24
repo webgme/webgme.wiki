@@ -43,13 +43,11 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
   "dependencies": [ // Add list of plugins being invoked by this plugin (feature added in 2.16.0)
     {
       "id": "AddOnGenerator", // Id of dependency
-      "propagateConfig": true, // Set to true if configuration of dependency should be propagate to UI
-      "configurableNamespace": false // Set to true if name space of dependency should be configurable
+      "propagateConfig": true // Set to true if configuration of dependency should be propagate to UI
     },
     {
       "id": "PluginGenerator",
-      "propagateConfig": true,
-      "configurableNamespace": true
+      "propagateConfig": true
     }
   ]
 }
