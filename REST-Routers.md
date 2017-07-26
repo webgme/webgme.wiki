@@ -9,4 +9,19 @@ webgme new router MyCustomRouter
 ```
 
 #### Middleware options
-What's specific to webgme regarding routers are the passed "so called" `middlewareOptions`. These are documented in the generated boiler-plate.
+What's specific to webgme regarding routers are the passed "so called" `middlewareOptions` (passed as `middlewareOpts` in the boiler plate).
+```
+ * @param {object} middlewareOpts - Passed by the webgme server.
+ * @param {GmeConfig} middlewareOpts.gmeConfig - GME config parameters.
+ * @param {GmeLogger} middlewareOpts.logger - logger
+ * @param {function} middlewareOpts.ensureAuthenticated - Ensures the user is authenticated.
+ * @param {function} middlewareOpts.getUserId - If authenticated retrieves the userId from the request.
+ * @param {object} middlewareOpts.gmeAuth - Authorization module.
+ * @param {object} middlewareOpts.safeStorage - Accesses the storage and emits events (PROJECT_CREATED, COMMIT..).
+ * @param {object} middlewareOpts.workerManager - Spawns and keeps track of "worker" sub-processes.
+```
+
+#### Use cases
+ - Store and serve access-controlled data outside of the projects (`gmeAuth` can be used if access is related to projects).
+ - Serve other webpages than the single-paged generic UI app.
+
