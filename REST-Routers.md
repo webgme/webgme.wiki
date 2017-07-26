@@ -1,0 +1,2 @@
+Custom REST-routers can be added to the webgme server and mounted at a configured path. The module defining the router should return a `router` instance of [Express-Router](http://expressjs.com/en/api.html#router) and in addition provide three functions `initialize` called before the server is started, `start` called when the server is listening and `stop` called when the server has stopped listening.
+
