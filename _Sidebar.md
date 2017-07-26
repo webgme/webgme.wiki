@@ -7,7 +7,9 @@ WebGME Building Blocks
 - [Core API](https://github.com/webgme/webgme/wiki/GME-Core-API)
 - [Blob Storage API](https://github.com/webgme/webgme/wiki/GME-Blob-Storage-API)
 - [Executor Framework](https://github.com/webgme/webgme/wiki/GME-Executor-Framework)
+- [REST Routers](https://github.com/webgme/webgme/wiki/REST-Routers)
 - [Webhooks](https://github.com/webgme/webgme/wiki/GME-WebHooks)
+
 
 Development
 - [Plugins](https://github.com/webgme/webgme/wiki/GME-Plugins)
