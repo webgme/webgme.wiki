@@ -1,4 +1,4 @@
-WebGME does not provide a pre-built docker image, instead an app building upon webgme needs to build such. This page gives guidelines and provides a complete Dockerfile (below) that can be used for a typical webgme app.
+WebGME does not provide a pre-built docker image, instead an app building upon webgme needs to build such. This page gives guidelines and provides a complete Dockerfile (below) that can be used for a typical webgme app. For an example where webgme is hosted from a docker container see the [repository of webgme.org](https://github.com/webgme/webgme.org).
 
 For simplicity, through out this setup it is assumed that the following directory structure exists under the home directory (this can of course be changed) on the deployment machine (that is where the container will be launched).
 
