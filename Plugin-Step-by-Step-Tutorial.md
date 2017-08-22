@@ -327,7 +327,7 @@ if (srcPath && dstPath) {
 }
 ```
 
-**Q13**: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify](See here)
+**Q13**: [JSON stringfy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)
 
 **Q14**: Expand the Details and they show up under Artifacts.
 
