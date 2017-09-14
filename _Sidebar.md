@@ -1,4 +1,5 @@
 [Wiki - Home](https://github.com/webgme/webgme/wiki)
+- [Terminology](https://github.com/webgme/webgme/wiki/Terminology)
 - Getting Started with WebGME
 - Example Domains
 
