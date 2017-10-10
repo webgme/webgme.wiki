@@ -6,27 +6,7 @@
 - Make sure mongodb is up and running.
 - You need `nodemon` installed globally (check by typing `nodemon --version`, if not do `npm install -g nodemon`)
 
-### Pre-loading the nodes
-Before we start to write any code for gathering information about the model, we will make sure that all nodes are loaded and available. By creating a map from the paths (ids) to the nodes we don't have to worry about loading the nodes when traversing the model.
-
-Copy the following code-snippet and paste it below the `main` function of the plugin.
-
-```javascript
-TutorialPlugin.prototype.loadNodeMap = function (node) {
-   var self = this; 
-   return self.core.loadSubTree(node)
-       .then(function (nodeArr) {
-           var nodes = {},
-               i;
-           for (i = 0; i < nodeArr.length; i += 1) {
-               nodes[self.core.getPath(nodeArr[i])] = nodeArr[i];
-           }
-
-           return nodes;
-       });
-};
-```
-
+### Preloading the nodes
 Then locate the following lines of code inside the generated plugin (#72 - #86).
 
 ```javascript
@@ -85,13 +65,13 @@ To get better feed-back while we're developing our plugin, make sure to add the 
 After this point make sure that you can run the plugin using `nodemon`. Open up a new shell in the root of the directory and start the watcher by invoking:
 
 ```
-nodemon ./node_modules/webgme/src/bin/run_plugin.js TutorialPlugin <NameOfYourProject>
+nodemon ./node_modules/webgme-engine/src/bin/run_plugin.js TutorialPlugin <NameOfYourProject>
 ```
 
 By default the active-node will be the rootNode, for more options invoke:
 
 ```
-node ./node_modules/webgme/src/bin/run_plugin.js --help
+node ./node_modules/webgme-engine/src/bin/run_plugin.js --help
 ```
 
 ### Get data about the nodes
@@ -115,7 +95,7 @@ Now when we have access to all the nodes, we can start by getting some data abou
 
 Note that in JavaScript you can iterate over the keys of an object (i.e. map) by using `for (key in myObj) {...}`. 
 
-The name of a node is just an attribute with the identifier `'name'`, so in order to get the name we request the attribute `'name'` using the core. We also request to get the path of the node. 
+The name of a node is just an attribute named `'name'`, so in order to get the name we request the attribute `'name'` using the core. We also request to get the path of the node. 
 
 **Q3**: Is there another way we can obtain the path of the node in this case?
 
