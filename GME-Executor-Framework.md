@@ -19,6 +19,6 @@ When the resources on the server aren't enough the Executor framework can be use
 
 1. Enable the executor framework on the server from the [gme-config](https://github.com/webgme/webgme/tree/master/config#executor).
 2. Attaching an executor-worker - clone or install [executor-worker](https://github.com/webgme/executor-worker) and follow the instructions in the repo.
-3. Create a job from the plugin using the ExecutorClient. See example at [ExecutorPlugin.js](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/ExecutorPlugin/ExecutorPlugin.js).
+3. Create a job from the plugin using the ExecutorClient. See example at [ExecutorPlugin.js](https://github.com/webgme/webgme-engine/blob/master/src/plugin/coreplugins/ExecutorPlugin/ExecutorPlugin.js).
 
 
