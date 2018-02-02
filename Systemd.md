@@ -24,7 +24,8 @@ Requires=mongodb.service
 [Service]
 WorkingDirectory=/opt/webgme/example
 # invoke the webgme application
-ExecStart=/usr/local/bin/node app_bootstrap.js  
+ExecStart=/usr/local/bin/node app.js  
+# if using nvm node run: "whereis node" to get path
 Restart=always
 RestartSec=10                       # Restart service after 10 seconds if node service crashes
 StandardOutput=syslog               # Output to syslog
