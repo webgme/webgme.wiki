@@ -22,12 +22,17 @@ Documentation=https://webgme.org
 Requires=mongodb.service
 
 [Service]
-WorkingDirectory=/home/ubuntu/webgme-example # Path to your webgme application
-ExecStart=/usr/local/bin/node app.js  # if using nvm node run: "whereis node" to get path
+# Path to your webgme application
+WorkingDirectory=/home/ubuntu/webgme-example
+# if using nvm node run: "whereis node" to get path
+ExecStart=/usr/local/bin/node app.js
 Restart=always
-RestartSec=10                         # Restart service after 10 seconds if node service crashes
-StandardOutput=syslog                 # Output to syslog
-StandardError=syslog                  # Output to syslog
+# Restart service after 10 seconds if node service crashes
+RestartSec=10
+# Output to syslog
+StandardOutput=syslog
+# Output to syslog            
+StandardError=syslog                  
 SyslogIdentifier=webgme-example
 #User=<alternate user>
 #Group=<alternate group>
