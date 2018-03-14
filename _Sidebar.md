@@ -18,6 +18,7 @@ Development
 - [Visualizers](https://github.com/webgme/webgme/wiki/GME-Visualizers)
 - [Typescript](https://github.com/webgme/webgme/wiki/Typescript)
 - [Publish Extensions](https://github.com/webgme/webgme/wiki/Publish-Extensions)
+- [Project Kind](https://github.com/webgme/webgme/wiki/Project-Kind)
 
 Modeling
 - [Libraries](https://github.com/webgme/webgme/wiki/GME-Libraries)
@@ -34,7 +35,7 @@ Deployment
 - [Component Settings](https://github.com/webgme/webgme/wiki/Component-Settings)
 - [Users and Authentication](https://github.com/webgme/webgme/wiki/Users-and-Authentication)
 - [Webhooks](https://github.com/webgme/webgme/wiki/GME-WebHooks)
-- [Project Kind](https://github.com/webgme/webgme/wiki/Project-Kind)
+- [Backups](https://github.com/webgme/webgme/wiki/Backups)
 
 Misc.
 - [SVG Icons](https://github.com/webgme/webgme/wiki/SVG-Icons)
