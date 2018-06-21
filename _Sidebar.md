@@ -27,7 +27,7 @@ Modeling
 - [Documenting Models](https://github.com/webgme/webgme/wiki/Documenting-Models)
 
 Deployment
-- [Deployment](https://github.com/webgme/webgme/wiki/Deployment)
+- [Routing](https://github.com/webgme/webgme/wiki/Routing)
 - [Docker](https://github.com/webgme/webgme/wiki/Dockerized-WebGME)
 - [Deployment under systemd](https://github.com/webgme/webgme/wiki/Systemd)
 - [Multiple Nodes](https://github.com/webgme/webgme/wiki/Multiple-Nodes)
