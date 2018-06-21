@@ -1,0 +1,2 @@
+# Routing a WebGME deployment
+There are various ways how a complete deployment can be made visible to the world of the internet. The simplest way is to start up the server and then let clients connect to the configured port. However this setup is more suitable for a laboratory or testbench setting than a real-life deployment. Here we will discuss a few basic variations of how an actual deployment can be served securely.
