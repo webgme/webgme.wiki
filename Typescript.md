@@ -1,0 +1,5 @@
+WebGME is written in pure JavaScript and does not require any transpilation stages to be executed. However in order to provide code-completion the main APIs have defined typescript typings. These are mainly used for writing plugins (model interpreters) and are available under [webgme.d.ts](https://github.com/webgme/webgme/blob/master/typings/webgme.d.ts).
+
+Some IDEs, e.g. webstorm, automatically pick up these definitions (based on the package.json of webgme) and provide the code-completion. For others you explicitly have to configure the IDE to load the typings. Since webgme typically is used as a node_module of your project, the path would be `node_modules/webgme/typings/webgme.d.ts`.
+
+If you find any inconsistencies or missing portions between the typings and the [APIs](https://editor.webgme.org/docs/source/index.html). Please file an issue or even better, open up a pull request. 
