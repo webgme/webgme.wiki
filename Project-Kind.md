@@ -10,9 +10,18 @@ The project kind enables multiple domains with different ui settings to live on 
 
 #### Setting the project kind
 - From REST API - [patch(`api\projects\:ownerId\:projectName`)](https://editor.webgme.org/developer/api)
-- At project seeding/import - It will be resolved in the following order based on type of seeding.
- - DB-seed (from existing project): 1) `parameters.kind`, 2) the one defined for the project.
- - File-seed: 1) `parameters.kind`, 2) the one defined in the webgmex-file, 3) the name of the seed (e.g. `'EmptyProject'`).
- - Import: 1) `parameters.kind`, 2) the one defined in the webgmex-file.
 
-Note that when a project is exported - the one defined in the project will stick to the webgmex-file (unless `parameters.kind` is explicitly passed).
+
+At project seeding/import - It will be resolved in the following order based on type of seeding.
+##### DB-seed (from existing project):
+  1. `parameters.kind`
+  2. the one defined for the project.
+##### File-seed:
+  1. `parameters.kind`
+  2. the one defined in the webgmex-file
+  3. the name of the seed (e.g. `'EmptyProject'`).
+##### Import from blob
+  1. `parameters.kind`
+  2. the one defined in the webgmex-file.
+
+**Note** that when a project is exported - the one defined in the project will stick to the webgmex-file (unless `parameters.kind` is explicitly passed).
