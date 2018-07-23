@@ -13,7 +13,7 @@ The project kind enables multiple domains with different ui settings to live on 
 
 
 At project seeding/import - It will be resolved in the following order based on type of seeding.
-##### DB-seed (from existing project):
+##### DB-seed (from existing project in database):
   1. `parameters.kind`
   2. the one defined for the project.
 ##### File-seed:
