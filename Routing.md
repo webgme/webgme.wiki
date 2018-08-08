@@ -48,7 +48,7 @@ http {
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header Host $http_host;
 
-            # This header is webgme-specific and tells the server that the GUI is mounted at /webgme
+            # This header tells the server that the GUI is mounted at /webgme
             proxy_set_header X-Proxy-Mounted-Path /webgme;
 
             proxy_redirect off;
