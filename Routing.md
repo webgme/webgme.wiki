@@ -63,3 +63,33 @@ http {
 }
 
 ```
+
+## Secure HTTP usage
+As WebGME by itself only knows the http protocol, any deployment have to be secured regarding communication by the use of an external application. This setup can also be achieved with a proper reverse proxy. The following section shows a basic [nginx](https://www.nginx.com/) configuration that just routes each request but now it uses https protocol and listens to the default 443 port instead of the 80:
+```
+server {
+    listen 443 ssl;
+    client_max_body_size 10M;
+    ssl_certificate      /path/to/certificate/certificate.pem;
+    ssl_certificate_key  /path/to/certificate/privkey.pem;
+    ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+    
+    access_log /var/log/nginx/webgme.org-editor.access.log;
+    error_log /var/log/nginx/webgme.org-editor.error.log;
+
+    location / {
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-NginX-Proxy true;
+     
+        proxy_pass http://localhost:8001;
+        proxy_redirect off;
+
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+    }
+}
+```
