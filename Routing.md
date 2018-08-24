@@ -6,7 +6,7 @@ Before finishing your setup - let it be either option - do not forget to check o
 ## Having a dedicated subpath
 There are scenarios where your webserver not only provides the WebGME functionality, but it has other functions as well. One way to configure this is to set a subpath from where your requests will be forwarded to the actual WebGME server (www.mysite.org is the main address and you want www.mysite.org/webgme to be the entry point of the WebGME functionality).
 As the WebGME server instance always assumes that it is being served in the root, additional information is necessary so that it realizes that the requested address might be different than the raw string. Also, it needs that information to properly construct the requests that it sends to 'itself'.
-To allow proper functioning the deployment owner has to setup a proxy that adds the 'X-Proxy-Mounted-Path' header to each http request with the proper subpath value. The following is an [nginx](https://www.nginx.com/) configuration file that will route the requests to the incoming '/webgme' subpath to the internal port where the WebGME server listens:
+To allow proper functioning the deployment owner has to setup a proxy that adds the `X-Proxy-Mounted-Path` header to each http request with the proper subpath value. The following is an [nginx](https://www.nginx.com/) configuration file that will route the requests to the incoming `/webgme` subpath to the internal port where the WebGME server listens:
 ```
 # 1) $ sudo apt-get update
 # 2) $ sudo apt-get install nginx -y
