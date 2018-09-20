@@ -54,7 +54,7 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
 ```
 
 #### Config Structure
-Full a full example different types of configuration parameters view this [metadata.json](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/ConfigurationArtifact/metadata.json).
+Full a full example different types of configuration parameters view this [metadata.json](https://github.com/webgme/webgme-engine/blob/master/src/plugin/coreplugins/ConfigurationArtifact/metadata.json).
 
 #### Config Widget
 By default the UI uses the `"configStructure"` to populate a dialog with configuration parameters. Since these are defined in the json-file they cannot be context aware (e.g. defined based on the state of the model). If this is required a custom widget with access to the [Client API](https://editor.webgme.org/docs/source/Client.html) can be set.
