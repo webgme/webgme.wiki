@@ -91,6 +91,8 @@ To unregister for state changes make sure to pass in a reference to the same fun
 ```
 
 ## Panel API
+
+#### getValidTypesInfo
 The active visualizer can control what elements should be displayed in the PartBrowser (in general any widget could utilize that API) by defining `getValidTypesInfo` function on the panel. By default (that is if the function isn't defined) the displayed elements will be the valid meta type children. Below is an example where no elements should be displayed (the `SetEditor` uses this).
 
 ```javascript
@@ -104,9 +106,10 @@ Indexes in the returned object is the path to the node and the value is a boolea
 {
     '/12/1': false,
     '/12/8': false,
-    '/12/g: true
+    '/12/g': true
 }
 ```
+
 
 
 
