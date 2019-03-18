@@ -83,7 +83,8 @@ MyPlugin.prototype.main = function (callback) {
 
   this.onAbort(() => {
     aborted = true;
-    // Clean up execution. Asynchronous work is fine since we've introduced 'aborted'.
+    // Clean up execution
+    // Asynchronous work is also fine since we've introduced 'aborted'.
     callback(new Error('Plugin was aborted!'));
   });
 
