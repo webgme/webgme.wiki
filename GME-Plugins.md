@@ -1,7 +1,9 @@
 Plugins are custom extension points to a webgme-deployment that are intended to be used for e.g. querying, interpreting and building models. The framework and API are designed to enable both server- and browser-side execution of the same code. At the point where a plugin is executed it will have access to the context it was invoked and various webgme APIs, e.g. [Core](https://github.com/webgme/webgme/wiki/GME-Core-API), Project, [BlobClient](https://github.com/webgme/webgme/wiki/GME-Blob-Storage-API) etc.
 
+Server side plugins can also be written in [Python](https://github.com/webgme/bindings). Since the invocation point from webgme framework still relies on a JavaScript plugin - the registration, configuration, metadata.json and config-widget described in this page still applies to Python plugins and it's recommended to read through this page.
+
 ### Registering Plugins in the UI
-By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of available plugins to invoke. (N.B. this registration is not hard limitation and it is possible to programatically invoke a plugin with any context.)
+By default all available plugins on a deployment are not available for all projects (some may be domain specific and would fail immediately), likewise some plugins are intended to be invoked on certain types of models. This requires users to manually set which plugins are available for a specific node. Once set for a node all the instances of this node will inherit the selection (in the same way attributes are inherited) and when navigating between nodes the UI will automatically update the list of available plugins to invoke. (N.B. this registration is not a hard limitation and it is possible to programatically invoke a plugin with any context.)
 
 [[images/plugin_registration.PNG]]
 
@@ -18,7 +20,7 @@ Plugins are distributed and used as [requirejs](http://requirejs.org/docs/api.ht
 - [Video showing how to create and invoke plugins](https://www.youtube.com/watch?v=Ri4IC_u-TO4&list=PLhvSjgKmeyjhp4_hnf-xPdCgES56dnMJb&index=4), (session two of [the tutorials repository](https://github.com/webgme/tutorials)).
 
 ### Generating Template Code
-Webgme comes packaged with a [plugin generator](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/PluginGenerator/PluginGenerator.js) for generating a basic plugin template. It can be invoked like any other plugin and gives instructions on how to register the plugin using the [gme-config](https://github.com/webgme/webgme/tree/master/config#plugin).
+WebGME comes packaged with a [plugin generator](https://github.com/webgme/webgme/blob/master/src/plugin/coreplugins/PluginGenerator/PluginGenerator.js) for generating a basic plugin template. It can be invoked like any other plugin and gives instructions on how to register the plugin using the [gme-config](https://github.com/webgme/webgme/tree/master/config#plugin).
 
 A far better option though is to use the [webgme-cli](https://github.com/webgme/webgme-cli) tool to add new plugins (`webgme new plugin --help`), which will automatically edit the configuration parameters and also add it to the repository description. The latter will enable easy sharing of the plugin across repositories.
 
@@ -35,6 +37,7 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
     "src": "", // Path to icon to be displayed in the UI (relative directory of plugin "/myIcon.png")
     "class": "fa fa-cogs" // Icon class e.g. fontawesome class.
   },
+  "canBeAborted": false, // Added in v2.37.0 - set to true if prototype.onAbort is implemented and the GUI will allow abortion
   "disableServerSideExecution": false, // Set to true to disable server side execution
   "disableBrowserSideExecution": false, // Set to true to disable browser side execution
   "writeAccessRequired": false, // Only users with write access can invoke plugin
