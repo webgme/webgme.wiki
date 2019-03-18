@@ -71,7 +71,9 @@ The `"configWidget"` should be a path to a requirejs AMD module. The directory o
 ```
 
 ## Add support for abortion
-Since [v2.37.0](https://github.com/webgme/webgme/releases/tag/v2.37.0) the plugin framework supports the initiator of a plugin to send an abort signal to running plugins. Unless a plugin specifically implements the `this.onAbort` method and set the `canBeAborted` in the `metadata.json` to `true` - the feature is disabled. The abort functionality works for plugin-executions running either in the browser or on the server. The `this.onAbort` function needs to be defined inside the `main`-method of the plugin (this so the function can have access to the main `callback` function). Below follows a snippet that outlines how to implement `onAbort`.
+Since [v2.37.0](https://github.com/webgme/webgme/releases/tag/v2.37.0) the plugin framework supports the initiator of a plugin to send an abort signal to running plugins. Unless a plugin specifically implements the `this.onAbort` method and set the `canBeAborted` in the `metadata.json` to `true` - the feature is disabled. The abort functionality works for plugin-executions running either in the browser or on the server. 
+
+The `this.onAbort` function needs to be defined inside the `main`-method of the plugin (this so the function can have access to the main `callback` function). Below follows a snippet that outlines how to implement `onAbort`.
 
 ```javascript
 
