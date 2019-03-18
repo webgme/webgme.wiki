@@ -38,7 +38,7 @@ Starting from version v1.7.0 plugins can (and must in v2.0.0) store their metada
     "src": "", // Path to icon to be displayed in the UI (relative directory of plugin "/myIcon.png")
     "class": "fa fa-cogs" // Icon class e.g. fontawesome class.
   },
-  "canBeAborted": false, // Added in v2.37.0 - set to true if this.onAbort is implemented and the GUI will allow abortion
+  "canBeAborted": false, // Added in v2.37.0 - set to true if onAbort is implemented and the GUI will allow abortion
   "disableServerSideExecution": false, // Set to true to disable server side execution
   "disableBrowserSideExecution": false, // Set to true to disable browser side execution
   "writeAccessRequired": false, // Only users with write access can invoke plugin
@@ -71,9 +71,10 @@ The `"configWidget"` should be a path to a requirejs AMD module. The directory o
 ```
 
 ## Implement onAbort
-Since [v2.37.0](https://github.com/webgme/webgme/releases/tag/v2.37.0) the plugin framework supports the initiator of a plugin to send an abort signal to running plugins. Unless a plugin specifically implements the `this.onAbort` method and set the `canBeAborted` in the `metadata.json` to `true` - the feature is disabled. The abort functionality works for plugin-executions running either in the browser or on the server. 
+Since [v2.37.0](https://github.com/webgme/webgme/releases/tag/v2.37.0) the plugin framework supports the initiator of a plugin to send an abort signal to running plugins. Unless a plugin specifically implements the `onAbort` method and set the `canBeAborted` in the `metadata.json` to `true` - the feature is disabled. The abort functionality works for plugin-executions running either in the browser or on the server. 
 
-The `this.onAbort` function needs to be defined inside the `main`-method of the plugin (this so the function can have access to the main `callback` function). Below follows a snippet that outlines how to implement `onAbort`.
+One way of implementing `onAbort` is to be define it inside the `main`-method of the plugin (that way the main `callback` can be invoked from the function itself). Below follows a snippet that outlines how to implement `onAbort` this way.
+(There are of course multiple way of implementing this - however do avoid invoking the main `callback` multiple times and a descriptive error message is always preferred.)
 
 ```javascript
 
@@ -83,7 +84,7 @@ MyPlugin.prototype.main = function (callback) {
   this.onAbort(() => {
     aborted = true;
     // Clean up execution. Asynchronous work is fine since we've introduced 'aborted'.
-    callback(new Error('Plugin was aborted'));
+    callback(new Error('Plugin was aborted!'));
   });
 
   // Keep in mind that onAbort can only be triggered in between asynchronous calls.
