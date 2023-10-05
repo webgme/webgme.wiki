@@ -34,6 +34,7 @@ Deployment
 - [GmeConfig](https://github.com/webgme/webgme/blob/master/config/README.md)
 - [Component Settings](https://github.com/webgme/webgme/wiki/Component-Settings)
 - [Users and Authentication](https://github.com/webgme/webgme/wiki/Users-and-Authentication)
+- [Using Azure Active Directory](https://github.com/webgme/webgme/wiki/Using-Azure-Active-Directory)
 - [Webhooks](https://github.com/webgme/webgme/wiki/GME-WebHooks)
 - [Backups](https://github.com/webgme/webgme/wiki/Backups)
 
